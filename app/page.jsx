@@ -271,51 +271,47 @@ export default function Home() {
         top: 0,
         zIndex: 50
       }}>
-        <div style={{
-          maxWidth: "1140px",
-          margin: "0 auto",
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center"
-        }}>
+        <div className="header-inner">
           {/* Brand */}
-          <div
-            onClick={() => { setCurrentView("home"); saveAppState(userAnswers, activeCourseId, activeModuleKey, currentIndex, "home"); }}
-            style={{ display: "flex", alignItems: "center", gap: "0.75rem", cursor: "pointer" }}
-          >
-            <div style={{
-              width: "30px",
-              height: "30px",
-              border: "1.5px solid var(--border)",
-              borderRadius: "6px",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontFamily: "var(--font-serif)",
-              fontWeight: 700,
-              fontSize: "1rem",
-              color: "var(--text)"
-            }}>
-              B
-            </div>
-            {currentView === "quiz" ? (
-              <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", fontSize: "0.92rem", fontWeight: 600 }}>
-                <span>{activeCode}</span>
-                <span style={{ color: "var(--text-subtle)" }}>/</span>
-                <span style={{ color: "var(--text-muted)" }}>Modul {currentIndex + 1} · {activeModuleTitle}</span>
+          <div className="header-brand-row">
+            <div
+              onClick={() => { setCurrentView("home"); saveAppState(userAnswers, activeCourseId, activeModuleKey, currentIndex, "home"); }}
+              style={{ display: "flex", alignItems: "center", gap: "0.75rem", cursor: "pointer" }}
+            >
+              <div style={{
+                width: "30px",
+                height: "30px",
+                border: "1.5px solid var(--border)",
+                borderRadius: "6px",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                fontFamily: "var(--font-serif)",
+                fontWeight: 700,
+                fontSize: "1rem",
+                color: "var(--text)"
+              }}>
+                B
               </div>
-            ) : (
-              <span style={{ fontSize: "1rem", fontWeight: 700, letterSpacing: "-0.01em" }}>
-                Bank Soal
-              </span>
-            )}
+              {currentView === "quiz" ? (
+                <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", fontSize: "0.92rem", fontWeight: 600 }}>
+                  <span>{activeCode}</span>
+                  <span style={{ color: "var(--text-subtle)" }}>/</span>
+                  <span className="mobile-truncate" style={{ color: "var(--text-muted)" }}>Modul {currentIndex + 1} · {activeModuleTitle}</span>
+                </div>
+              ) : (
+                <span style={{ fontSize: "1rem", fontWeight: 700, letterSpacing: "-0.01em" }}>
+                  Bank Soal
+                </span>
+              )}
+            </div>
           </div>
 
           {/* Right Nav Links */}
-          <div style={{ display: "flex", alignItems: "center", gap: "1.5rem" }}>
+          <div className="header-nav">
             {currentView === "quiz" ? (
-              <div style={{ display: "flex", alignItems: "center", gap: "1.25rem" }}>
-                <span style={{ fontSize: "0.82rem", color: "var(--text-subtle)", display: "flex", alignItems: "center", gap: "0.4rem" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", width: "100%", justifyContent: "flex-end" }}>
+                <span className="mobile-hide" style={{ fontSize: "0.82rem", color: "var(--text-subtle)", display: "flex", alignItems: "center", gap: "0.4rem" }}>
                   <span>⊙</span> Mode fokus · 1 soal per layar
                 </span>
                 <button
@@ -439,13 +435,7 @@ export default function Home() {
         {currentView === "home" && (
           <main style={{ maxWidth: "1140px", margin: "2.5rem auto 4rem auto", width: "100%", padding: "0 1.5rem" }}>
             {/* Hero Top Grid */}
-            <div style={{
-              display: "grid",
-              gridTemplateColumns: "1.4fr 1fr",
-              gap: "2.5rem",
-              alignItems: "start",
-              marginBottom: "3.5rem"
-            }}>
+            <div className="hero-grid">
               {/* Left Column */}
               <div>
                 <div style={{
@@ -459,8 +449,7 @@ export default function Home() {
                 }}>
                   Bank Soal Kuliah
                 </div>
-                <h1 style={{
-                  fontSize: "3rem",
+                <h1 className="hero-title" style={{
                   fontWeight: 600,
                   lineHeight: 1.15,
                   marginBottom: "1.25rem",
@@ -604,17 +593,13 @@ export default function Home() {
                 </span>
               </div>
 
-              <div style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(380px, 1fr))",
-                gap: "1.5rem"
-              }}>
+              <div className="kuis2-grid">
                 {/* CARD 1: PREDIKSI KUIS 2 AOK */}
-                <div style={{
+                <div className="kuis2-card" style={{
                   background: "linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(18, 18, 22, 0.98) 100%)",
                   border: "1.5px solid var(--accent-gold-border)",
                   borderRadius: "var(--radius-xl)",
-                  padding: "2rem",
+                  padding: "1.75rem",
                   boxShadow: "0 10px 35px rgba(0,0,0,0.3)",
                   display: "flex",
                   flexDirection: "column",
@@ -697,11 +682,11 @@ export default function Home() {
                 </div>
 
                 {/* CARD 2: PREDIKSI KUIS 2 PEMDAS */}
-                <div style={{
+                <div className="kuis2-card" style={{
                   background: "linear-gradient(135deg, rgba(0, 169, 181, 0.08) 0%, rgba(18, 20, 24, 0.98) 100%)",
                   border: "1.5px solid rgba(0, 169, 181, 0.35)",
                   borderRadius: "var(--radius-xl)",
-                  padding: "2rem",
+                  padding: "1.75rem",
                   boxShadow: "0 10px 35px rgba(0,0,0,0.3)",
                   display: "flex",
                   flexDirection: "column",
@@ -799,12 +784,7 @@ export default function Home() {
             </div>
 
             {/* 7 Courses Grid */}
-            <div style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))",
-              gap: "1.25rem",
-              marginBottom: "3.5rem"
-            }}>
+            <div className="courses-grid">
               {MATA_KULIAH.map((c) => {
                 const code = COURSE_CODE_MAP[c.id] || c.id.toUpperCase();
                 const countText = COURSE_MODULE_COUNT[c.id] || "6 modul · 120 soal";
@@ -983,25 +963,21 @@ export default function Home() {
             </div>
 
             {/* Two Large Choice Cards */}
-            <div style={{
-              display: "grid",
-              gridTemplateColumns: "1fr 1fr",
-              gap: "1.75rem"
-            }}>
+            <div className="mode-grid">
               {/* Card 1: Ringkasan Materi */}
               <div
                 onClick={() => { setCurrentView("diktat"); saveAppState(userAnswers, activeCourseId, activeModuleKey, currentIndex, "diktat"); }}
-                className="card-hover-fx"
+                className="mode-card card-hover-fx"
                 style={{
                   background: "var(--surface)",
                   border: "1px solid var(--border)",
                   borderRadius: "var(--radius-xl)",
-                  padding: "2rem",
+                  padding: "1.75rem",
                   cursor: "pointer",
                   display: "flex",
                   flexDirection: "column",
                   justifyContent: "space-between",
-                  minHeight: "260px"
+                  minHeight: "240px"
                 }}
               >
                 <div>
@@ -1045,17 +1021,17 @@ export default function Home() {
               {/* Card 2: Latihan Soal (Recommended) */}
               <div
                 onClick={() => { setCurrentView("quiz"); saveAppState(userAnswers, activeCourseId, activeModuleKey, currentIndex, "quiz"); }}
-                className="card-hover-fx"
+                className="mode-card card-hover-fx"
                 style={{
                   background: "var(--surface)",
                   border: "1.5px solid var(--accent-gold-border)",
                   borderRadius: "var(--radius-xl)",
-                  padding: "2rem",
+                  padding: "1.75rem",
                   cursor: "pointer",
                   display: "flex",
                   flexDirection: "column",
                   justifyContent: "space-between",
-                  minHeight: "260px",
+                  minHeight: "240px",
                   position: "relative"
                 }}
               >
@@ -1123,7 +1099,7 @@ export default function Home() {
            ========================================= */}
         {currentView === "diktat" && (
           <main style={{ maxWidth: "1140px", margin: "2rem auto 4rem auto", width: "100%", padding: "0 1.5rem" }}>
-            <div style={{ display: "grid", gridTemplateColumns: "260px 1fr", gap: "2.5rem" }}>
+            <div className="diktat-grid">
               {/* Left Sidebar */}
               <div>
                 <button
@@ -1151,7 +1127,7 @@ export default function Home() {
                 </div>
 
                 {/* Vertical Module List */}
-                <div style={{ display: "flex", flexDirection: "column", gap: "0.35rem" }}>
+                <div className="diktat-module-list">
                   {Object.entries(currentCourse.moduleNames).map(([key, name], i) => {
                     const isActive = activeModuleKey === key;
                     const num = String(i + 1).padStart(2, "0");
@@ -1225,7 +1201,7 @@ export default function Home() {
                       { term: "Median", desc: "Nilai tengah setelah data diurutkan. Nilai ekstrem tidak banyak memengaruhinya." },
                       { term: "Modus", desc: "Nilai dengan frekuensi tertinggi. Satu data bisa punya lebih dari satu modus, atau tidak punya sama sekali." }
                     ].map((row, i) => (
-                      <div key={i} style={{ display: "grid", gridTemplateColumns: "110px 1fr", gap: "1rem", fontSize: "0.92rem", lineHeight: 1.6 }}>
+                      <div key={i} className="diktat-theory-row">
                         <span style={{ fontWeight: 700, color: "var(--text)" }}>{row.term}</span>
                         <span style={{ color: "var(--text-muted)" }}>{row.desc}</span>
                       </div>
@@ -1253,7 +1229,7 @@ export default function Home() {
                     FORMAT MEMORI
                   </div>
 
-                  <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "1rem" }}>
+                  <div className="diktat-memory-grid">
                     {[
                       { title: "Mean = Merata", sub: "Semua nilai dibagi rata." },
                       { title: "Median = Menengah", sub: "Urutkan, ambil yang di tengah." },
@@ -1296,7 +1272,7 @@ export default function Home() {
                     RUMUS
                   </div>
 
-                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem", marginBottom: "1rem" }}>
+                  <div className="diktat-formula-grid">
                     <div style={{ background: "var(--surface-card)", border: "1px solid var(--border)", borderRadius: "var(--radius-md)", padding: "1.25rem" }}>
                       <div style={{ fontSize: "0.75rem", color: "var(--text-subtle)", marginBottom: "0.4rem" }}>Mean</div>
                       <div style={{ fontSize: "1.1rem", fontFamily: "var(--font-serif)", fontStyle: "italic", color: "var(--text)" }}>
@@ -1348,14 +1324,14 @@ export default function Home() {
            ========================================= */}
         {currentView === "quiz" && (
           <main style={{ maxWidth: "1140px", margin: "2rem auto 4rem auto", width: "100%", padding: "0 1.5rem" }}>
-            <div style={{ display: "grid", gridTemplateColumns: "1.45fr 1fr", gap: "2.5rem", alignItems: "start" }}>
+            <div className="quiz-grid">
               {/* Left Column: Question Card & Solution */}
               <div ref={questionCardRef}>
-                <div style={{
+                <div className="quiz-card" style={{
                   background: "var(--surface)",
                   border: "1px solid var(--border)",
                   borderRadius: "var(--radius-xl)",
-                  padding: "2rem",
+                  padding: "1.75rem",
                   boxShadow: "0 8px 30px rgba(0,0,0,0.2)",
                   marginBottom: "1.5rem"
                 }}>
@@ -1471,6 +1447,7 @@ export default function Home() {
                           key={optIdx}
                           disabled={isAnswered}
                           onClick={() => handleSelectAnswer(currentQ.id, optIdx)}
+                          className="quiz-option-btn"
                           style={{
                             textAlign: "left",
                             padding: "0.85rem 1.15rem",
@@ -1517,6 +1494,7 @@ export default function Home() {
                 {isAnswered && (
                   <div
                     ref={explanationRef}
+                    className="exp-card"
                     style={{
                       background: "var(--surface)",
                       border: "1px solid var(--border)",
@@ -1548,7 +1526,7 @@ export default function Home() {
                     <div style={{ display: "flex", flexDirection: "column", gap: "1.15rem", borderTop: "1px solid var(--border)", paddingTop: "1.25rem" }}>
                       {/* Konsep Dasar */}
                       {parsedExp.konsep && (
-                        <div style={{ display: "grid", gridTemplateColumns: "140px 1fr", gap: "1rem", fontSize: "0.9rem", lineHeight: 1.6 }}>
+                        <div className="exp-row">
                           <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.75rem", fontWeight: 700, letterSpacing: "0.06em", color: "var(--accent-gold)", textTransform: "uppercase" }}>
                             KONSEP DASAR
                           </span>
@@ -1558,7 +1536,7 @@ export default function Home() {
 
                       {/* Analisis Penyelesaian */}
                       {parsedExp.analisis && (
-                        <div style={{ display: "grid", gridTemplateColumns: "140px 1fr", gap: "1rem", fontSize: "0.9rem", lineHeight: 1.6 }}>
+                        <div className="exp-row">
                           <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.75rem", fontWeight: 700, letterSpacing: "0.06em", color: "var(--text-muted)", textTransform: "uppercase" }}>
                             ANALISIS PENYELESAIAN
                           </span>
@@ -1568,7 +1546,7 @@ export default function Home() {
 
                       {/* Poin Kritis */}
                       {parsedExp.kritis && (
-                        <div style={{ display: "grid", gridTemplateColumns: "140px 1fr", gap: "1rem", fontSize: "0.9rem", lineHeight: 1.6 }}>
+                        <div className="exp-row">
                           <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.75rem", fontWeight: 700, letterSpacing: "0.06em", color: "var(--danger)", textTransform: "uppercase" }}>
                             POIN KRITIS
                           </span>
@@ -1580,7 +1558,7 @@ export default function Home() {
                 )}
 
                 {/* Bottom Navigation Row */}
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <div className="mobile-quiz-nav">
                   <button
                     disabled={currentIndex === 0}
                     onClick={handlePrevQuestion}
@@ -1799,17 +1777,17 @@ export default function Home() {
             </h1>
 
             {/* Two Large Score Cards */}
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "2rem", marginBottom: "2.5rem" }}>
+            <div className="summary-grid">
               {/* Left Card: Donut Progress Chart */}
-              <div style={{
-                background: "var(--surface)",
-                border: "1px solid var(--border)",
-                borderRadius: "var(--radius-xl)",
-                padding: "2.5rem 2rem",
-                display: "flex",
-                alignItems: "center",
-                gap: "2.5rem"
-              }}>
+              <div
+                className="summary-donut-card"
+                style={{
+                  background: "var(--surface)",
+                  border: "1px solid var(--border)",
+                  borderRadius: "var(--radius-xl)",
+                  padding: "2rem"
+                }}
+              >
                 {/* SVG Donut Ring */}
                 <div style={{ position: "relative", width: "160px", height: "160px", flexShrink: 0 }}>
                   <svg width="160" height="160" viewBox="0 0 160 160" style={{ transform: "rotate(-90deg)" }}>
@@ -1946,18 +1924,12 @@ export default function Home() {
             </div>
 
             {/* Bottom Action Bar */}
-            <div style={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              borderTop: "1px solid var(--border)",
-              paddingTop: "1.5rem"
-            }}>
+            <div className="summary-actions-bar">
               <span style={{ fontSize: "0.82rem", color: "var(--text-subtle)", display: "flex", alignItems: "center", gap: "0.4rem" }}>
                 <span>🗄️</span> Hasil ini tersimpan di LocalStorage perangkatmu.
               </span>
 
-              <div style={{ display: "flex", gap: "0.75rem" }}>
+              <div className="btn-group" style={{ display: "flex", gap: "0.75rem" }}>
                 <button
                   onClick={handleResetModule}
                   className="btn-ghost"

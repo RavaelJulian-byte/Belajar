@@ -2,7 +2,10 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0d0e12">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Bank Soal Kuliah - Platform Latihan Ujian & Diktat Akademik</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,16 +50,31 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
     body {
       background-color: var(--bg);
       color: var(--text);
       font-family: var(--font-sans);
       line-height: 1.5;
       min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    button, a, input {
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    button {
+      min-height: 44px;
     }
 
     h1, h2, h3, .font-serif {
@@ -77,6 +95,7 @@
       background: var(--surface);
       border-bottom: 1px solid var(--border);
       padding: 0.85rem 2rem;
+      padding-top: max(0.85rem, env(safe-area-inset-top, 0px));
       position: sticky;
       top: 0;
       z-index: 50;
@@ -87,6 +106,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      width: 100%;
     }
 
     /* Buttons */
@@ -131,6 +151,255 @@
       transform: translateY(-3px);
       border-color: rgba(229, 168, 59, 0.35);
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Base Layout Grids (Desktop) */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 2.5rem;
+      align-items: start;
+      margin-bottom: 3.5rem;
+    }
+    .kuis2-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 1.5rem;
+    }
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 3.5rem;
+    }
+    .mode-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.75rem;
+    }
+    .diktat-grid {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 2.5rem;
+    }
+    .diktat-module-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .diktat-theory-row {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 1rem;
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+    .diktat-memory-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+    .diktat-formula-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+    .exp-row {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 1rem;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+    }
+    .summary-donut-card {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+    }
+    .summary-actions-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+    }
+    .mobile-quiz-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    /* Mobile & iPhone 13 Responsiveness (<= 768px, 390px viewport) */
+    @media (max-width: 768px) {
+      header {
+        padding: max(0.65rem, env(safe-area-inset-top, 0px)) 1rem 0.65rem 1rem !important;
+      }
+      .header-inner {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 0.65rem !important;
+      }
+      #navLinks {
+        display: flex !important;
+        align-items: center !important;
+        gap: 0.5rem !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        padding-bottom: 4px !important;
+        scrollbar-width: none !important;
+        width: 100% !important;
+      }
+      #navLinks::-webkit-scrollbar {
+        display: none !important;
+      }
+      #navLinks button {
+        white-space: nowrap !important;
+        flex-shrink: 0 !important;
+        font-size: 0.8rem !important;
+        padding: 0.35rem 0.75rem !important;
+        min-height: 36px !important;
+      }
+      main {
+        padding: 0 1rem !important;
+        margin-top: 1.25rem !important;
+        margin-bottom: 3rem !important;
+      }
+      .hero-grid {
+        grid-template-columns: 1fr !important;
+        gap: 1.5rem !important;
+        margin-bottom: 2rem !important;
+      }
+      .hero-title {
+        font-size: 1.85rem !important;
+        line-height: 1.2 !important;
+      }
+      .kuis2-grid {
+        grid-template-columns: 1fr !important;
+        gap: 1.25rem !important;
+      }
+      .kuis2-card {
+        padding: 1.25rem !important;
+      }
+      .kuis2-card h3 {
+        font-size: 1.35rem !important;
+      }
+      .courses-grid {
+        grid-template-columns: 1fr !important;
+        gap: 0.85rem !important;
+        margin-bottom: 2rem !important;
+      }
+      .mode-grid {
+        grid-template-columns: 1fr !important;
+        gap: 1rem !important;
+      }
+      .mode-card {
+        padding: 1.5rem 1.25rem !important;
+        min-height: auto !important;
+      }
+      .diktat-grid {
+        grid-template-columns: 1fr !important;
+        gap: 1.25rem !important;
+      }
+      .diktat-module-list {
+        display: flex !important;
+        flex-direction: row !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        gap: 0.5rem !important;
+        padding-bottom: 0.5rem !important;
+        scrollbar-width: none !important;
+        width: 100% !important;
+      }
+      .diktat-module-list::-webkit-scrollbar {
+        display: none !important;
+      }
+      .diktat-module-list button {
+        white-space: nowrap !important;
+        flex-shrink: 0 !important;
+        padding: 0.5rem 0.85rem !important;
+        min-height: 38px !important;
+      }
+      .diktat-theory-row {
+        grid-template-columns: 1fr !important;
+        gap: 0.25rem !important;
+      }
+      .diktat-memory-grid {
+        grid-template-columns: 1fr !important;
+        gap: 0.65rem !important;
+      }
+      .diktat-formula-grid {
+        grid-template-columns: 1fr !important;
+        gap: 0.65rem !important;
+      }
+      .quiz-grid {
+        grid-template-columns: 1fr !important;
+        gap: 1.25rem !important;
+      }
+      .quiz-card {
+        padding: 1.25rem !important;
+      }
+      .quiz-card h2 {
+        font-size: 1.18rem !important;
+        line-height: 1.4 !important;
+      }
+      .quiz-option-btn {
+        padding: 0.85rem 1rem !important;
+        font-size: 0.92rem !important;
+        min-height: 48px !important;
+      }
+      .exp-card {
+        padding: 1.25rem !important;
+      }
+      .exp-row {
+        grid-template-columns: 1fr !important;
+        gap: 0.25rem !important;
+      }
+      .mobile-quiz-nav button {
+        flex: 1 !important;
+        padding: 0.75rem 0.85rem !important;
+        font-size: 0.88rem !important;
+        min-height: 44px !important;
+      }
+      .summary-grid {
+        grid-template-columns: 1fr !important;
+        gap: 1.25rem !important;
+        margin-bottom: 1.5rem !important;
+      }
+      .summary-donut-card {
+        flex-direction: column !important;
+        text-align: center !important;
+        padding: 1.75rem 1.25rem !important;
+        gap: 1.25rem !important;
+      }
+      .summary-actions-bar {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 1rem !important;
+      }
+      .summary-actions-bar .btn-group {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        gap: 0.65rem !important;
+      }
+      .summary-actions-bar .btn-group button {
+        width: 100% !important;
+        min-height: 44px !important;
+      }
     }
   </style>
 </head>
@@ -293,12 +562,12 @@
 
       container.innerHTML = `
         <main style="max-width:1140px; margin:2.5rem auto 4rem auto; width:100%; padding:0 1.5rem;">
-          <div style="display:grid; grid-template-columns:1.4fr 1fr; gap:2.5rem; align-items:start; margin-bottom:3.5rem;">
+          <div class="hero-grid">
             <div>
               <div style="color:var(--accent-gold); font-family:var(--font-mono); font-size:0.75rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:0.75rem;">
                 BANK SOAL KULIAH
               </div>
-              <h1 style="font-size:3rem; font-weight:600; line-height:1.15; margin-bottom:1.25rem; color:var(--text);">
+              <h1 class="hero-title" style="font-weight:600; line-height:1.15; margin-bottom:1.25rem; color:var(--text);">
                 Pilih mata kuliah, lalu<br />mulai latihan.
               </h1>
               <p style="font-size:0.98rem; line-height:1.6; color:var(--text-muted); max-width:520px; margin-bottom:1.5rem;">
@@ -351,9 +620,9 @@
               </span>
             </div>
 
-            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(380px, 1fr)); gap:1.5rem;">
+            <div class="kuis2-grid">
               <!-- CARD 1: PREDIKSI KUIS 2 AOK -->
-              <div style="background:linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(18, 18, 22, 0.98) 100%); border:1.5px solid var(--accent-gold-border); border-radius:var(--radius-xl); padding:2rem; box-shadow:0 10px 35px rgba(0,0,0,0.3); display:flex; flex-direction:column; justify-content:space-between;">
+              <div class="kuis2-card" style="background:linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(18, 18, 22, 0.98) 100%); border:1.5px solid var(--accent-gold-border); border-radius:var(--radius-xl); padding:1.75rem; box-shadow:0 10px 35px rgba(0,0,0,0.3); display:flex; flex-direction:column; justify-content:space-between;">
                 <div>
                   <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
                     <span style="color:var(--accent-gold); font-family:var(--font-mono); font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em;">
@@ -384,7 +653,7 @@
               </div>
 
               <!-- CARD 2: PREDIKSI KUIS 2 PEMDAS -->
-              <div style="background:linear-gradient(135deg, rgba(0, 169, 181, 0.08) 0%, rgba(18, 20, 24, 0.98) 100%); border:1.5px solid rgba(0, 169, 181, 0.35); border-radius:var(--radius-xl); padding:2rem; box-shadow:0 10px 35px rgba(0,0,0,0.3); display:flex; flex-direction:column; justify-content:space-between;">
+              <div class="kuis2-card" style="background:linear-gradient(135deg, rgba(0, 169, 181, 0.08) 0%, rgba(18, 20, 24, 0.98) 100%); border:1.5px solid rgba(0, 169, 181, 0.35); border-radius:var(--radius-xl); padding:1.75rem; box-shadow:0 10px 35px rgba(0,0,0,0.3); display:flex; flex-direction:column; justify-content:space-between;">
                 <div>
                   <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
                     <span style="color:#00d2df; font-family:var(--font-mono); font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em;">
@@ -421,7 +690,7 @@
             <span style="font-size:0.85rem; color:var(--text-subtle);">7 tersedia</span>
           </div>
 
-          <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:1.25rem; margin-bottom:3.5rem;">
+          <div class="courses-grid">
             ${gridHtml}
           </div>
 
@@ -479,8 +748,8 @@
             </div>
           </div>
 
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.75rem;">
-            <div onclick="switchView('diktat')" class="card-hover-fx" style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-xl); padding:2rem; cursor:pointer; display:flex; flex-direction:column; justify-content:space-between; min-height:260px;">
+          <div class="mode-grid">
+            <div onclick="switchView('diktat')" class="mode-card card-hover-fx" style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-xl); padding:1.75rem; cursor:pointer; display:flex; flex-direction:column; justify-content:space-between; min-height:240px;">
               <div>
                 <div style="width:48px; height:48px; border-radius:12px; background:var(--surface-card); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:1.3rem; margin-bottom:1.5rem;">
                   📖
@@ -498,7 +767,7 @@
               </div>
             </div>
 
-            <div onclick="switchView('quiz')" class="card-hover-fx" style="background:var(--surface); border:1.5px solid var(--accent-gold-border); border-radius:var(--radius-xl); padding:2rem; cursor:pointer; display:flex; flex-direction:column; justify-content:space-between; min-height:260px; position:relative;">
+            <div onclick="switchView('quiz')" class="mode-card card-hover-fx" style="background:var(--surface); border:1.5px solid var(--accent-gold-border); border-radius:var(--radius-xl); padding:1.75rem; cursor:pointer; display:flex; flex-direction:column; justify-content:space-between; min-height:240px; position:relative;">
               <div style="position:absolute; top:1.75rem; right:1.75rem; background:var(--accent-gold-subtle); color:var(--accent-gold); border:1px solid var(--accent-gold-border); font-size:0.72rem; font-weight:800; letter-spacing:0.06em; text-transform:uppercase; padding:0.25rem 0.65rem; border-radius:9999px;">
                 Direkomendasikan
               </div>
@@ -540,14 +809,14 @@
 
       container.innerHTML = `
         <main style="max-width:1140px; margin:2rem auto 4rem auto; width:100%; padding:0 1.5rem;">
-          <div style="display:grid; grid-template-columns:260px 1fr; gap:2.5rem;">
+          <div class="diktat-grid">
             <div>
               <button onclick="switchView('mode_select')" style="background:transparent; border:none; color:var(--text-muted); font-size:0.85rem; cursor:pointer; display:flex; align-items:center; gap:0.4rem; margin-bottom:1.5rem;">
                 ← Mode belajar
               </button>
               <div style="font-size:2.2rem; font-weight:800; font-family:var(--font-serif); color:var(--text); line-height:1;">${code}</div>
               <div style="font-size:0.82rem; color:var(--text-subtle); margin-top:0.25rem; margin-bottom:1.5rem;">6 modul</div>
-              <div style="display:flex; flex-direction:column; gap:0.35rem;">
+              <div class="diktat-module-list">
                 ${moduleListHtml}
               </div>
             </div>
@@ -566,15 +835,15 @@
                   POIN TEORI
                 </div>
                 <div style="display:flex; flex-direction:column; gap:1rem;">
-                  <div style="display:grid; grid-template-columns:110px 1fr; gap:1rem; font-size:0.92rem; line-height:1.6;">
+                  <div class="diktat-theory-row">
                     <span style="font-weight:700; color:var(--text);">Mean</span>
                     <span style="color:var(--text-muted);">Rata-rata hitung: jumlah seluruh nilai dibagi banyaknya data. Satu nilai ekstrem menggeser mean.</span>
                   </div>
-                  <div style="display:grid; grid-template-columns:110px 1fr; gap:1rem; font-size:0.92rem; line-height:1.6;">
+                  <div class="diktat-theory-row">
                     <span style="font-weight:700; color:var(--text);">Median</span>
                     <span style="color:var(--text-muted);">Nilai tengah setelah data diurutkan. Nilai ekstrem tidak banyak memengaruhinya.</span>
                   </div>
-                  <div style="display:grid; grid-template-columns:110px 1fr; gap:1rem; font-size:0.92rem; line-height:1.6;">
+                  <div class="diktat-theory-row">
                     <span style="font-weight:700; color:var(--text);">Modus</span>
                     <span style="color:var(--text-muted);">Nilai dengan frekuensi tertinggi. Satu data bisa punya lebih dari satu modus, atau tidak punya sama sekali.</span>
                   </div>
@@ -586,7 +855,7 @@
                 <div style="font-family:var(--font-mono); font-size:0.72rem; font-weight:700; letter-spacing:0.08em; color:var(--accent-gold); text-transform:uppercase; margin-bottom:1.25rem;">
                   FORMAT MEMORI
                 </div>
-                <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:1rem;">
+                <div class="diktat-memory-grid">
                   <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1rem;">
                     <div style="font-size:0.95rem; font-weight:700; color:var(--text); margin-bottom:0.25rem;">Mean = Merata</div>
                     <div style="font-size:0.82rem; color:var(--text-subtle);">Semua nilai dibagi rata.</div>
@@ -607,7 +876,7 @@
                 <div style="font-family:var(--font-mono); font-size:0.72rem; font-weight:700; letter-spacing:0.08em; color:var(--accent-gold); text-transform:uppercase; margin-bottom:1.25rem;">
                   RUMUS
                 </div>
-                <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem;">
+                <div class="diktat-formula-grid">
                   <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.25rem;">
                     <div style="font-size:0.75rem; color:var(--text-subtle); margin-bottom:0.4rem;">Mean</div>
                     <div style="font-size:1.1rem; font-family:var(--font-serif); font-style:italic; color:var(--text);">x̄ = (x₁ + x₂ + … + xₙ) / n</div>
@@ -692,7 +961,7 @@
         }
 
         optionsHtml += `
-          <button ${isAnswered ? "disabled" : ""} onclick="chooseAnswer('${q.id}', ${optIdx})" style="text-align:left; padding:0.85rem 1.15rem; border-radius:var(--radius-md); background:${cardBg}; border:1.5px solid ${borderCol}; color:${textColor}; font-size:0.95rem; font-weight:${isAnswered && optIdx === q.correct ? 700 : 500}; cursor:${isAnswered ? 'default' : 'pointer'}; display:flex; align-items:center; gap:0.9rem; transition:all 0.15s ease;">
+          <button class="quiz-option-btn" ${isAnswered ? "disabled" : ""} onclick="chooseAnswer('${q.id}', ${optIdx})" style="text-align:left; padding:0.85rem 1.15rem; border-radius:var(--radius-md); background:${cardBg}; border:1.5px solid ${borderCol}; color:${textColor}; font-size:0.95rem; font-weight:${isAnswered && optIdx === q.correct ? 700 : 500}; cursor:${isAnswered ? 'default' : 'pointer'}; display:flex; align-items:center; gap:0.9rem; transition:all 0.15s ease;">
             <span style="width:28px; height:28px; border-radius:50%; background:${letterBg}; border:1px solid ${letterBorder}; color:${letterColor}; font-family:var(--font-mono); font-size:0.8rem; font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
               ${String.fromCharCode(65 + optIdx)}
             </span>
@@ -706,7 +975,7 @@
       let expHtml = "";
       if (isAnswered) {
         expHtml = `
-          <div style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-xl); padding:1.75rem 2rem; margin-bottom:1.5rem; box-shadow:0 6px 20px rgba(0,0,0,0.2);">
+          <div class="exp-card" style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-xl); padding:1.75rem 2rem; margin-bottom:1.5rem; box-shadow:0 6px 20px rgba(0,0,0,0.2);">
             <div style="display:flex; align-items:flex-start; gap:1rem; margin-bottom:1.25rem;">
               <span style="font-size:1.6rem;">🏆</span>
               <div>
@@ -717,15 +986,15 @@
               </div>
             </div>
             <div style="display:flex; flex-direction:column; gap:1.15rem; border-top:1px solid var(--border); paddingTop:1.25rem;">
-              <div style="display:grid; grid-template-columns:140px 1fr; gap:1rem; font-size:0.9rem; line-height:1.6;">
+              <div class="exp-row">
                 <span style="font-family:var(--font-mono); font-size:0.75rem; font-weight:700; letter-spacing:0.06em; color:var(--accent-gold); text-transform:uppercase;">KONSEP DASAR</span>
                 <span style="color:var(--text);">Modus adalah nilai yang paling sering muncul. Median adalah nilai tengah setelah data diurutkan dari yang terkecil.</span>
               </div>
-              <div style="display:grid; grid-template-columns:140px 1fr; gap:1rem; font-size:0.9rem; line-height:1.6;">
+              <div class="exp-row">
                 <span style="font-family:var(--font-mono); font-size:0.75rem; font-weight:700; letter-spacing:0.06em; color:var(--text-muted); text-transform:uppercase;">ANALISIS PENYELESAIAN</span>
                 <span style="color:var(--text);">Urutkan data: 4, 6, 6, 7, 9, 10, 12.<br/>Angka 6 muncul dua kali, angka lain satu kali, jadi modus = 6.<br/>Jumlah data n = 7 (ganjil), maka median ada di urutan ke-(7 + 1) / 2 = ke-4, yaitu 7.</span>
               </div>
-              <div style="display:grid; grid-template-columns:140px 1fr; gap:1rem; font-size:0.9rem; line-height:1.6;">
+              <div class="exp-row">
                 <span style="font-family:var(--font-mono); font-size:0.75rem; font-weight:700; letter-spacing:0.06em; color:var(--danger); text-transform:uppercase;">POIN KRITIS</span>
                 <span style="color:var(--text-muted);">Urutkan data sebelum mencari median. Untuk n ganjil, median adalah satu nilai tengah, tanpa dirata-rata. Jawaban E muncul dari membulatkan rata-rata (7,71), padahal itu mean.</span>
               </div>
@@ -760,9 +1029,9 @@
 
       container.innerHTML = `
         <main style="max-width:1140px; margin:2rem auto 4rem auto; width:100%; padding:0 1.5rem;">
-          <div style="display:grid; grid-template-columns:1.45fr 1fr; gap:2.5rem; align-items:start;">
+          <div class="quiz-grid">
             <div>
-              <div style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-xl); padding:2rem; box-shadow:0 8px 30px rgba(0,0,0,0.2); margin-bottom:1.5rem;">
+              <div class="quiz-card" style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-xl); padding:1.75rem; box-shadow:0 8px 30px rgba(0,0,0,0.2); margin-bottom:1.5rem;">
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
                   <span style="font-family:var(--font-mono); font-size:0.75rem; font-weight:700; letter-spacing:0.08em; color:var(--accent-gold); text-transform:uppercase;">
                     SOAL ${currentQuestionIndex + 1} DARI ${questions.length}
@@ -780,7 +1049,7 @@
 
               ${expHtml}
 
-              <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div class="mobile-quiz-nav">
                 <button ${currentQuestionIndex === 0 ? "disabled" : ""} onclick="currentQuestionIndex--; renderView();" class="btn-ghost" style="padding:0.7rem 1.4rem; border-radius:var(--radius-md); font-size:0.88rem; opacity:${currentQuestionIndex === 0 ? 0.35 : 1};">
                   ← Sebelumnya
                 </button>
@@ -904,9 +1173,9 @@
             Hasil modul ${course.moduleNames[currentModuleKey] || "Ukuran Pemusatan Data"}
           </h1>
 
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:2rem; margin-bottom:2.5rem;">
+          <div class="summary-grid">
             <!-- Donut -->
-            <div style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-xl); padding:2.5rem 2rem; display:flex; align-items:center; gap:2.5rem;">
+            <div class="summary-donut-card" style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-xl); padding:2rem;">
               <div style="position:relative; width:160px; height:160px; flex-shrink:0;">
                 <svg width="160" height="160" viewBox="0 0 160 160" style="transform:rotate(-90deg)">
                   <circle cx="80" cy="80" r="70" stroke="var(--surface-card)" stroke-width="12" fill="transparent" />
@@ -951,11 +1220,11 @@
             </div>
           </div>
 
-          <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border); padding-top:1.5rem;">
+          <div class="summary-actions-bar">
             <span style="font-size:0.82rem; color:var(--text-subtle); display:flex; align-items:center; gap:0.4rem;">
               <span>🗄️</span> Hasil ini tersimpan di LocalStorage perangkatmu.
             </span>
-            <div style="display:flex; gap:0.75rem;">
+            <div class="btn-group" style="display:flex; gap:0.75rem;">
               <button onclick="resetModuleAnswers()" class="btn-ghost" style="padding:0.75rem 1.4rem; border-radius:var(--radius-md); font-size:0.88rem;">
                 ↺ Ulangi modul
               </button>
