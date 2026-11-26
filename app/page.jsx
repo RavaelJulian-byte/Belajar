@@ -1,0 +1,1982 @@
+"use client";
+
+import { useState, useEffect, useRef } from "react";
+import gsap from "gsap";
+import { MATA_KULIAH } from "../data/allCourses";
+
+const COURSE_CODE_MAP = {
+  pemdas: "PEMDAS",
+  aok: "ADK",
+  kalkulus: "KAL",
+  pkk: "PPK",
+  rpl: "RPL",
+  statprob: "STAT",
+  agama: "TMA"
+};
+
+const COURSE_MODULE_COUNT = {
+  pemdas: "11 modul · 171 soal",
+  aok: "11 modul · 240 soal",
+  kalkulus: "10 modul · 200 soal",
+  pkk: "5 modul · 100 soal",
+  rpl: "7 modul · 140 soal",
+  statprob: "6 modul · 120 soal",
+  agama: "4 modul · 80 soal"
+};
+
+export default function Home() {
+  // Views: 'home' | 'mode_select' | 'diktat' | 'quiz' | 'summary'
+  const [currentView, setCurrentView] = useState("home");
+  const [activeCourseId, setActiveCourseId] = useState("statprob");
+  const [activeModuleKey, setActiveModuleKey] = useState("ukuran_pemusatan");
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [userAnswers, setUserAnswers] = useState({});
+
+  // GSAP animation refs
+  const viewContainerRef = useRef(null);
+  const questionCardRef = useRef(null);
+  const explanationRef = useRef(null);
+  const donutCircleRef = useRef(null);
+  const counterRef = useRef(null);
+
+  // Active course resolution
+  const currentCourse = MATA_KULIAH.find(c => c.id === activeCourseId) || MATA_KULIAH[5] || MATA_KULIAH[0];
+  const activeCode = COURSE_CODE_MAP[currentCourse.id] || currentCourse.id.toUpperCase();
+
+  // Active module questions
+  const currentModuleQuestions = currentCourse.bankSoal[activeModuleKey] || Object.values(currentCourse.bankSoal)[0] || [];
+  const totalQuestions = currentModuleQuestions.length || 1;
+  const currentQ = currentModuleQuestions[currentIndex] || currentModuleQuestions[0];
+
+  // Active module title
+  const activeModuleTitle = currentCourse.moduleNames[activeModuleKey] || "Ukuran Pemusatan Data";
+
+  // Calculations for active module
+  const answeredInModule = currentModuleQuestions.filter(q => userAnswers[q.id] !== undefined).length;
+  const correctInModule = currentModuleQuestions.filter(q => userAnswers[q.id] === q.correct).length;
+  const wrongInModule = answeredInModule - correctInModule;
+  const moduleAccuracy = answeredInModule > 0 ? Math.round((correctInModule / answeredInModule) * 100) : 0;
+  const wrongIndices = currentModuleQuestions
+    .map((q, idx) => (userAnswers[q.id] !== undefined && userAnswers[q.id] !== q.correct ? idx + 1 : null))
+    .filter(Boolean);
+
+  // LocalStorage state restore
+  useEffect(() => {
+    try {
+      // Bersihkan seluruh legacy keys dari memori browser
+      ["bank_soal_filkom_v3", "bank_soal_filkom_v2", "bank_soal_filkom_v1", "belajar_pemdas_answers"].forEach(k => {
+        try { localStorage.removeItem(k); } catch (e) {}
+      });
+
+      const saved = localStorage.getItem("bank_soal_kuliah_v3");
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed.userAnswers) setUserAnswers(parsed.userAnswers);
+        if (parsed.activeCourseId && MATA_KULIAH.some(c => c.id === parsed.activeCourseId)) {
+          setActiveCourseId(parsed.activeCourseId);
+        }
+        if (parsed.activeModuleKey) setActiveModuleKey(parsed.activeModuleKey);
+        if (typeof parsed.currentIndex === "number") setCurrentIndex(parsed.currentIndex);
+        if (parsed.currentView) setCurrentView(parsed.currentView);
+      }
+    } catch (e) {
+      console.warn("Storage error", e);
+    }
+  }, []);
+
+  const saveAppState = (answers, cId, mKey, idx, view) => {
+    try {
+      localStorage.setItem("bank_soal_kuliah_v3", JSON.stringify({
+        userAnswers: answers,
+        activeCourseId: cId,
+        activeModuleKey: mKey,
+        currentIndex: idx,
+        currentView: view
+      }));
+    } catch (e) {}
+  };
+
+  // GSAP View Transition Animation
+  useEffect(() => {
+    if (viewContainerRef.current) {
+      gsap.fromTo(
+        viewContainerRef.current,
+        { opacity: 0, y: 16 },
+        { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }
+      );
+    }
+  }, [currentView]);
+
+  // GSAP Question Transition Animation
+  useEffect(() => {
+    if (currentView === "quiz" && questionCardRef.current) {
+      gsap.fromTo(
+        questionCardRef.current,
+        { opacity: 0, x: 10 },
+        { opacity: 1, x: 0, duration: 0.35, ease: "power2.out" }
+      );
+    }
+  }, [currentIndex, currentView]);
+
+  // GSAP Scorecard Donut & Counter Animation
+  useEffect(() => {
+    if (currentView === "summary") {
+      if (donutCircleRef.current) {
+        const circumference = 2 * Math.PI * 70; // r=70
+        const strokeOffset = circumference - (moduleAccuracy / 100) * circumference;
+        gsap.fromTo(
+          donutCircleRef.current,
+          { strokeDashoffset: circumference },
+          { strokeDashoffset: strokeOffset, duration: 1.2, ease: "power3.out" }
+        );
+      }
+      if (counterRef.current) {
+        const countObj = { val: 0 };
+        gsap.to(countObj, {
+          val: moduleAccuracy,
+          duration: 1.2,
+          ease: "power3.out",
+          onUpdate: () => {
+            if (counterRef.current) {
+              counterRef.current.innerText = `${Math.round(countObj.val)}%`;
+            }
+          }
+        });
+      }
+    }
+  }, [currentView, moduleAccuracy]);
+
+  // Actions
+  const handleSelectCourse = (courseId) => {
+    setActiveCourseId(courseId);
+    const target = MATA_KULIAH.find(c => c.id === courseId) || MATA_KULIAH[0];
+    const firstMod = Object.keys(target.bankSoal)[0] || "modul1";
+    setActiveModuleKey(firstMod);
+    setCurrentIndex(0);
+    setCurrentView("mode_select");
+    saveAppState(userAnswers, courseId, firstMod, 0, "mode_select");
+  };
+
+  const handleSelectAnswer = (qId, optIdx) => {
+    if (userAnswers[qId] !== undefined) return;
+    const next = { ...userAnswers, [qId]: optIdx };
+    setUserAnswers(next);
+    saveAppState(next, activeCourseId, activeModuleKey, currentIndex, "quiz");
+
+    // Animate Kotak Pembahasan pop-in
+    setTimeout(() => {
+      if (explanationRef.current) {
+        gsap.fromTo(
+          explanationRef.current,
+          { opacity: 0, y: 12, scale: 0.98 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.4)" }
+        );
+      }
+    }, 40);
+  };
+
+  const handleNextQuestion = () => {
+    if (currentIndex < currentModuleQuestions.length - 1) {
+      const nextIdx = currentIndex + 1;
+      setCurrentIndex(nextIdx);
+      saveAppState(userAnswers, activeCourseId, activeModuleKey, nextIdx, "quiz");
+    } else {
+      setCurrentView("summary");
+      saveAppState(userAnswers, activeCourseId, activeModuleKey, currentIndex, "summary");
+    }
+  };
+
+  const handlePrevQuestion = () => {
+    if (currentIndex > 0) {
+      const prevIdx = currentIndex - 1;
+      setCurrentIndex(prevIdx);
+      saveAppState(userAnswers, activeCourseId, activeModuleKey, prevIdx, "quiz");
+    }
+  };
+
+  const handleResetModule = () => {
+    if (confirm("Kosongkan semua jawaban untuk modul ini?")) {
+      const next = { ...userAnswers };
+      currentModuleQuestions.forEach(q => delete next[q.id]);
+      setUserAnswers(next);
+      setCurrentIndex(0);
+      setCurrentView("quiz");
+      saveAppState(next, activeCourseId, activeModuleKey, 0, "quiz");
+    }
+  };
+
+  const handleResetEntireStorage = () => {
+    if (confirm("Hapus seluruh data progres belajar dan ulangi dari nol?")) {
+      setUserAnswers({});
+      setCurrentIndex(0);
+      setCurrentView("home");
+      saveAppState({}, activeCourseId, activeModuleKey, 0, "home");
+    }
+  };
+
+  // Helper for explanation text parsing
+  const parseExplanationSections = (text) => {
+    if (!text) return { konsep: "", analisis: "", kritis: "" };
+    let konsep = "", analisis = "", kritis = "";
+    const lines = text.split("\n");
+    let activeSection = "";
+
+    lines.forEach(l => {
+      const trimmed = l.trim();
+      if (trimmed.includes("Konsep") || trimmed.includes("KONSEP")) {
+        activeSection = "konsep";
+        konsep += trimmed.replace(/^[📌💡•-]\s*/, "").replace(/^Konsep\s*(Dasar|Kilat)?:\s*/i, "") + " ";
+      } else if (trimmed.includes("Analisis") || trimmed.includes("Langkah") || trimmed.includes("ANALISIS")) {
+        activeSection = "analisis";
+        analisis += trimmed.replace(/^[🔍📋•-]\s*/, "").replace(/^(Analisis|Langkah)\s*(Penyelesaian|Pengerjaan)?:\s*/i, "") + " ";
+      } else if (trimmed.includes("Kritis") || trimmed.includes("Jebakan") || trimmed.includes("POIN")) {
+        activeSection = "kritis";
+        kritis += trimmed.replace(/^[⚠️🛑•-]\s*/, "").replace(/^(Poin Kritis|Jebakan Ujian):\s*/i, "") + " ";
+      } else if (trimmed.includes("Kesimpulan") || trimmed.includes("Jawaban Akhir")) {
+        activeSection = "";
+      } else if (trimmed) {
+        if (activeSection === "konsep") konsep += trimmed + "\n";
+        else if (activeSection === "analisis") analisis += trimmed + "\n";
+        else if (activeSection === "kritis") kritis += trimmed + "\n";
+      }
+    });
+
+    return {
+      konsep: konsep.trim() || text,
+      analisis: analisis.trim(),
+      kritis: kritis.trim()
+    };
+  };
+
+  const isAnswered = currentQ ? userAnswers[currentQ.id] !== undefined : false;
+  const isCorrect = currentQ ? userAnswers[currentQ.id] === currentQ.correct : false;
+  const parsedExp = currentQ ? parseExplanationSections(currentQ.explanation) : {};
+
+  // Compute course overall progress
+  const getCourseProgress = (course) => {
+    const questions = Object.values(course.bankSoal).flat();
+    if (questions.length === 0) return 0;
+    const answered = questions.filter(q => userAnswers[q.id] !== undefined).length;
+    return Math.round((answered / questions.length) * 100);
+  };
+
+  return (
+    <div style={{ minHeight: "100vh", background: "var(--bg)", display: "flex", flexDirection: "column" }}>
+      {/* Top Navigation Bar */}
+      <header style={{
+        background: "var(--surface)",
+        borderBottom: "1px solid var(--border)",
+        padding: "0.85rem 2rem",
+        position: "sticky",
+        top: 0,
+        zIndex: 50
+      }}>
+        <div style={{
+          maxWidth: "1140px",
+          margin: "0 auto",
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center"
+        }}>
+          {/* Brand */}
+          <div
+            onClick={() => { setCurrentView("home"); saveAppState(userAnswers, activeCourseId, activeModuleKey, currentIndex, "home"); }}
+            style={{ display: "flex", alignItems: "center", gap: "0.75rem", cursor: "pointer" }}
+          >
+            <div style={{
+              width: "30px",
+              height: "30px",
+              border: "1.5px solid var(--border)",
+              borderRadius: "6px",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              fontFamily: "var(--font-serif)",
+              fontWeight: 700,
+              fontSize: "1rem",
+              color: "var(--text)"
+            }}>
+              B
+            </div>
+            {currentView === "quiz" ? (
+              <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", fontSize: "0.92rem", fontWeight: 600 }}>
+                <span>{activeCode}</span>
+                <span style={{ color: "var(--text-subtle)" }}>/</span>
+                <span style={{ color: "var(--text-muted)" }}>Modul {currentIndex + 1} · {activeModuleTitle}</span>
+              </div>
+            ) : (
+              <span style={{ fontSize: "1rem", fontWeight: 700, letterSpacing: "-0.01em" }}>
+                Bank Soal
+              </span>
+            )}
+          </div>
+
+          {/* Right Nav Links */}
+          <div style={{ display: "flex", alignItems: "center", gap: "1.5rem" }}>
+            {currentView === "quiz" ? (
+              <div style={{ display: "flex", alignItems: "center", gap: "1.25rem" }}>
+                <span style={{ fontSize: "0.82rem", color: "var(--text-subtle)", display: "flex", alignItems: "center", gap: "0.4rem" }}>
+                  <span>⊙</span> Mode fokus · 1 soal per layar
+                </span>
+                <button
+                  onClick={() => { setCurrentView("mode_select"); saveAppState(userAnswers, activeCourseId, activeModuleKey, currentIndex, "mode_select"); }}
+                  style={{
+                    background: "var(--surface-card)",
+                    border: "1px solid var(--border)",
+                    color: "var(--text)",
+                    padding: "0.35rem 0.85rem",
+                    borderRadius: "9999px",
+                    fontSize: "0.82rem",
+                    fontWeight: 600,
+                    cursor: "pointer"
+                  }}
+                >
+                  Keluar
+                </button>
+              </div>
+            ) : (
+              <>
+                <button
+                  onClick={() => {
+                    setActiveCourseId("aok");
+                    setActiveModuleKey("prediksi_kuis_2");
+                    setCurrentIndex(0);
+                    setCurrentView("quiz");
+                    saveAppState(userAnswers, "aok", "prediksi_kuis_2", 0, "quiz");
+                  }}
+                  style={{
+                    background: "var(--accent-gold-subtle)",
+                    border: "1px solid var(--accent-gold-border)",
+                    color: "var(--accent-gold)",
+                    fontSize: "0.82rem",
+                    fontWeight: 700,
+                    padding: "0.35rem 0.85rem",
+                    borderRadius: "9999px",
+                    cursor: "pointer",
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "0.4rem"
+                  }}
+                >
+                  <span>🎯</span>
+                  <span>Kuis 2 AOK</span>
+                </button>
+                <button
+                  onClick={() => {
+                    setActiveCourseId("pemdas");
+                    setActiveModuleKey("kuis2");
+                    setCurrentIndex(0);
+                    setCurrentView("quiz");
+                    saveAppState(userAnswers, "pemdas", "kuis2", 0, "quiz");
+                  }}
+                  style={{
+                    background: "rgba(0, 169, 181, 0.12)",
+                    border: "1px solid rgba(0, 169, 181, 0.35)",
+                    color: "#00d2df",
+                    fontSize: "0.82rem",
+                    fontWeight: 700,
+                    padding: "0.35rem 0.85rem",
+                    borderRadius: "9999px",
+                    cursor: "pointer",
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "0.4rem"
+                  }}
+                >
+                  <span>💻</span>
+                  <span>Kuis 2 Pemdas</span>
+                </button>
+                <button
+                  onClick={() => { setCurrentView("home"); saveAppState(userAnswers, activeCourseId, activeModuleKey, currentIndex, "home"); }}
+                  style={{
+                    background: "transparent",
+                    border: "none",
+                    color: currentView === "home" ? "var(--text)" : "var(--text-muted)",
+                    fontSize: "0.88rem",
+                    fontWeight: currentView === "home" ? 700 : 500,
+                    cursor: "pointer"
+                  }}
+                >
+                  Mata kuliah
+                </button>
+                <button
+                  onClick={() => { setCurrentView("summary"); saveAppState(userAnswers, activeCourseId, activeModuleKey, currentIndex, "summary"); }}
+                  style={{
+                    background: "transparent",
+                    border: "none",
+                    color: currentView === "summary" ? "var(--text)" : "var(--text-muted)",
+                    fontSize: "0.88rem",
+                    fontWeight: currentView === "summary" ? 700 : 500,
+                    cursor: "pointer"
+                  }}
+                >
+                  Riwayat skor
+                </button>
+                <button
+                  onClick={() => { setCurrentView("diktat"); saveAppState(userAnswers, activeCourseId, activeModuleKey, currentIndex, "diktat"); }}
+                  style={{
+                    background: "transparent",
+                    border: "none",
+                    color: currentView === "diktat" ? "var(--text)" : "var(--text-muted)",
+                    fontSize: "0.88rem",
+                    fontWeight: currentView === "diktat" ? 700 : 500,
+                    cursor: "pointer"
+                  }}
+                >
+                  Ringkasan materi
+                </button>
+              </>
+            )}
+          </div>
+        </div>
+      </header>
+
+      {/* Main Viewport Container */}
+      <div ref={viewContainerRef} style={{ flex: 1, display: "flex", flexDirection: "column" }}>
+        {/* =========================================
+            SCREEN 1: DASHBOARD / HOME (Page 1)
+           ========================================= */}
+        {currentView === "home" && (
+          <main style={{ maxWidth: "1140px", margin: "2.5rem auto 4rem auto", width: "100%", padding: "0 1.5rem" }}>
+            {/* Hero Top Grid */}
+            <div style={{
+              display: "grid",
+              gridTemplateColumns: "1.4fr 1fr",
+              gap: "2.5rem",
+              alignItems: "start",
+              marginBottom: "3.5rem"
+            }}>
+              {/* Left Column */}
+              <div>
+                <div style={{
+                  color: "var(--accent-gold)",
+                  fontFamily: "var(--font-mono)",
+                  fontSize: "0.75rem",
+                  fontWeight: 700,
+                  letterSpacing: "0.08em",
+                  textTransform: "uppercase",
+                  marginBottom: "0.75rem"
+                }}>
+                  Bank Soal Kuliah
+                </div>
+                <h1 style={{
+                  fontSize: "3rem",
+                  fontWeight: 600,
+                  lineHeight: 1.15,
+                  marginBottom: "1.25rem",
+                  color: "var(--text)"
+                }}>
+                  Pilih mata kuliah, lalu<br />mulai latihan.
+                </h1>
+                <p style={{
+                  fontSize: "0.98rem",
+                  lineHeight: 1.6,
+                  color: "var(--text-muted)",
+                  maxWidth: "520px",
+                  marginBottom: "1.5rem"
+                }}>
+                  Setiap jawaban dinilai saat kamu memilih opsi. Skor tersimpan di perangkatmu, dan tiap soal punya kotak pembahasan.
+                </p>
+
+                {/* Feature Checkmarks */}
+                <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
+                  {["Opsi A sampai E", "Satu soal per layar", "Ringkasan materi"].map((feat, i) => (
+                    <div
+                      key={i}
+                      style={{
+                        background: "var(--surface-card)",
+                        border: "1px solid var(--border)",
+                        padding: "0.35rem 0.85rem",
+                        borderRadius: "9999px",
+                        fontSize: "0.82rem",
+                        color: "var(--text-muted)",
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "0.4rem"
+                      }}
+                    >
+                      <span style={{ color: "var(--accent-gold)" }}>✓</span>
+                      <span>{feat}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Right Column: Lanjutkan Card */}
+              <div style={{
+                background: "var(--surface)",
+                border: "1px solid var(--border)",
+                borderRadius: "var(--radius-xl)",
+                padding: "1.75rem 2rem",
+                boxShadow: "0 10px 30px rgba(0,0,0,0.3)"
+              }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1rem" }}>
+                  <span style={{
+                    fontFamily: "var(--font-mono)",
+                    fontSize: "0.75rem",
+                    fontWeight: 700,
+                    letterSpacing: "0.08em",
+                    color: "var(--text-subtle)",
+                    textTransform: "uppercase"
+                  }}>
+                    Lanjutkan
+                  </span>
+                  <span style={{
+                    background: "var(--surface-hover)",
+                    border: "1px solid var(--border)",
+                    padding: "0.2rem 0.65rem",
+                    borderRadius: "9999px",
+                    fontSize: "0.75rem",
+                    color: "var(--text-muted)"
+                  }}>
+                    Modul 3
+                  </span>
+                </div>
+
+                <div style={{ fontSize: "2.2rem", fontWeight: 800, fontFamily: "var(--font-serif)", color: "var(--text)", lineHeight: 1 }}>
+                  STAT
+                </div>
+                <div style={{ fontSize: "0.95rem", color: "var(--text-muted)", marginTop: "0.35rem", marginBottom: "1.5rem" }}>
+                  Ukuran Pemusatan Data
+                </div>
+
+                <div style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  fontSize: "0.85rem",
+                  color: "var(--text-muted)",
+                  borderTop: "1px solid var(--border)",
+                  paddingTop: "0.85rem",
+                  marginBottom: "1.5rem"
+                }}>
+                  <span>Soal 7 dari 20</span>
+                  <span>Akurasi 83%</span>
+                </div>
+
+                <button
+                  onClick={() => {
+                    setActiveCourseId("statprob");
+                    setActiveModuleKey("ukuran_pemusatan");
+                    setCurrentIndex(0);
+                    setCurrentView("quiz");
+                    saveAppState(userAnswers, "statprob", "ukuran_pemusatan", 0, "quiz");
+                  }}
+                  className="btn-gold"
+                  style={{
+                    width: "100%",
+                    padding: "0.85rem",
+                    borderRadius: "var(--radius-md)",
+                    fontSize: "0.92rem"
+                  }}
+                >
+                  Lanjutkan latihan →
+                </button>
+              </div>
+            </div>
+
+            {/* ==============================================================
+                SPECIAL DEDICATED SECTION: SIMULASI & PREDIKSI KUIS 2 AOK
+               ============================================================== */}
+            {/* ==============================================================
+                SPECIAL DEDICATED SECTION: SIMULASI & PREDIKSI KUIS 2 (AOK & PEMDAS)
+               ============================================================== */}
+            <div style={{ marginBottom: "3.5rem" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "0.75rem", marginBottom: "1.25rem" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>
+                  <span style={{
+                    background: "var(--accent-gold)",
+                    color: "#0a0a0c",
+                    fontSize: "0.72rem",
+                    fontWeight: 800,
+                    letterSpacing: "0.08em",
+                    textTransform: "uppercase",
+                    padding: "0.25rem 0.65rem",
+                    borderRadius: "9999px"
+                  }}>
+                    ⚡ PERSIAPAN INTENSIF KUIS 2 BESOK
+                  </span>
+                  <span style={{ color: "var(--text-muted)", fontSize: "0.85rem" }}>
+                    Dua Paket Drill Prediksi Ujian
+                  </span>
+                </div>
+                <span style={{ fontSize: "0.8rem", color: "var(--text-subtle)", fontFamily: "var(--font-mono)" }}>
+                  Total 80 Soal Prediksi (40 Soal / Matkul) · Pembahasan Instan Per Langkah
+                </span>
+              </div>
+
+              <div style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fit, minmax(380px, 1fr))",
+                gap: "1.5rem"
+              }}>
+                {/* CARD 1: PREDIKSI KUIS 2 AOK */}
+                <div style={{
+                  background: "linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(18, 18, 22, 0.98) 100%)",
+                  border: "1.5px solid var(--accent-gold-border)",
+                  borderRadius: "var(--radius-xl)",
+                  padding: "2rem",
+                  boxShadow: "0 10px 35px rgba(0,0,0,0.3)",
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "space-between"
+                }}>
+                  <div>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1rem" }}>
+                      <span style={{
+                        color: "var(--accent-gold)",
+                        fontFamily: "var(--font-mono)",
+                        fontSize: "0.78rem",
+                        fontWeight: 700,
+                        textTransform: "uppercase",
+                        letterSpacing: "0.06em"
+                      }}>
+                        🖥️ AOK · SEMUA BAB
+                      </span>
+                      <span style={{ fontSize: "0.78rem", color: "var(--text-subtle)", fontFamily: "var(--font-mono)" }}>
+                        40 Soal Studi Kasus
+                      </span>
+                    </div>
+
+                    <h3 style={{ fontSize: "1.65rem", fontWeight: 600, color: "var(--text)", marginBottom: "0.75rem", lineHeight: 1.3 }}>
+                      Prediksi Kuis 2 AOK
+                    </h3>
+
+                    <p style={{ fontSize: "0.9rem", lineHeight: 1.6, color: "var(--text-muted)", marginBottom: "1.5rem" }}>
+                      Mencakup Bab 1–10, 13–14 & Logika Digital. Soal perhitungan: <strong>Hukum Amdahl</strong>, <strong>IEEE 754 Floating Point</strong>, <strong>Algoritma Booth</strong>, <strong>Cache 4-Way</strong>, <strong>Hamming Code SEC-DED</strong>, <strong>TLB & EAT</strong>, <strong>Little-Endian</strong>, <strong>Pipeline Hazards</strong>, <strong>DMA</strong>, <strong>RAID 6</strong>, <strong>Komputer IAS</strong>, dan <strong>ARM ISA</strong>.
+                    </p>
+                  </div>
+
+                  <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", alignItems: "center" }}>
+                    <button
+                      onClick={() => {
+                        setActiveCourseId("aok");
+                        setActiveModuleKey("prediksi_kuis_2");
+                        setCurrentIndex(0);
+                        setCurrentView("quiz");
+                        saveAppState(userAnswers, "aok", "prediksi_kuis_2", 0, "quiz");
+                      }}
+                      className="btn-gold"
+                      style={{
+                        padding: "0.75rem 1.4rem",
+                        borderRadius: "var(--radius-md)",
+                        fontSize: "0.88rem",
+                        fontWeight: 700,
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "0.45rem",
+                        cursor: "pointer"
+                      }}
+                    >
+                      <span>🚀</span>
+                      <span>Mulai Kuis 2 AOK →</span>
+                    </button>
+
+                    <button
+                      onClick={() => {
+                        setActiveCourseId("aok");
+                        setActiveModuleKey("prediksi_kuis_2");
+                        setCurrentIndex(0);
+                        setCurrentView("diktat");
+                        saveAppState(userAnswers, "aok", "prediksi_kuis_2", 0, "diktat");
+                      }}
+                      className="btn-ghost"
+                      style={{
+                        padding: "0.75rem 1.15rem",
+                        borderRadius: "var(--radius-md)",
+                        fontSize: "0.85rem",
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "0.4rem",
+                        cursor: "pointer"
+                      }}
+                    >
+                      <span>📖</span>
+                      <span>Formula & Rumus</span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* CARD 2: PREDIKSI KUIS 2 PEMDAS */}
+                <div style={{
+                  background: "linear-gradient(135deg, rgba(0, 169, 181, 0.08) 0%, rgba(18, 20, 24, 0.98) 100%)",
+                  border: "1.5px solid rgba(0, 169, 181, 0.35)",
+                  borderRadius: "var(--radius-xl)",
+                  padding: "2rem",
+                  boxShadow: "0 10px 35px rgba(0,0,0,0.3)",
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "space-between"
+                }}>
+                  <div>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1rem" }}>
+                      <span style={{
+                        color: "#00d2df",
+                        fontFamily: "var(--font-mono)",
+                        fontSize: "0.78rem",
+                        fontWeight: 700,
+                        textTransform: "uppercase",
+                        letterSpacing: "0.06em"
+                      }}>
+                        💻 PEMDAS · POST-UTS & OOP
+                      </span>
+                      <span style={{ fontSize: "0.78rem", color: "var(--text-subtle)", fontFamily: "var(--font-mono)" }}>
+                        40 Soal Studi Kasus
+                      </span>
+                    </div>
+
+                    <h3 style={{ fontSize: "1.65rem", fontWeight: 600, color: "var(--text)", marginBottom: "0.75rem", lineHeight: 1.3 }}>
+                      Prediksi Kuis 2 Pemdas (Java)
+                    </h3>
+
+                    <p style={{ fontSize: "0.9rem", lineHeight: 1.6, color: "var(--text-muted)", marginBottom: "1.5rem" }}>
+                      Mencakup materi pasca-UTS hingga OOP: <strong>Pass-by-Value & Heap Mutation</strong>, <strong>Call Stack Rekursi</strong>, <strong>String Pool (== vs .equals())</strong>, <strong>Ragged Array 2D</strong>, <strong>Binary Search</strong>, <strong>Bubble Sort Pass</strong>, <strong>Static vs Instance</strong>, <strong>Constructor this() & super()</strong>, <strong>Dynamic Dispatch</strong>, <strong>Array of Objects</strong>, dan <strong>Blok finally</strong>.
+                    </p>
+                  </div>
+
+                  <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", alignItems: "center" }}>
+                    <button
+                      onClick={() => {
+                        setActiveCourseId("pemdas");
+                        setActiveModuleKey("kuis2");
+                        setCurrentIndex(0);
+                        setCurrentView("quiz");
+                        saveAppState(userAnswers, "pemdas", "kuis2", 0, "quiz");
+                      }}
+                      style={{
+                        background: "#00A9B5",
+                        color: "#ffffff",
+                        border: "none",
+                        padding: "0.75rem 1.4rem",
+                        borderRadius: "var(--radius-md)",
+                        fontSize: "0.88rem",
+                        fontWeight: 700,
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "0.45rem",
+                        cursor: "pointer",
+                        transition: "all 0.2s"
+                      }}
+                    >
+                      <span>🚀</span>
+                      <span>Mulai Kuis 2 Pemdas →</span>
+                    </button>
+
+                    <button
+                      onClick={() => {
+                        setActiveCourseId("pemdas");
+                        setActiveModuleKey("kuis2");
+                        setCurrentIndex(0);
+                        setCurrentView("diktat");
+                        saveAppState(userAnswers, "pemdas", "kuis2", 0, "diktat");
+                      }}
+                      className="btn-ghost"
+                      style={{
+                        padding: "0.75rem 1.15rem",
+                        borderRadius: "var(--radius-md)",
+                        fontSize: "0.85rem",
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "0.4rem",
+                        cursor: "pointer"
+                      }}
+                    >
+                      <span>📖</span>
+                      <span>Cheat Sheet OOP</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Courses Section Header */}
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1.25rem" }}>
+              <h2 style={{ fontSize: "1.5rem", fontWeight: 600, color: "var(--text)" }}>
+                Mata kuliah
+              </h2>
+              <span style={{ fontSize: "0.85rem", color: "var(--text-subtle)" }}>
+                7 tersedia
+              </span>
+            </div>
+
+            {/* 7 Courses Grid */}
+            <div style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))",
+              gap: "1.25rem",
+              marginBottom: "3.5rem"
+            }}>
+              {MATA_KULIAH.map((c) => {
+                const code = COURSE_CODE_MAP[c.id] || c.id.toUpperCase();
+                const countText = COURSE_MODULE_COUNT[c.id] || "6 modul · 120 soal";
+                const progress = getCourseProgress(c);
+
+                return (
+                  <div
+                    key={c.id}
+                    onClick={() => handleSelectCourse(c.id)}
+                    className="card-hover-fx"
+                    style={{
+                      background: "var(--surface)",
+                      border: "1px solid var(--border)",
+                      borderRadius: "var(--radius-lg)",
+                      padding: "1.5rem",
+                      cursor: "pointer",
+                      display: "flex",
+                      flexDirection: "column",
+                      justifyContent: "space-between",
+                      minHeight: "165px"
+                    }}
+                  >
+                    <div>
+                      <div style={{
+                        fontSize: "1.45rem",
+                        fontWeight: 700,
+                        fontFamily: "var(--font-serif)",
+                        color: "var(--text)",
+                        marginBottom: "0.25rem"
+                      }}>
+                        {code}
+                      </div>
+                      <div style={{ fontSize: "0.82rem", color: "var(--text-subtle)" }}>
+                        {countText}
+                      </div>
+                    </div>
+
+                    <div style={{ marginTop: "1.75rem" }}>
+                      {/* Thin Gold Progress Bar */}
+                      <div style={{
+                        width: "100%",
+                        height: "3px",
+                        background: "var(--surface-card)",
+                        borderRadius: "2px",
+                        overflow: "hidden",
+                        marginBottom: "0.65rem"
+                      }}>
+                        <div style={{
+                          height: "100%",
+                          width: `${progress}%`,
+                          background: "var(--accent-gold)"
+                        }}></div>
+                      </div>
+
+                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                        <span style={{ fontSize: "0.8rem", color: "var(--text-muted)" }}>
+                          {progress > 0 ? `${progress}% selesai` : "Belum dimulai"}
+                        </span>
+                        <div style={{
+                          width: "28px",
+                          height: "28px",
+                          borderRadius: "50%",
+                          border: "1px solid var(--border)",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          fontSize: "0.85rem",
+                          color: "var(--text-muted)"
+                        }}>
+                          →
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Bottom Footer Row */}
+            <div style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              borderTop: "1px solid var(--border)",
+              paddingTop: "1.5rem",
+              fontSize: "0.82rem",
+              color: "var(--text-subtle)"
+            }}>
+              <span>Skor tersimpan di LocalStorage perangkat ini.</span>
+              <button
+                onClick={handleResetEntireStorage}
+                style={{
+                  background: "transparent",
+                  border: "none",
+                  color: "var(--text-subtle)",
+                  cursor: "pointer",
+                  fontSize: "0.82rem",
+                  textDecoration: "underline"
+                }}
+              >
+                Hapus data browser untuk mengulang dari nol.
+              </button>
+            </div>
+          </main>
+        )}
+
+        {/* =========================================
+            SCREEN 2: MODE SELECT (Page 2)
+           ========================================= */}
+        {currentView === "mode_select" && (
+          <main style={{ maxWidth: "1040px", margin: "3rem auto", width: "100%", padding: "0 1.5rem" }}>
+            {/* Top Back Link */}
+            <button
+              onClick={() => { setCurrentView("home"); saveAppState(userAnswers, activeCourseId, activeModuleKey, currentIndex, "home"); }}
+              style={{
+                background: "transparent",
+                border: "none",
+                color: "var(--text-muted)",
+                fontSize: "0.88rem",
+                display: "flex",
+                alignItems: "center",
+                gap: "0.4rem",
+                cursor: "pointer",
+                marginBottom: "1.5rem"
+              }}
+            >
+              ← Semua mata kuliah
+            </button>
+
+            {/* Title Header */}
+            <div style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "flex-end",
+              flexWrap: "wrap",
+              gap: "1rem",
+              marginBottom: "2.5rem"
+            }}>
+              <div>
+                <div style={{
+                  color: "var(--accent-gold)",
+                  fontFamily: "var(--font-mono)",
+                  fontSize: "0.75rem",
+                  fontWeight: 700,
+                  letterSpacing: "0.08em",
+                  textTransform: "uppercase",
+                  marginBottom: "0.5rem"
+                }}>
+                  {activeCode} · BANK SOAL DIMUAT
+                </div>
+                <h1 style={{
+                  fontSize: "2.6rem",
+                  fontWeight: 600,
+                  color: "var(--text)"
+                }}>
+                  Mau belajar dengan cara apa?
+                </h1>
+              </div>
+
+              {/* Ready Badge */}
+              <div style={{
+                background: "var(--surface)",
+                border: "1px solid var(--border)",
+                padding: "0.65rem 1.25rem",
+                borderRadius: "var(--radius-md)",
+                display: "flex",
+                alignItems: "center",
+                gap: "0.75rem"
+              }}>
+                <span style={{ fontSize: "1.2rem" }}>🗄️</span>
+                <div>
+                  <div style={{ fontSize: "0.88rem", fontWeight: 700, color: "var(--text)" }}>120 soal siap</div>
+                  <div style={{ fontSize: "0.75rem", color: "var(--text-subtle)" }}>6 modul · tercatat di perangkat</div>
+                </div>
+              </div>
+            </div>
+
+            {/* Two Large Choice Cards */}
+            <div style={{
+              display: "grid",
+              gridTemplateColumns: "1fr 1fr",
+              gap: "1.75rem"
+            }}>
+              {/* Card 1: Ringkasan Materi */}
+              <div
+                onClick={() => { setCurrentView("diktat"); saveAppState(userAnswers, activeCourseId, activeModuleKey, currentIndex, "diktat"); }}
+                className="card-hover-fx"
+                style={{
+                  background: "var(--surface)",
+                  border: "1px solid var(--border)",
+                  borderRadius: "var(--radius-xl)",
+                  padding: "2rem",
+                  cursor: "pointer",
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "space-between",
+                  minHeight: "260px"
+                }}
+              >
+                <div>
+                  <div style={{
+                    width: "48px",
+                    height: "48px",
+                    borderRadius: "12px",
+                    background: "var(--surface-card)",
+                    border: "1px solid var(--border)",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    fontSize: "1.3rem",
+                    marginBottom: "1.5rem"
+                  }}>
+                    📖
+                  </div>
+                  <h3 style={{ fontSize: "1.65rem", fontWeight: 600, marginBottom: "0.75rem", color: "var(--text)" }}>
+                    Ringkasan Materi
+                  </h3>
+                  <p style={{ fontSize: "0.92rem", lineHeight: 1.6, color: "var(--text-muted)" }}>
+                    Poin teori, format memori, dan rumus dalam satu halaman per modul. Baca dulu, lalu kembali ke latihan.
+                  </p>
+                </div>
+
+                <div style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  borderTop: "1px solid var(--border)",
+                  paddingTop: "1.25rem",
+                  marginTop: "1.5rem",
+                  fontSize: "0.88rem",
+                  color: "var(--text-muted)"
+                }}>
+                  <span>6 modul</span>
+                  <span style={{ color: "var(--text)", fontWeight: 600 }}>Buka materi →</span>
+                </div>
+              </div>
+
+              {/* Card 2: Latihan Soal (Recommended) */}
+              <div
+                onClick={() => { setCurrentView("quiz"); saveAppState(userAnswers, activeCourseId, activeModuleKey, currentIndex, "quiz"); }}
+                className="card-hover-fx"
+                style={{
+                  background: "var(--surface)",
+                  border: "1.5px solid var(--accent-gold-border)",
+                  borderRadius: "var(--radius-xl)",
+                  padding: "2rem",
+                  cursor: "pointer",
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "space-between",
+                  minHeight: "260px",
+                  position: "relative"
+                }}
+              >
+                {/* Gold Recommended Tag */}
+                <div style={{
+                  position: "absolute",
+                  top: "1.75rem",
+                  right: "1.75rem",
+                  background: "var(--accent-gold-subtle)",
+                  color: "var(--accent-gold)",
+                  border: "1px solid var(--accent-gold-border)",
+                  fontSize: "0.72rem",
+                  fontWeight: 800,
+                  letterSpacing: "0.06em",
+                  textTransform: "uppercase",
+                  padding: "0.25rem 0.65rem",
+                  borderRadius: "9999px"
+                }}>
+                  Direkomendasikan
+                </div>
+
+                <div>
+                  <div style={{
+                    width: "48px",
+                    height: "48px",
+                    borderRadius: "12px",
+                    background: "var(--accent-gold-subtle)",
+                    border: "1px solid var(--accent-gold-border)",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    fontSize: "1.3rem",
+                    marginBottom: "1.5rem"
+                  }}>
+                    ✏️
+                  </div>
+                  <h3 style={{ fontSize: "1.65rem", fontWeight: 600, marginBottom: "0.75rem", color: "var(--text)" }}>
+                    Latihan Soal
+                  </h3>
+                  <p style={{ fontSize: "0.92rem", lineHeight: 1.6, color: "var(--text-muted)" }}>
+                    Satu soal per layar dengan opsi A sampai E. Hijau untuk jawaban benar, merah untuk salah, lalu kotak pembahasan terbuka.
+                  </p>
+                </div>
+
+                <div style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  borderTop: "1px solid var(--border)",
+                  paddingTop: "1.25rem",
+                  marginTop: "1.5rem",
+                  fontSize: "0.88rem",
+                  color: "var(--text-muted)"
+                }}>
+                  <span>Modul 3 · soal 7 dari 20</span>
+                  <span style={{ color: "var(--accent-gold)", fontWeight: 700 }}>Mulai latihan →</span>
+                </div>
+              </div>
+            </div>
+          </main>
+        )}
+
+        {/* =========================================
+            SCREEN 3: RINGKASAN MATERI / DIKTAT (Page 3)
+           ========================================= */}
+        {currentView === "diktat" && (
+          <main style={{ maxWidth: "1140px", margin: "2rem auto 4rem auto", width: "100%", padding: "0 1.5rem" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "260px 1fr", gap: "2.5rem" }}>
+              {/* Left Sidebar */}
+              <div>
+                <button
+                  onClick={() => { setCurrentView("mode_select"); saveAppState(userAnswers, activeCourseId, activeModuleKey, currentIndex, "mode_select"); }}
+                  style={{
+                    background: "transparent",
+                    border: "none",
+                    color: "var(--text-muted)",
+                    fontSize: "0.85rem",
+                    cursor: "pointer",
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "0.4rem",
+                    marginBottom: "1.5rem"
+                  }}
+                >
+                  ← Mode belajar
+                </button>
+
+                <div style={{ fontSize: "2.2rem", fontWeight: 800, fontFamily: "var(--font-serif)", color: "var(--text)", lineHeight: 1 }}>
+                  {activeCode}
+                </div>
+                <div style={{ fontSize: "0.82rem", color: "var(--text-subtle)", marginTop: "0.25rem", marginBottom: "1.5rem" }}>
+                  6 modul
+                </div>
+
+                {/* Vertical Module List */}
+                <div style={{ display: "flex", flexDirection: "column", gap: "0.35rem" }}>
+                  {Object.entries(currentCourse.moduleNames).map(([key, name], i) => {
+                    const isActive = activeModuleKey === key;
+                    const num = String(i + 1).padStart(2, "0");
+                    return (
+                      <button
+                        key={key}
+                        onClick={() => { setActiveModuleKey(key); setCurrentIndex(0); saveAppState(userAnswers, activeCourseId, key, 0, "diktat"); }}
+                        style={{
+                          textAlign: "left",
+                          padding: "0.6rem 0.85rem",
+                          borderRadius: "var(--radius-md)",
+                          background: isActive ? "var(--surface-hover)" : "transparent",
+                          border: isActive ? "1px solid var(--accent-gold-border)" : "1px solid transparent",
+                          color: isActive ? "var(--accent-gold)" : "var(--text-muted)",
+                          fontSize: "0.85rem",
+                          fontWeight: isActive ? 700 : 500,
+                          cursor: "pointer",
+                          display: "flex",
+                          alignItems: "center",
+                          gap: "0.65rem"
+                        }}
+                      >
+                        <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.75rem", opacity: 0.7 }}>{num}</span>
+                        <span style={{ flex: 1, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{name}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Right Content Area */}
+              <div>
+                <div style={{
+                  color: "var(--accent-gold)",
+                  fontFamily: "var(--font-mono)",
+                  fontSize: "0.75rem",
+                  fontWeight: 700,
+                  letterSpacing: "0.08em",
+                  textTransform: "uppercase",
+                  marginBottom: "0.4rem"
+                }}>
+                  MODUL 3 · RINGKASAN MATERI
+                </div>
+                <h1 style={{ fontSize: "2.4rem", fontWeight: 600, color: "var(--text)", marginBottom: "2rem" }}>
+                  {activeModuleTitle}
+                </h1>
+
+                {/* Section 1: Poin Teori */}
+                <div style={{
+                  background: "var(--surface)",
+                  border: "1px solid var(--border)",
+                  borderRadius: "var(--radius-lg)",
+                  padding: "1.75rem",
+                  marginBottom: "1.5rem"
+                }}>
+                  <div style={{
+                    fontFamily: "var(--font-mono)",
+                    fontSize: "0.72rem",
+                    fontWeight: 700,
+                    letterSpacing: "0.08em",
+                    color: "var(--accent-gold)",
+                    textTransform: "uppercase",
+                    marginBottom: "1.25rem"
+                  }}>
+                    POIN TEORI
+                  </div>
+
+                  <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+                    {[
+                      { term: "Mean", desc: "Rata-rata hitung: jumlah seluruh nilai dibagi banyaknya data. Satu nilai ekstrem menggeser mean." },
+                      { term: "Median", desc: "Nilai tengah setelah data diurutkan. Nilai ekstrem tidak banyak memengaruhinya." },
+                      { term: "Modus", desc: "Nilai dengan frekuensi tertinggi. Satu data bisa punya lebih dari satu modus, atau tidak punya sama sekali." }
+                    ].map((row, i) => (
+                      <div key={i} style={{ display: "grid", gridTemplateColumns: "110px 1fr", gap: "1rem", fontSize: "0.92rem", lineHeight: 1.6 }}>
+                        <span style={{ fontWeight: 700, color: "var(--text)" }}>{row.term}</span>
+                        <span style={{ color: "var(--text-muted)" }}>{row.desc}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Section 2: Format Memori */}
+                <div style={{
+                  background: "var(--surface)",
+                  border: "1px solid var(--border)",
+                  borderRadius: "var(--radius-lg)",
+                  padding: "1.75rem",
+                  marginBottom: "1.5rem"
+                }}>
+                  <div style={{
+                    fontFamily: "var(--font-mono)",
+                    fontSize: "0.72rem",
+                    fontWeight: 700,
+                    letterSpacing: "0.08em",
+                    color: "var(--accent-gold)",
+                    textTransform: "uppercase",
+                    marginBottom: "1.25rem"
+                  }}>
+                    FORMAT MEMORI
+                  </div>
+
+                  <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "1rem" }}>
+                    {[
+                      { title: "Mean = Merata", sub: "Semua nilai dibagi rata." },
+                      { title: "Median = Menengah", sub: "Urutkan, ambil yang di tengah." },
+                      { title: "Modus = Muncul", sub: "Yang paling sering muncul." }
+                    ].map((box, i) => (
+                      <div key={i} style={{
+                        background: "var(--surface-card)",
+                        border: "1px solid var(--border)",
+                        borderRadius: "var(--radius-md)",
+                        padding: "1rem"
+                      }}>
+                        <div style={{ fontSize: "0.95rem", fontWeight: 700, color: "var(--text)", marginBottom: "0.25rem" }}>
+                          {box.title}
+                        </div>
+                        <div style={{ fontSize: "0.82rem", color: "var(--text-subtle)" }}>
+                          {box.sub}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Section 3: Rumus */}
+                <div style={{
+                  background: "var(--surface)",
+                  border: "1px solid var(--border)",
+                  borderRadius: "var(--radius-lg)",
+                  padding: "1.75rem",
+                  marginBottom: "2rem"
+                }}>
+                  <div style={{
+                    fontFamily: "var(--font-mono)",
+                    fontSize: "0.72rem",
+                    fontWeight: 700,
+                    letterSpacing: "0.08em",
+                    color: "var(--accent-gold)",
+                    textTransform: "uppercase",
+                    marginBottom: "1.25rem"
+                  }}>
+                    RUMUS
+                  </div>
+
+                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem", marginBottom: "1rem" }}>
+                    <div style={{ background: "var(--surface-card)", border: "1px solid var(--border)", borderRadius: "var(--radius-md)", padding: "1.25rem" }}>
+                      <div style={{ fontSize: "0.75rem", color: "var(--text-subtle)", marginBottom: "0.4rem" }}>Mean</div>
+                      <div style={{ fontSize: "1.1rem", fontFamily: "var(--font-serif)", fontStyle: "italic", color: "var(--text)" }}>
+                        x̄ = (x₁ + x₂ + … + xₙ) / n
+                      </div>
+                    </div>
+                    <div style={{ background: "var(--surface-card)", border: "1px solid var(--border)", borderRadius: "var(--radius-md)", padding: "1.25rem" }}>
+                      <div style={{ fontSize: "0.75rem", color: "var(--text-subtle)", marginBottom: "0.4rem" }}>Median, n ganjil</div>
+                      <div style={{ fontSize: "1.1rem", fontFamily: "var(--font-serif)", fontStyle: "italic", color: "var(--text)" }}>
+                        Me = x₍ₙ₊₁₎⸝₂
+                      </div>
+                    </div>
+                  </div>
+
+                  <div style={{ background: "var(--surface-card)", border: "1px solid var(--border)", borderRadius: "var(--radius-md)", padding: "1.25rem" }}>
+                    <div style={{ fontSize: "0.75rem", color: "var(--text-subtle)", marginBottom: "0.4rem" }}>Median, n genap</div>
+                    <div style={{ fontSize: "1.1rem", fontFamily: "var(--font-serif)", fontStyle: "italic", color: "var(--text)" }}>
+                      Me = (x₍ₙ⸝₂₎ + x₍ₙ⸝₂₊₁₎) / 2
+                    </div>
+                  </div>
+                </div>
+
+                {/* Footer Bar */}
+                <div style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  borderTop: "1px solid var(--border)",
+                  paddingTop: "1.5rem"
+                }}>
+                  <span style={{ fontSize: "0.88rem", color: "var(--text-muted)" }}>
+                    Sudah paham? Uji di latihan modul 3.
+                  </span>
+                  <button
+                    onClick={() => { setCurrentView("quiz"); saveAppState(userAnswers, activeCourseId, activeModuleKey, 0, "quiz"); }}
+                    className="btn-gold"
+                    style={{ padding: "0.65rem 1.4rem", borderRadius: "var(--radius-md)", fontSize: "0.88rem" }}
+                  >
+                    ← Kembali ke Latihan Soal
+                  </button>
+                </div>
+              </div>
+            </div>
+          </main>
+        )}
+
+        {/* =========================================
+            SCREEN 4: LATIHAN SOAL / QUIZ (Page 4 & 6)
+           ========================================= */}
+        {currentView === "quiz" && (
+          <main style={{ maxWidth: "1140px", margin: "2rem auto 4rem auto", width: "100%", padding: "0 1.5rem" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "1.45fr 1fr", gap: "2.5rem", alignItems: "start" }}>
+              {/* Left Column: Question Card & Solution */}
+              <div ref={questionCardRef}>
+                <div style={{
+                  background: "var(--surface)",
+                  border: "1px solid var(--border)",
+                  borderRadius: "var(--radius-xl)",
+                  padding: "2rem",
+                  boxShadow: "0 8px 30px rgba(0,0,0,0.2)",
+                  marginBottom: "1.5rem"
+                }}>
+                  {/* Meta Tag */}
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1rem" }}>
+                    <span style={{
+                      fontFamily: "var(--font-mono)",
+                      fontSize: "0.75rem",
+                      fontWeight: 700,
+                      letterSpacing: "0.08em",
+                      color: "var(--accent-gold)",
+                      textTransform: "uppercase"
+                    }}>
+                      SOAL {currentIndex + 1} DARI {totalQuestions}
+                    </span>
+                    <span style={{ fontSize: "0.8rem", color: "var(--text-subtle)" }}>
+                      Pilih satu jawaban
+                    </span>
+                  </div>
+
+                  {/* Question Statement in Serif */}
+                  <h2 style={{
+                    fontSize: "1.45rem",
+                    fontWeight: 600,
+                    lineHeight: 1.45,
+                    color: "var(--text)",
+                    marginBottom: "1.25rem"
+                  }}>
+                    {currentQ?.question}
+                  </h2>
+
+                  {/* Data Pills (e.g. 6 9 4 7 12 6 10) */}
+                  {currentQ?.dataPills && (
+                    <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", marginBottom: "1.5rem" }}>
+                      {currentQ.dataPills.map((val, i) => (
+                        <div
+                          key={i}
+                          style={{
+                            width: "36px",
+                            height: "36px",
+                            borderRadius: "var(--radius-sm)",
+                            background: "var(--surface-card)",
+                            border: "1px solid var(--border)",
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            fontFamily: "var(--font-mono)",
+                            fontSize: "0.92rem",
+                            fontWeight: 700,
+                            color: "var(--text)"
+                          }}
+                        >
+                          {val}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {/* Code snippet fallback */}
+                  {currentQ?.code && !currentQ?.dataPills && (
+                    <pre style={{
+                      background: "var(--code-bg)",
+                      border: "1px solid var(--border)",
+                      borderRadius: "var(--radius-sm)",
+                      padding: "0.85rem 1rem",
+                      fontSize: "0.84rem",
+                      fontFamily: "var(--font-mono)",
+                      color: "var(--text)",
+                      marginBottom: "1.5rem",
+                      overflowX: "auto"
+                    }}>
+                      <code>{currentQ.code}</code>
+                    </pre>
+                  )}
+
+                  {/* Options (A, B, C, D, E) */}
+                  <div style={{ display: "grid", gap: "0.65rem" }}>
+                    {currentQ?.options.map((opt, optIdx) => {
+                      let cardBg = "var(--surface-card)";
+                      let borderCol = "var(--border)";
+                      let textColor = "var(--text)";
+                      let letterBg = "var(--surface)";
+                      let letterColor = "var(--text-muted)";
+                      let letterBorder = "var(--border)";
+                      let showCheck = false;
+                      let showCross = false;
+
+                      if (isAnswered) {
+                        if (optIdx === currentQ.correct) {
+                          cardBg = "var(--success-bg)";
+                          borderCol = "var(--success-border)";
+                          textColor = "var(--success)";
+                          letterBg = "var(--success)";
+                          letterColor = "#141006";
+                          letterBorder = "var(--success)";
+                          showCheck = true;
+                        } else if (optIdx === userAnswers[currentQ.id]) {
+                          cardBg = "var(--danger-bg)";
+                          borderCol = "var(--danger-border)";
+                          textColor = "var(--danger)";
+                          letterBg = "var(--danger)";
+                          letterColor = "#ffffff";
+                          letterBorder = "var(--danger)";
+                          showCross = true;
+                        } else {
+                          cardBg = "transparent";
+                          textColor = "var(--text-subtle)";
+                        }
+                      }
+
+                      return (
+                        <button
+                          key={optIdx}
+                          disabled={isAnswered}
+                          onClick={() => handleSelectAnswer(currentQ.id, optIdx)}
+                          style={{
+                            textAlign: "left",
+                            padding: "0.85rem 1.15rem",
+                            borderRadius: "var(--radius-md)",
+                            background: cardBg,
+                            border: `1.5px solid ${borderCol}`,
+                            color: textColor,
+                            fontSize: "0.95rem",
+                            fontWeight: isAnswered && optIdx === currentQ.correct ? 700 : 500,
+                            cursor: isAnswered ? "default" : "pointer",
+                            display: "flex",
+                            alignItems: "center",
+                            gap: "0.9rem",
+                            transition: "all 0.15s ease"
+                          }}
+                        >
+                          <span style={{
+                            width: "28px",
+                            height: "28px",
+                            borderRadius: "50%",
+                            background: letterBg,
+                            border: `1px solid ${letterBorder}`,
+                            color: letterColor,
+                            fontFamily: "var(--font-mono)",
+                            fontSize: "0.8rem",
+                            fontWeight: 800,
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            flexShrink: 0
+                          }}>
+                            {String.fromCharCode(65 + optIdx)}
+                          </span>
+                          <span style={{ flex: 1, lineHeight: 1.45 }}>{opt}</span>
+                          {showCheck && <span style={{ color: "var(--success)", fontSize: "1.1rem", fontWeight: 800 }}>✓</span>}
+                          {showCross && <span style={{ color: "var(--danger)", fontSize: "1.1rem", fontWeight: 800 }}>✕</span>}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Kotak Pembahasan (Trophy Icon & 3-Tier Breakdown) */}
+                {isAnswered && (
+                  <div
+                    ref={explanationRef}
+                    style={{
+                      background: "var(--surface)",
+                      border: "1px solid var(--border)",
+                      borderRadius: "var(--radius-xl)",
+                      padding: "1.75rem 2rem",
+                      marginBottom: "1.5rem",
+                      boxShadow: "0 6px 20px rgba(0,0,0,0.2)"
+                    }}
+                  >
+                    <div style={{ display: "flex", alignItems: "flex-start", gap: "1rem", marginBottom: "1.25rem" }}>
+                      <span style={{ fontSize: "1.6rem" }}>🏆</span>
+                      <div>
+                        <h3 style={{ fontSize: "1.2rem", fontWeight: 700, margin: 0, color: "var(--text)" }}>
+                          Kotak Pembahasan
+                        </h3>
+                        <p style={{
+                          fontSize: "0.88rem",
+                          color: isCorrect ? "var(--success)" : "var(--danger)",
+                          margin: "0.2rem 0 0 0",
+                          fontWeight: 600
+                        }}>
+                          {isCorrect
+                            ? "✓ Jawabanmu tepat! Konsep terpahami dengan baik."
+                            : `Jawabanmu belum tepat. Jawaban yang benar adalah ${String.fromCharCode(65 + currentQ.correct)}.`}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div style={{ display: "flex", flexDirection: "column", gap: "1.15rem", borderTop: "1px solid var(--border)", paddingTop: "1.25rem" }}>
+                      {/* Konsep Dasar */}
+                      {parsedExp.konsep && (
+                        <div style={{ display: "grid", gridTemplateColumns: "140px 1fr", gap: "1rem", fontSize: "0.9rem", lineHeight: 1.6 }}>
+                          <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.75rem", fontWeight: 700, letterSpacing: "0.06em", color: "var(--accent-gold)", textTransform: "uppercase" }}>
+                            KONSEP DASAR
+                          </span>
+                          <span style={{ color: "var(--text)" }}>{parsedExp.konsep}</span>
+                        </div>
+                      )}
+
+                      {/* Analisis Penyelesaian */}
+                      {parsedExp.analisis && (
+                        <div style={{ display: "grid", gridTemplateColumns: "140px 1fr", gap: "1rem", fontSize: "0.9rem", lineHeight: 1.6 }}>
+                          <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.75rem", fontWeight: 700, letterSpacing: "0.06em", color: "var(--text-muted)", textTransform: "uppercase" }}>
+                            ANALISIS PENYELESAIAN
+                          </span>
+                          <span style={{ color: "var(--text)", whiteSpace: "pre-line" }}>{parsedExp.analisis}</span>
+                        </div>
+                      )}
+
+                      {/* Poin Kritis */}
+                      {parsedExp.kritis && (
+                        <div style={{ display: "grid", gridTemplateColumns: "140px 1fr", gap: "1rem", fontSize: "0.9rem", lineHeight: 1.6 }}>
+                          <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.75rem", fontWeight: 700, letterSpacing: "0.06em", color: "var(--danger)", textTransform: "uppercase" }}>
+                            POIN KRITIS
+                          </span>
+                          <span style={{ color: "var(--text-muted)" }}>{parsedExp.kritis}</span>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                )}
+
+                {/* Bottom Navigation Row */}
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                  <button
+                    disabled={currentIndex === 0}
+                    onClick={handlePrevQuestion}
+                    className="btn-ghost"
+                    style={{
+                      padding: "0.7rem 1.4rem",
+                      borderRadius: "var(--radius-md)",
+                      fontSize: "0.88rem",
+                      opacity: currentIndex === 0 ? 0.35 : 1
+                    }}
+                  >
+                    ← Sebelumnya
+                  </button>
+
+                  <button
+                    onClick={handleNextQuestion}
+                    className="btn-gold"
+                    style={{
+                      padding: "0.7rem 1.75rem",
+                      borderRadius: "var(--radius-md)",
+                      fontSize: "0.92rem"
+                    }}
+                  >
+                    {currentIndex < currentModuleQuestions.length - 1 ? "Berikutnya →" : "Lihat skor modul 🏁"}
+                  </button>
+                </div>
+              </div>
+
+              {/* Right Column: Navigasi Soal & Skor Sementara */}
+              <div>
+                {/* Card 1: Navigasi Soal */}
+                <div style={{
+                  background: "var(--surface)",
+                  border: "1px solid var(--border)",
+                  borderRadius: "var(--radius-xl)",
+                  padding: "1.5rem",
+                  marginBottom: "1.25rem"
+                }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1rem" }}>
+                    <span style={{ fontSize: "0.95rem", fontWeight: 700, color: "var(--text)" }}>
+                      Navigasi soal
+                    </span>
+                    <span style={{ fontSize: "0.8rem", color: "var(--text-subtle)", fontFamily: "var(--font-mono)" }}>
+                      {answeredInModule} dari {totalQuestions}
+                    </span>
+                  </div>
+
+                  {/* 5x4 Grid of Squares */}
+                  <div style={{
+                    display: "grid",
+                    gridTemplateColumns: "repeat(5, 1fr)",
+                    gap: "0.45rem",
+                    marginBottom: "1.25rem"
+                  }}>
+                    {currentModuleQuestions.map((q, idx) => {
+                      const ans = userAnswers[q.id];
+                      const isCurrent = idx === currentIndex;
+                      let bg = "var(--surface-card)";
+                      let color = "var(--text-muted)";
+                      let border = isCurrent ? "1.5px solid var(--text)" : "1px solid var(--border)";
+
+                      if (ans !== undefined) {
+                        if (ans === q.correct) {
+                          bg = "var(--success-bg)";
+                          color = "var(--success)";
+                          border = "1px solid var(--success-border)";
+                        } else {
+                          bg = "var(--danger-bg)";
+                          color = "var(--danger)";
+                          border = "1px solid var(--danger-border)";
+                        }
+                      }
+
+                      return (
+                        <button
+                          key={q.id}
+                          onClick={() => { setCurrentIndex(idx); saveAppState(userAnswers, activeCourseId, activeModuleKey, idx, "quiz"); }}
+                          style={{
+                            height: "38px",
+                            borderRadius: "var(--radius-sm)",
+                            background: bg,
+                            border: border,
+                            color: color,
+                            fontFamily: "var(--font-mono)",
+                            fontSize: "0.85rem",
+                            fontWeight: isCurrent ? 800 : 600,
+                            cursor: "pointer",
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            transition: "all 0.15s"
+                          }}
+                        >
+                          {idx + 1}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {/* Legend */}
+                  <div style={{ display: "flex", gap: "1rem", fontSize: "0.78rem", color: "var(--text-subtle)" }}>
+                    <span style={{ display: "flex", alignItems: "center", gap: "0.35rem" }}>
+                      <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: "var(--success)" }}></span> Benar
+                    </span>
+                    <span style={{ display: "flex", alignItems: "center", gap: "0.35rem" }}>
+                      <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: "var(--danger)" }}></span> Salah
+                    </span>
+                    <span style={{ display: "flex", alignItems: "center", gap: "0.35rem" }}>
+                      <span style={{ width: "8px", height: "8px", borderRadius: "50%", border: "1px solid var(--border)" }}></span> Belum
+                    </span>
+                  </div>
+                </div>
+
+                {/* Card 2: Skor Sementara */}
+                <div style={{
+                  background: "var(--surface)",
+                  border: "1px solid var(--border)",
+                  borderRadius: "var(--radius-xl)",
+                  padding: "1.5rem",
+                  marginBottom: "1.25rem"
+                }}>
+                  <div style={{ fontSize: "0.82rem", color: "var(--text-subtle)", marginBottom: "0.4rem" }}>
+                    Skor sementara
+                  </div>
+                  <div style={{
+                    fontSize: "2.6rem",
+                    fontFamily: "var(--font-serif)",
+                    fontWeight: 600,
+                    color: "var(--text)",
+                    marginBottom: "1rem"
+                  }}>
+                    {moduleAccuracy}% <span style={{ fontSize: "1rem", fontFamily: "var(--font-sans)", color: "var(--text-muted)" }}>akurasi</span>
+                  </div>
+
+                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.75rem", marginBottom: "1rem" }}>
+                    <div style={{
+                      background: "var(--surface-card)",
+                      border: "1px solid var(--border)",
+                      borderRadius: "var(--radius-md)",
+                      padding: "0.75rem 1rem"
+                    }}>
+                      <div style={{ fontSize: "1.3rem", fontWeight: 700, color: "var(--success)" }}>{correctInModule}</div>
+                      <div style={{ fontSize: "0.75rem", color: "var(--text-subtle)" }}>Benar</div>
+                    </div>
+                    <div style={{
+                      background: "var(--surface-card)",
+                      border: "1px solid var(--border)",
+                      borderRadius: "var(--radius-md)",
+                      padding: "0.75rem 1rem"
+                    }}>
+                      <div style={{ fontSize: "1.3rem", fontWeight: 700, color: "var(--danger)" }}>{wrongInModule}</div>
+                      <div style={{ fontSize: "0.75rem", color: "var(--text-subtle)" }}>Salah</div>
+                    </div>
+                  </div>
+
+                  <div style={{ fontSize: "0.75rem", color: "var(--text-subtle)", display: "flex", alignItems: "center", gap: "0.35rem" }}>
+                    <span>🗄️</span> Skor tersimpan di perangkat ini
+                  </div>
+                </div>
+
+                {/* Action Buttons */}
+                <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
+                  <button
+                    onClick={() => { setCurrentView("summary"); saveAppState(userAnswers, activeCourseId, activeModuleKey, currentIndex, "summary"); }}
+                    className="btn-ghost"
+                    style={{
+                      width: "100%",
+                      padding: "0.75rem",
+                      borderRadius: "var(--radius-md)",
+                      fontSize: "0.88rem",
+                      fontWeight: 600
+                    }}
+                  >
+                    Lihat skor modul
+                  </button>
+                  <button
+                    onClick={handleResetModule}
+                    className="btn-ghost"
+                    style={{
+                      width: "100%",
+                      padding: "0.75rem",
+                      borderRadius: "var(--radius-md)",
+                      fontSize: "0.88rem"
+                    }}
+                  >
+                    ↺ Ulangi modul
+                  </button>
+                </div>
+              </div>
+            </div>
+          </main>
+        )}
+
+        {/* =========================================
+            SCREEN 5: SCORECARD / SUMMARY (Page 5)
+           ========================================= */}
+        {currentView === "summary" && (
+          <main style={{ maxWidth: "1040px", margin: "3rem auto", width: "100%", padding: "0 1.5rem" }}>
+            {/* Breadcrumb Header */}
+            <div style={{
+              color: "var(--accent-gold)",
+              fontFamily: "var(--font-mono)",
+              fontSize: "0.75rem",
+              fontWeight: 700,
+              letterSpacing: "0.08em",
+              textTransform: "uppercase",
+              marginBottom: "0.5rem",
+              display: "flex",
+              alignItems: "center",
+              gap: "0.4rem"
+            }}>
+              <span>⚑</span> {activeCode} · MODUL SELESAI
+            </div>
+            <h1 style={{ fontSize: "2.6rem", fontWeight: 600, color: "var(--text)", marginBottom: "2.5rem" }}>
+              Hasil modul {activeModuleTitle}
+            </h1>
+
+            {/* Two Large Score Cards */}
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "2rem", marginBottom: "2.5rem" }}>
+              {/* Left Card: Donut Progress Chart */}
+              <div style={{
+                background: "var(--surface)",
+                border: "1px solid var(--border)",
+                borderRadius: "var(--radius-xl)",
+                padding: "2.5rem 2rem",
+                display: "flex",
+                alignItems: "center",
+                gap: "2.5rem"
+              }}>
+                {/* SVG Donut Ring */}
+                <div style={{ position: "relative", width: "160px", height: "160px", flexShrink: 0 }}>
+                  <svg width="160" height="160" viewBox="0 0 160 160" style={{ transform: "rotate(-90deg)" }}>
+                    <circle
+                      cx="80"
+                      cy="80"
+                      r="70"
+                      stroke="var(--surface-card)"
+                      strokeWidth="12"
+                      fill="transparent"
+                    />
+                    <circle
+                      ref={donutCircleRef}
+                      cx="80"
+                      cy="80"
+                      r="70"
+                      stroke="var(--accent-gold)"
+                      strokeWidth="12"
+                      fill="transparent"
+                      strokeDasharray={2 * Math.PI * 70}
+                      strokeDashoffset={2 * Math.PI * 70}
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                  <div style={{
+                    position: "absolute",
+                    inset: 0,
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    justifyContent: "center"
+                  }}>
+                    <span ref={counterRef} style={{ fontSize: "2rem", fontWeight: 700, fontFamily: "var(--font-serif)", color: "var(--text)", lineHeight: 1 }}>
+                      {moduleAccuracy}%
+                    </span>
+                    <span style={{ fontSize: "0.7rem", fontFamily: "var(--font-mono)", color: "var(--text-subtle)", letterSpacing: "0.08em", marginTop: "0.25rem" }}>
+                      AKURASI
+                    </span>
+                  </div>
+                </div>
+
+                {/* Stat Stack */}
+                <div style={{ display: "flex", flexDirection: "column", gap: "0.85rem", flex: 1 }}>
+                  <div style={{ background: "var(--surface-card)", border: "1px solid var(--border)", borderRadius: "var(--radius-md)", padding: "0.75rem 1.15rem", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                    <span style={{ fontSize: "0.85rem", color: "var(--text-muted)" }}>Jawaban benar</span>
+                    <span style={{ fontSize: "1.2rem", fontWeight: 700, color: "var(--success)" }}>{correctInModule}</span>
+                  </div>
+                  <div style={{ background: "var(--surface-card)", border: "1px solid var(--border)", borderRadius: "var(--radius-md)", padding: "0.75rem 1.15rem", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                    <span style={{ fontSize: "0.85rem", color: "var(--text-muted)" }}>Jawaban salah</span>
+                    <span style={{ fontSize: "1.2rem", fontWeight: 700, color: "var(--danger)" }}>{wrongInModule}</span>
+                  </div>
+                  <div style={{ background: "var(--surface-card)", border: "1px solid var(--border)", borderRadius: "var(--radius-md)", padding: "0.75rem 1.15rem", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                    <span style={{ fontSize: "0.85rem", color: "var(--text-muted)" }}>Total soal</span>
+                    <span style={{ fontSize: "1.2rem", fontWeight: 700, color: "var(--text)" }}>{totalQuestions}</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right Card: Ringkasan Per Soal */}
+              <div style={{
+                background: "var(--surface)",
+                border: "1px solid var(--border)",
+                borderRadius: "var(--radius-xl)",
+                padding: "2rem"
+              }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: "1.5rem" }}>
+                  <h3 style={{ fontSize: "1.3rem", fontWeight: 600, color: "var(--text)", margin: 0 }}>
+                    Ringkasan per soal
+                  </h3>
+                  <span style={{ fontSize: "0.75rem", color: "var(--danger)" }}>
+                    {wrongIndices.length > 0 ? `Soal ${wrongIndices.join(", ")} perlu diulang` : "Semua soal benar!"}
+                  </span>
+                </div>
+
+                {/* 5x4 Grid of Squares */}
+                <div style={{
+                  display: "grid",
+                  gridTemplateColumns: "repeat(5, 1fr)",
+                  gap: "0.5rem",
+                  marginBottom: "1.25rem"
+                }}>
+                  {currentModuleQuestions.map((q, idx) => {
+                    const ans = userAnswers[q.id];
+                    let bg = "var(--surface-card)";
+                    let color = "var(--text-muted)";
+                    let border = "1px solid var(--border)";
+
+                    if (ans !== undefined) {
+                      if (ans === q.correct) {
+                        bg = "var(--success-bg)";
+                        color = "var(--success)";
+                        border = "1px solid var(--success-border)";
+                      } else {
+                        bg = "var(--danger-bg)";
+                        color = "var(--danger)";
+                        border = "1px solid var(--danger-border)";
+                      }
+                    }
+
+                    return (
+                      <button
+                        key={q.id}
+                        onClick={() => { setCurrentIndex(idx); setCurrentView("quiz"); saveAppState(userAnswers, activeCourseId, activeModuleKey, idx, "quiz"); }}
+                        style={{
+                          height: "44px",
+                          borderRadius: "var(--radius-sm)",
+                          background: bg,
+                          border: border,
+                          color: color,
+                          fontFamily: "var(--font-mono)",
+                          fontSize: "0.88rem",
+                          fontWeight: 700,
+                          cursor: "pointer",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center"
+                        }}
+                      >
+                        {idx + 1}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div style={{ display: "flex", gap: "1rem", fontSize: "0.8rem", color: "var(--text-subtle)" }}>
+                  <span style={{ display: "flex", alignItems: "center", gap: "0.35rem" }}>
+                    <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: "var(--success)" }}></span> Benar
+                  </span>
+                  <span style={{ display: "flex", alignItems: "center", gap: "0.35rem" }}>
+                    <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: "var(--danger)" }}></span> Salah
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Bottom Action Bar */}
+            <div style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              borderTop: "1px solid var(--border)",
+              paddingTop: "1.5rem"
+            }}>
+              <span style={{ fontSize: "0.82rem", color: "var(--text-subtle)", display: "flex", alignItems: "center", gap: "0.4rem" }}>
+                <span>🗄️</span> Hasil ini tersimpan di LocalStorage perangkatmu.
+              </span>
+
+              <div style={{ display: "flex", gap: "0.75rem" }}>
+                <button
+                  onClick={handleResetModule}
+                  className="btn-ghost"
+                  style={{ padding: "0.75rem 1.4rem", borderRadius: "var(--radius-md)", fontSize: "0.88rem" }}
+                >
+                  ↺ Ulangi modul
+                </button>
+                <button
+                  onClick={() => { setCurrentView("home"); saveAppState(userAnswers, activeCourseId, activeModuleKey, 0, "home"); }}
+                  className="btn-gold"
+                  style={{ padding: "0.75rem 1.6rem", borderRadius: "var(--radius-md)", fontSize: "0.9rem" }}
+                >
+                  Pilih mata kuliah →
+                </button>
+              </div>
+            </div>
+          </main>
+        )}
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,995 @@
+import fs from "fs";
+import path from "path";
+import { fileURLToPath } from "url";
+import { MATA_KULIAH } from "../data/allCourses.js";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const coursesDataJson = JSON.stringify(MATA_KULIAH);
+
+const htmlTemplate = `<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bank Soal Kuliah - Platform Latihan Ujian & Diktat Akademik</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <style>
+    :root {
+      --bg: #0d0e12;
+      --surface: #14151b;
+      --surface-card: #181920;
+      --surface-hover: #20222a;
+      --border: #23252e;
+      --border-subtle: rgba(255, 255, 255, 0.07);
+      --border-active: #e5a83b;
+
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --text-subtle: #6b7280;
+
+      --accent-gold: #e5a83b;
+      --accent-gold-hover: #d4973b;
+      --accent-gold-subtle: rgba(229, 168, 59, 0.12);
+      --accent-gold-border: rgba(229, 168, 59, 0.35);
+
+      --success: #4ade80;
+      --success-bg: rgba(74, 222, 128, 0.1);
+      --success-border: rgba(74, 222, 128, 0.35);
+
+      --danger: #f87171;
+      --danger-bg: rgba(248, 113, 113, 0.1);
+      --danger-border: rgba(248, 113, 113, 0.35);
+
+      --code-bg: #090a0d;
+      --font-serif: "Newsreader", "Playfair Display", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", "Fira Code", monospace;
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-xl: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-serif {
+      font-family: var(--font-serif);
+      letter-spacing: -0.015em;
+    }
+    pre, code, kbd, .font-mono {
+      font-family: var(--font-mono);
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+    /* Top Bar */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Buttons */
+    .btn-gold {
+      background: var(--accent-gold);
+      color: #141006;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-gold:hover {
+      background: var(--accent-gold-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(229, 168, 59, 0.2);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      transition: all 0.15s ease;
+    }
+    .btn-ghost:hover {
+      color: var(--text);
+      border-color: var(--text-muted);
+      background: var(--surface-card);
+    }
+
+    .card-hover-fx {
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card-hover-fx:hover {
+      transform: translateY(-3px);
+      border-color: rgba(229, 168, 59, 0.35);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Bar -->
+  <header>
+    <div class="header-inner">
+      <div id="navBrand" onclick="switchView('home')" style="display:flex; align-items:center; gap:0.75rem; cursor:pointer;">
+        <div style="width:30px; height:30px; border:1.5px solid var(--border); borderRadius:6px; display:flex; align-items:center; justify-content:center; font-family:var(--font-serif); font-weight:700; font-size:1rem; color:var(--text);">
+          B
+        </div>
+        <span id="brandTitle" style="font-size:1rem; font-weight:700; letter-spacing:-0.01em;">
+          Bank Soal
+        </span>
+      </div>
+
+      <div id="navLinks" style="display:flex; align-items:center; gap:0.75rem;">
+        <button onclick="launchKuis2Drill('aok', 'quiz')" class="btn-ghost" style="background:var(--accent-gold-subtle); border:1px solid var(--accent-gold-border); color:var(--accent-gold); font-weight:700; font-size:0.82rem; padding:0.35rem 0.85rem; border-radius:9999px; cursor:pointer;">🎯 Kuis 2 AOK</button>
+        <button onclick="launchKuis2Drill('pemdas', 'quiz')" class="btn-ghost" style="background:rgba(0,169,181,0.12); border:1px solid rgba(0,169,181,0.35); color:#00d2df; font-weight:700; font-size:0.82rem; padding:0.35rem 0.85rem; border-radius:9999px; cursor:pointer;">💻 Kuis 2 Pemdas</button>
+        <button onclick="switchView('home')" class="btn-ghost" style="border:none; color:var(--text); font-weight:700; font-size:0.88rem;">Mata kuliah</button>
+        <button onclick="switchView('summary')" class="btn-ghost" style="border:none; color:var(--text-muted); font-size:0.88rem;">Riwayat skor</button>
+        <button onclick="switchView('diktat')" class="btn-ghost" style="border:none; color:var(--text-muted); font-size:0.88rem;">Ringkasan materi</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main View Container -->
+  <div id="mainContainer" style="flex:1; display:flex; flexDirection:column;"></div>
+
+  <script>
+    const COURSES = ${coursesDataJson};
+    const COURSE_CODES = {
+      pemdas: "PEMDAS",
+      aok: "ADK",
+      kalkulus: "KAL",
+      pkk: "PPK",
+      rpl: "RPL",
+      statprob: "STAT",
+      agama: "TMA"
+    };
+    const COURSE_MODULES = {
+      pemdas: "8 modul · 160 soal",
+      aok: "6 modul · 120 soal",
+      kalkulus: "10 modul · 200 soal",
+      pkk: "5 modul · 100 soal",
+      rpl: "7 modul · 140 soal",
+      statprob: "6 modul · 120 soal",
+      agama: "4 modul · 80 soal"
+    };
+
+    let currentView = "home"; // 'home' | 'mode_select' | 'diktat' | 'quiz' | 'summary'
+    let currentCourseIndex = 5; // default to STAT
+    let currentModuleKey = "ukuran_pemusatan";
+    let currentQuestionIndex = 0;
+    let userAnswers = {};
+
+    function init() {
+      try {
+        ["bank_soal_filkom_v3", "bank_soal_filkom_v2", "bank_soal_filkom_v1", "belajar_pemdas_answers"].forEach(k => {
+          try { localStorage.removeItem(k); } catch (e) {}
+        });
+        const saved = localStorage.getItem("bank_soal_kuliah_v3");
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed.userAnswers) userAnswers = parsed.userAnswers;
+          if (typeof parsed.activeCourseIndex === "number") currentCourseIndex = parsed.activeCourseIndex;
+          if (parsed.activeModuleKey) currentModuleKey = parsed.activeModuleKey;
+          if (typeof parsed.currentIndex === "number") currentQuestionIndex = parsed.currentIndex;
+          if (parsed.currentView) currentView = parsed.currentView;
+        }
+      } catch (e) {}
+
+      renderView();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem("bank_soal_kuliah_v3", JSON.stringify({
+          userAnswers,
+          activeCourseIndex: currentCourseIndex,
+          activeModuleKey: currentModuleKey,
+          currentIndex: currentQuestionIndex,
+          currentView
+        }));
+      } catch (e) {}
+    }
+
+    function switchView(view) {
+      currentView = view;
+      saveState();
+      renderView();
+      if (window.gsap) {
+        gsap.fromTo("#mainContainer", { opacity: 0, y: 15 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" });
+      }
+    }
+
+    function renderView() {
+      const container = document.getElementById("mainContainer");
+      const course = COURSES[currentCourseIndex] || COURSES[0];
+      const code = COURSE_CODES[course.id] || course.id.toUpperCase();
+      const questions = course.bankSoal[currentModuleKey] || Object.values(course.bankSoal)[0] || [];
+
+      // Update Nav Brand
+      const brandTitle = document.getElementById("brandTitle");
+      if (currentView === "quiz") {
+        brandTitle.innerHTML = \`\${code} <span style="color:var(--text-subtle)">/</span> <span style="color:var(--text-muted)">Modul \${currentQuestionIndex + 1} · \${course.moduleNames[currentModuleKey] || "Ukuran Pemusatan Data"}</span>\`;
+      } else {
+        brandTitle.innerText = "Bank Soal";
+      }
+
+      if (currentView === "home") {
+        renderHomeScreen(container);
+      } else if (currentView === "mode_select") {
+        renderModeSelectScreen(container, course, code);
+      } else if (currentView === "diktat") {
+        renderDiktatScreen(container, course, code);
+      } else if (currentView === "quiz") {
+        renderQuizScreen(container, course, code, questions);
+      } else if (currentView === "summary") {
+        renderSummaryScreen(container, course, code, questions);
+      }
+    }
+
+    function renderHomeScreen(container) {
+      let gridHtml = "";
+      COURSES.forEach((c, idx) => {
+        const code = COURSE_CODES[c.id] || c.id.toUpperCase();
+        const modCount = COURSE_MODULES[c.id] || "6 modul · 120 soal";
+        const totalQ = Object.values(c.bankSoal).flat();
+        const answered = totalQ.filter(q => userAnswers[q.id] !== undefined).length;
+        const progress = totalQ.length > 0 ? Math.round((answered / totalQ.length) * 100) : 0;
+
+        gridHtml += \`
+          <div onclick="selectCourse(\${idx})" class="card-hover-fx" style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); padding:1.5rem; cursor:pointer; display:flex; flex-direction:column; justify-content:space-between; min-height:165px;">
+            <div>
+              <div style="font-size:1.45rem; font-weight:700; font-family:var(--font-serif); color:var(--text); margin-bottom:0.25rem;">
+                \${code}
+              </div>
+              <div style="font-size:0.82rem; color:var(--text-subtle);">
+                \${modCount}
+              </div>
+            </div>
+
+            <div style="margin-top:1.75rem;">
+              <div style="width:100%; height:3px; background:var(--surface-card); border-radius:2px; overflow:hidden; margin-bottom:0.65rem;">
+                <div style="height:100%; width:\${progress}%; background:var(--accent-gold);"></div>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:0.8rem; color:var(--text-muted);">
+                  \${progress > 0 ? progress + "% selesai" : "Belum dimulai"}
+                </span>
+                <div style="width:28px; height:28px; border-radius:50%; border:1px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:0.85rem; color:var(--text-muted);">
+                  →
+                </div>
+              </div>
+            </div>
+          </div>
+        \`;
+      });
+
+      container.innerHTML = \`
+        <main style="max-width:1140px; margin:2.5rem auto 4rem auto; width:100%; padding:0 1.5rem;">
+          <div style="display:grid; grid-template-columns:1.4fr 1fr; gap:2.5rem; align-items:start; margin-bottom:3.5rem;">
+            <div>
+              <div style="color:var(--accent-gold); font-family:var(--font-mono); font-size:0.75rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:0.75rem;">
+                BANK SOAL KULIAH
+              </div>
+              <h1 style="font-size:3rem; font-weight:600; line-height:1.15; margin-bottom:1.25rem; color:var(--text);">
+                Pilih mata kuliah, lalu<br />mulai latihan.
+              </h1>
+              <p style="font-size:0.98rem; line-height:1.6; color:var(--text-muted); max-width:520px; margin-bottom:1.5rem;">
+                Setiap jawaban dinilai saat kamu memilih opsi. Skor tersimpan di perangkatmu, dan tiap soal punya kotak pembahasan.
+              </p>
+              <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+                <div style="background:var(--surface-card); border:1px solid var(--border); padding:0.35rem 0.85rem; border-radius:9999px; font-size:0.82rem; color:var(--text-muted); display:flex; align-items:center; gap:0.4rem;">
+                  <span style="color:var(--accent-gold);">✓</span> Opsi A sampai E
+                </div>
+                <div style="background:var(--surface-card); border:1px solid var(--border); padding:0.35rem 0.85rem; border-radius:9999px; font-size:0.82rem; color:var(--text-muted); display:flex; align-items:center; gap:0.4rem;">
+                  <span style="color:var(--accent-gold);">✓</span> Satu soal per layar
+                </div>
+                <div style="background:var(--surface-card); border:1px solid var(--border); padding:0.35rem 0.85rem; border-radius:9999px; font-size:0.82rem; color:var(--text-muted); display:flex; align-items:center; gap:0.4rem;">
+                  <span style="color:var(--accent-gold);">✓</span> Ringkasan materi
+                </div>
+              </div>
+            </div>
+
+            <!-- Lanjutkan Card -->
+            <div style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-xl); padding:1.75rem 2rem; box-shadow:0 10px 30px rgba(0,0,0,0.3);">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+                <span style="font-family:var(--font-mono); font-size:0.75rem; font-weight:700; letter-spacing:0.08em; color:var(--text-subtle); text-transform:uppercase;">LANJUTKAN</span>
+                <span style="background:var(--surface-hover); border:1px solid var(--border); padding:0.2rem 0.65rem; border-radius:9999px; font-size:0.75rem; color:var(--text-muted);">Modul 3</span>
+              </div>
+              <div style="font-size:2.2rem; font-weight:800; font-family:var(--font-serif); color:var(--text); line-height:1;">STAT</div>
+              <div style="font-size:0.95rem; color:var(--text-muted); margin-top:0.35rem; margin-bottom:1.5rem;">Ukuran Pemusatan Data</div>
+              <div style="display:flex; justify-content:space-between; font-size:0.85rem; color:var(--text-muted); border-top:1px solid var(--border); padding-top:0.85rem; margin-bottom:1.5rem;">
+                <span>Soal 7 dari 20</span>
+                <span>Akurasi 83%</span>
+              </div>
+              <button onclick="selectCourse(5); currentModuleKey='ukuran_pemusatan'; switchView('quiz');" class="btn-gold" style="width:100%; padding:0.85rem; border-radius:var(--radius-md); font-size:0.92rem;">
+                Lanjutkan latihan →
+              </button>
+            </div>
+          </div>
+
+          <!-- SPECIAL DEDICATED SECTION: SIMULASI & PREDIKSI KUIS 2 (AOK & PEMDAS) -->
+          <div style="margin-bottom:3.5rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1.25rem;">
+              <div style="display:flex; align-items:center; gap:0.6rem;">
+                <span style="background:var(--accent-gold); color:#0a0a0c; font-size:0.72rem; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; padding:0.25rem 0.65rem; border-radius:9999px;">
+                  ⚡ PERSIAPAN INTENSIF KUIS 2 BESOK
+                </span>
+                <span style="color:var(--text-muted); font-size:0.85rem;">
+                  Dua Paket Drill Prediksi Ujian
+                </span>
+              </div>
+              <span style="font-size:0.8rem; color:var(--text-subtle); font-family:var(--font-mono);">
+                Total 80 Soal Prediksi (40 Soal / Matkul) · Pembahasan Instan Per Langkah
+              </span>
+            </div>
+
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(380px, 1fr)); gap:1.5rem;">
+              <!-- CARD 1: PREDIKSI KUIS 2 AOK -->
+              <div style="background:linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(18, 18, 22, 0.98) 100%); border:1.5px solid var(--accent-gold-border); border-radius:var(--radius-xl); padding:2rem; box-shadow:0 10px 35px rgba(0,0,0,0.3); display:flex; flex-direction:column; justify-content:space-between;">
+                <div>
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+                    <span style="color:var(--accent-gold); font-family:var(--font-mono); font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em;">
+                      🖥️ AOK · SEMUA BAB
+                    </span>
+                    <span style="font-size:0.78rem; color:var(--text-subtle); font-family:var(--font-mono);">
+                      40 Soal Studi Kasus
+                    </span>
+                  </div>
+
+                  <h3 style="font-size:1.65rem; fontWeight:600; color:var(--text); margin-bottom:0.75rem; line-height:1.3;">
+                    Prediksi Kuis 2 AOK
+                  </h3>
+
+                  <p style="font-size:0.9rem; line-height:1.6; color:var(--text-muted); margin-bottom:1.5rem;">
+                    Mencakup Bab 1–10, 13–14 & Logika Digital. Soal perhitungan: <strong>Hukum Amdahl</strong>, <strong>IEEE 754 Floating Point</strong>, <strong>Algoritma Booth</strong>, <strong>Cache 4-Way</strong>, <strong>Hamming Code SEC-DED</strong>, <strong>TLB & EAT</strong>, <strong>Little-Endian</strong>, <strong>Pipeline Hazards</strong>, <strong>DMA</strong>, <strong>RAID 6</strong>, <strong>Komputer IAS</strong>, dan <strong>ARM ISA</strong>.
+                  </p>
+                </div>
+
+                <div style="display:flex; gap:0.75rem; flex-wrap:wrap; align-items:center;">
+                  <button onclick="launchKuis2Drill('aok', 'quiz')" class="btn-gold" style="padding:0.75rem 1.4rem; border-radius:var(--radius-md); font-size:0.88rem; font-weight:700; display:flex; align-items:center; gap:0.45rem; cursor:pointer;">
+                    <span>🚀</span> <span>Mulai Kuis 2 AOK →</span>
+                  </button>
+                  <button onclick="launchKuis2Drill('aok', 'diktat')" class="btn-ghost" style="padding:0.75rem 1.15rem; border-radius:var(--radius-md); font-size:0.85rem; display:flex; align-items:center; gap:0.4rem; cursor:pointer;">
+                    <span>📖</span> <span>Formula & Rumus</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- CARD 2: PREDIKSI KUIS 2 PEMDAS -->
+              <div style="background:linear-gradient(135deg, rgba(0, 169, 181, 0.08) 0%, rgba(18, 20, 24, 0.98) 100%); border:1.5px solid rgba(0, 169, 181, 0.35); border-radius:var(--radius-xl); padding:2rem; box-shadow:0 10px 35px rgba(0,0,0,0.3); display:flex; flex-direction:column; justify-content:space-between;">
+                <div>
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+                    <span style="color:#00d2df; font-family:var(--font-mono); font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em;">
+                      💻 PEMDAS · POST-UTS & OOP
+                    </span>
+                    <span style="font-size:0.78rem; color:var(--text-subtle); font-family:var(--font-mono);">
+                      40 Soal Studi Kasus
+                    </span>
+                  </div>
+
+                  <h3 style="font-size:1.65rem; fontWeight:600; color:var(--text); margin-bottom:0.75rem; line-height:1.3;">
+                    Prediksi Kuis 2 Pemdas (Java)
+                  </h3>
+
+                  <p style="font-size:0.9rem; line-height:1.6; color:var(--text-muted); margin-bottom:1.5rem;">
+                    Mencakup materi pasca-UTS hingga OOP: <strong>Pass-by-Value & Heap Mutation</strong>, <strong>Call Stack Rekursi</strong>, <strong>String Pool (== vs .equals())</strong>, <strong>Ragged Array 2D</strong>, <strong>Binary Search</strong>, <strong>Bubble Sort Pass</strong>, <strong>Static vs Instance</strong>, <strong>Constructor this() & super()</strong>, <strong>Dynamic Dispatch</strong>, <strong>Array of Objects</strong>, dan <strong>Blok finally</strong>.
+                  </p>
+                </div>
+
+                <div style="display:flex; gap:0.75rem; flex-wrap:wrap; align-items:center;">
+                  <button onclick="launchKuis2Drill('pemdas', 'quiz')" style="background:#00A9B5; color:#ffffff; border:none; padding:0.75rem 1.4rem; border-radius:var(--radius-md); font-size:0.88rem; font-weight:700; display:flex; align-items:center; gap:0.45rem; cursor:pointer;">
+                    <span>🚀</span> <span>Mulai Kuis 2 Pemdas →</span>
+                  </button>
+                  <button onclick="launchKuis2Drill('pemdas', 'diktat')" class="btn-ghost" style="padding:0.75rem 1.15rem; border-radius:var(--radius-md); font-size:0.85rem; display:flex; align-items:center; gap:0.4rem; cursor:pointer;">
+                    <span>📖</span> <span>Cheat Sheet OOP</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.25rem;">
+            <h2 style="font-size:1.5rem; font-weight:600; color:var(--text);">Mata kuliah</h2>
+            <span style="font-size:0.85rem; color:var(--text-subtle);">7 tersedia</span>
+          </div>
+
+          <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:1.25rem; margin-bottom:3.5rem;">
+            \${gridHtml}
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border); padding-top:1.5rem; font-size:0.82rem; color:var(--text-subtle);">
+            <span>Skor tersimpan di LocalStorage perangkat ini.</span>
+            <button onclick="resetAll();" style="background:transparent; border:none; color:var(--text-subtle); cursor:pointer; text-decoration:underline;">
+              Hapus data browser untuk mengulang dari nol.
+            </button>
+          </div>
+        </main>
+      \`;
+    }
+
+    function selectCourse(idx) {
+      currentCourseIndex = idx;
+      const c = COURSES[idx];
+      currentModuleKey = Object.keys(c.bankSoal)[0] || "modul1";
+      currentQuestionIndex = 0;
+      switchView("mode_select");
+    }
+
+    function launchKuis2Drill(courseId = "aok", targetView = "quiz") {
+      const targetIdx = COURSES.findIndex(c => c.id === courseId);
+      if (targetIdx !== -1) {
+        currentCourseIndex = targetIdx;
+        currentModuleKey = courseId === "aok" ? "prediksi_kuis_2" : "kuis2";
+        currentQuestionIndex = 0;
+        switchView(targetView);
+      }
+    }
+
+    function renderModeSelectScreen(container, course, code) {
+      container.innerHTML = \`
+        <main style="max-width:1040px; margin:3rem auto; width:100%; padding:0 1.5rem;">
+          <button onclick="switchView('home')" style="background:transparent; border:none; color:var(--text-muted); font-size:0.88rem; display:flex; align-items:center; gap:0.4rem; cursor:pointer; margin-bottom:1.5rem;">
+            ← Semua mata kuliah
+          </button>
+
+          <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1rem; margin-bottom:2.5rem;">
+            <div>
+              <div style="color:var(--accent-gold); font-family:var(--font-mono); font-size:0.75rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:0.5rem;">
+                \${code} · BANK SOAL DIMUAT
+              </div>
+              <h1 style="font-size:2.6rem; font-weight:600; color:var(--text);">
+                Mau belajar dengan cara apa?
+              </h1>
+            </div>
+
+            <div style="background:var(--surface); border:1px solid var(--border); padding:0.65rem 1.25rem; border-radius:var(--radius-md); display:flex; align-items:center; gap:0.75rem;">
+              <span style="font-size:1.2rem;">🗄️</span>
+              <div>
+                <div style="font-size:0.88rem; font-weight:700; color:var(--text);">120 soal siap</div>
+                <div style="font-size:0.75rem; color:var(--text-subtle);">6 modul · tercatat di perangkat</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.75rem;">
+            <div onclick="switchView('diktat')" class="card-hover-fx" style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-xl); padding:2rem; cursor:pointer; display:flex; flex-direction:column; justify-content:space-between; min-height:260px;">
+              <div>
+                <div style="width:48px; height:48px; border-radius:12px; background:var(--surface-card); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:1.3rem; margin-bottom:1.5rem;">
+                  📖
+                </div>
+                <h3 style="font-size:1.65rem; font-weight:600; margin-bottom:0.75rem; color:var(--text);">
+                  Ringkasan Materi
+                </h3>
+                <p style="font-size:0.92rem; line-height:1.6; color:var(--text-muted);">
+                  Poin teori, format memori, dan rumus dalam satu halaman per modul. Baca dulu, lalu kembali ke latihan.
+                </p>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border); padding-top:1.25rem; margin-top:1.5rem; font-size:0.88rem; color:var(--text-muted);">
+                <span>6 modul</span>
+                <span style="color:var(--text); font-weight:600;">Buka materi →</span>
+              </div>
+            </div>
+
+            <div onclick="switchView('quiz')" class="card-hover-fx" style="background:var(--surface); border:1.5px solid var(--accent-gold-border); border-radius:var(--radius-xl); padding:2rem; cursor:pointer; display:flex; flex-direction:column; justify-content:space-between; min-height:260px; position:relative;">
+              <div style="position:absolute; top:1.75rem; right:1.75rem; background:var(--accent-gold-subtle); color:var(--accent-gold); border:1px solid var(--accent-gold-border); font-size:0.72rem; font-weight:800; letter-spacing:0.06em; text-transform:uppercase; padding:0.25rem 0.65rem; border-radius:9999px;">
+                Direkomendasikan
+              </div>
+              <div>
+                <div style="width:48px; height:48px; border-radius:12px; background:var(--accent-gold-subtle); border:1px solid var(--accent-gold-border); display:flex; align-items:center; justify-content:center; font-size:1.3rem; margin-bottom:1.5rem;">
+                  ✏️
+                </div>
+                <h3 style="font-size:1.65rem; font-weight:600; margin-bottom:0.75rem; color:var(--text);">
+                  Latihan Soal
+                </h3>
+                <p style="font-size:0.92rem; line-height:1.6; color:var(--text-muted);">
+                  Satu soal per layar dengan opsi A sampai E. Hijau untuk jawaban benar, merah untuk salah, lalu kotak pembahasan terbuka.
+                </p>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border); padding-top:1.25rem; margin-top:1.5rem; font-size:0.88rem; color:var(--text-muted);">
+                <span>Modul 3 · soal 7 dari 20</span>
+                <span style="color:var(--accent-gold); font-weight:700;">Mulai latihan →</span>
+              </div>
+            </div>
+          </div>
+        </main>
+      \`;
+    }
+
+    function renderDiktatScreen(container, course, code) {
+      let moduleListHtml = "";
+      Object.entries(course.moduleNames).forEach(([key, name], i) => {
+        const isActive = currentModuleKey === key;
+        const num = String(i + 1).padStart(2, "0");
+        moduleListHtml += \`
+          <button onclick="currentModuleKey='\${key}'; renderView();" style="text-align:left; padding:0.6rem 0.85rem; border-radius:var(--radius-md); background:\${isActive ? 'var(--surface-hover)' : 'transparent'}; border:\${isActive ? '1px solid var(--accent-gold-border)' : '1px solid transparent'}; color:\${isActive ? 'var(--accent-gold)' : 'var(--text-muted)'}; font-size:0.85rem; font-weight:\${isActive ? 700 : 500}; cursor:pointer; display:flex; align-items:center; gap:0.65rem;">
+            <span style="font-family:var(--font-mono); font-size:0.75rem; opacity:0.7;">\${num}</span>
+            <span style="flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">\${name}</span>
+          </button>
+        \`;
+      });
+
+      const moduleTitle = course.moduleNames[currentModuleKey] || "Ukuran Pemusatan Data";
+
+      container.innerHTML = \`
+        <main style="max-width:1140px; margin:2rem auto 4rem auto; width:100%; padding:0 1.5rem;">
+          <div style="display:grid; grid-template-columns:260px 1fr; gap:2.5rem;">
+            <div>
+              <button onclick="switchView('mode_select')" style="background:transparent; border:none; color:var(--text-muted); font-size:0.85rem; cursor:pointer; display:flex; align-items:center; gap:0.4rem; margin-bottom:1.5rem;">
+                ← Mode belajar
+              </button>
+              <div style="font-size:2.2rem; font-weight:800; font-family:var(--font-serif); color:var(--text); line-height:1;">\${code}</div>
+              <div style="font-size:0.82rem; color:var(--text-subtle); margin-top:0.25rem; margin-bottom:1.5rem;">6 modul</div>
+              <div style="display:flex; flex-direction:column; gap:0.35rem;">
+                \${moduleListHtml}
+              </div>
+            </div>
+
+            <div>
+              <div style="color:var(--accent-gold); font-family:var(--font-mono); font-size:0.75rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:0.4rem;">
+                MODUL 3 · RINGKASAN MATERI
+              </div>
+              <h1 style="font-size:2.4rem; font-weight:600; color:var(--text); margin-bottom:2rem;">
+                \${moduleTitle}
+              </h1>
+
+              <!-- Poin Teori -->
+              <div style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); padding:1.75rem; margin-bottom:1.5rem;">
+                <div style="font-family:var(--font-mono); font-size:0.72rem; font-weight:700; letter-spacing:0.08em; color:var(--accent-gold); text-transform:uppercase; margin-bottom:1.25rem;">
+                  POIN TEORI
+                </div>
+                <div style="display:flex; flex-direction:column; gap:1rem;">
+                  <div style="display:grid; grid-template-columns:110px 1fr; gap:1rem; font-size:0.92rem; line-height:1.6;">
+                    <span style="font-weight:700; color:var(--text);">Mean</span>
+                    <span style="color:var(--text-muted);">Rata-rata hitung: jumlah seluruh nilai dibagi banyaknya data. Satu nilai ekstrem menggeser mean.</span>
+                  </div>
+                  <div style="display:grid; grid-template-columns:110px 1fr; gap:1rem; font-size:0.92rem; line-height:1.6;">
+                    <span style="font-weight:700; color:var(--text);">Median</span>
+                    <span style="color:var(--text-muted);">Nilai tengah setelah data diurutkan. Nilai ekstrem tidak banyak memengaruhinya.</span>
+                  </div>
+                  <div style="display:grid; grid-template-columns:110px 1fr; gap:1rem; font-size:0.92rem; line-height:1.6;">
+                    <span style="font-weight:700; color:var(--text);">Modus</span>
+                    <span style="color:var(--text-muted);">Nilai dengan frekuensi tertinggi. Satu data bisa punya lebih dari satu modus, atau tidak punya sama sekali.</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Format Memori -->
+              <div style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); padding:1.75rem; margin-bottom:1.5rem;">
+                <div style="font-family:var(--font-mono); font-size:0.72rem; font-weight:700; letter-spacing:0.08em; color:var(--accent-gold); text-transform:uppercase; margin-bottom:1.25rem;">
+                  FORMAT MEMORI
+                </div>
+                <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:1rem;">
+                  <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1rem;">
+                    <div style="font-size:0.95rem; font-weight:700; color:var(--text); margin-bottom:0.25rem;">Mean = Merata</div>
+                    <div style="font-size:0.82rem; color:var(--text-subtle);">Semua nilai dibagi rata.</div>
+                  </div>
+                  <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1rem;">
+                    <div style="font-size:0.95rem; font-weight:700; color:var(--text); margin-bottom:0.25rem;">Median = Menengah</div>
+                    <div style="font-size:0.82rem; color:var(--text-subtle);">Urutkan, ambil yang di tengah.</div>
+                  </div>
+                  <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1rem;">
+                    <div style="font-size:0.95rem; font-weight:700; color:var(--text); margin-bottom:0.25rem;">Modus = Muncul</div>
+                    <div style="font-size:0.82rem; color:var(--text-subtle);">Yang paling sering muncul.</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Rumus -->
+              <div style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); padding:1.75rem; margin-bottom:2rem;">
+                <div style="font-family:var(--font-mono); font-size:0.72rem; font-weight:700; letter-spacing:0.08em; color:var(--accent-gold); text-transform:uppercase; margin-bottom:1.25rem;">
+                  RUMUS
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem;">
+                  <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.25rem;">
+                    <div style="font-size:0.75rem; color:var(--text-subtle); margin-bottom:0.4rem;">Mean</div>
+                    <div style="font-size:1.1rem; font-family:var(--font-serif); font-style:italic; color:var(--text);">x̄ = (x₁ + x₂ + … + xₙ) / n</div>
+                  </div>
+                  <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.25rem;">
+                    <div style="font-size:0.75rem; color:var(--text-subtle); margin-bottom:0.4rem;">Median, n ganjil</div>
+                    <div style="font-size:1.1rem; font-family:var(--font-serif); font-style:italic; color:var(--text);">Me = x₍ₙ₊₁₎⸝₂</div>
+                  </div>
+                </div>
+                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.25rem;">
+                  <div style="font-size:0.75rem; color:var(--text-subtle); margin-bottom:0.4rem;">Median, n genap</div>
+                  <div style="font-size:1.1rem; font-family:var(--font-serif); font-style:italic; color:var(--text);">Me = (x₍ₙ⸝₂₎ + x₍ₙ⸝₂₊₁₎) / 2</div>
+                </div>
+              </div>
+
+              <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border); padding-top:1.5rem;">
+                <span style="font-size:0.88rem; color:var(--text-muted);">Sudah paham? Uji di latihan modul 3.</span>
+                <button onclick="switchView('quiz')" class="btn-gold" style="padding:0.65rem 1.4rem; border-radius:var(--radius-md); font-size:0.88rem;">
+                  ← Kembali ke Latihan Soal
+                </button>
+              </div>
+            </div>
+          </div>
+        </main>
+      \`;
+    }
+
+    function renderQuizScreen(container, course, code, questions) {
+      if (currentQuestionIndex >= questions.length) currentQuestionIndex = 0;
+      const q = questions[currentQuestionIndex];
+      const isAnswered = q && userAnswers[q.id] !== undefined;
+      const isCorrect = isAnswered && userAnswers[q.id] === q.correct;
+
+      // Calculate stats
+      const answered = questions.filter(item => userAnswers[item.id] !== undefined).length;
+      const correct = questions.filter(item => userAnswers[item.id] === item.correct).length;
+      const wrong = answered - correct;
+      const accuracy = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+
+      // Pills HTML
+      let dataPillsHtml = "";
+      if (q.dataPills) {
+        dataPillsHtml = '<div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:1.5rem;">';
+        q.dataPills.forEach(val => {
+          dataPillsHtml += \`<div style="width:36px; height:36px; border-radius:var(--radius-sm); background:var(--surface-card); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-size:0.92rem; font-weight:700; color:var(--text);">\${val}</div>\`;
+        });
+        dataPillsHtml += '</div>';
+      }
+
+      // Options HTML
+      let optionsHtml = "";
+      q.options.forEach((opt, optIdx) => {
+        let cardBg = "var(--surface-card)";
+        let borderCol = "var(--border)";
+        let textColor = "var(--text)";
+        let letterBg = "var(--surface)";
+        let letterColor = "var(--text-muted)";
+        let letterBorder = "var(--border)";
+        let iconHtml = "";
+
+        if (isAnswered) {
+          if (optIdx === q.correct) {
+            cardBg = "var(--success-bg)";
+            borderCol = "var(--success-border)";
+            textColor = "var(--success)";
+            letterBg = "var(--success)";
+            letterColor = "#141006";
+            letterBorder = "var(--success)";
+            iconHtml = '<span style="color:var(--success); font-size:1.1rem; font-weight:800;">✓</span>';
+          } else if (optIdx === userAnswers[q.id]) {
+            cardBg = "var(--danger-bg)";
+            borderCol = "var(--danger-border)";
+            textColor = "var(--danger)";
+            letterBg = "var(--danger)";
+            letterColor = "#ffffff";
+            letterBorder = "var(--danger)";
+            iconHtml = '<span style="color:var(--danger); font-size:1.1rem; font-weight:800;">✕</span>';
+          } else {
+            cardBg = "transparent";
+            textColor = "var(--text-subtle)";
+          }
+        }
+
+        optionsHtml += \`
+          <button \${isAnswered ? "disabled" : ""} onclick="chooseAnswer('\${q.id}', \${optIdx})" style="text-align:left; padding:0.85rem 1.15rem; border-radius:var(--radius-md); background:\${cardBg}; border:1.5px solid \${borderCol}; color:\${textColor}; font-size:0.95rem; font-weight:\${isAnswered && optIdx === q.correct ? 700 : 500}; cursor:\${isAnswered ? 'default' : 'pointer'}; display:flex; align-items:center; gap:0.9rem; transition:all 0.15s ease;">
+            <span style="width:28px; height:28px; border-radius:50%; background:\${letterBg}; border:1px solid \${letterBorder}; color:\${letterColor}; font-family:var(--font-mono); font-size:0.8rem; font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+              \${String.fromCharCode(65 + optIdx)}
+            </span>
+            <span style="flex:1; line-height:1.45;">\${opt}</span>
+            \${iconHtml}
+          </button>
+        \`;
+      });
+
+      // Explanation Box
+      let expHtml = "";
+      if (isAnswered) {
+        expHtml = \`
+          <div style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-xl); padding:1.75rem 2rem; margin-bottom:1.5rem; box-shadow:0 6px 20px rgba(0,0,0,0.2);">
+            <div style="display:flex; align-items:flex-start; gap:1rem; margin-bottom:1.25rem;">
+              <span style="font-size:1.6rem;">🏆</span>
+              <div>
+                <h3 style="font-size:1.2rem; font-weight:700; margin:0; color:var(--text);">Kotak Pembahasan</h3>
+                <p style="font-size:0.88rem; color:\${isCorrect ? 'var(--success)' : 'var(--danger)'}; margin:0.2rem 0 0 0; font-weight:600;">
+                  \${isCorrect ? "✓ Jawabanmu benar!" : "Jawabanmu belum tepat. Jawaban yang benar adalah " + String.fromCharCode(65 + q.correct) + "."}
+                </p>
+              </div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:1.15rem; border-top:1px solid var(--border); paddingTop:1.25rem;">
+              <div style="display:grid; grid-template-columns:140px 1fr; gap:1rem; font-size:0.9rem; line-height:1.6;">
+                <span style="font-family:var(--font-mono); font-size:0.75rem; font-weight:700; letter-spacing:0.06em; color:var(--accent-gold); text-transform:uppercase;">KONSEP DASAR</span>
+                <span style="color:var(--text);">Modus adalah nilai yang paling sering muncul. Median adalah nilai tengah setelah data diurutkan dari yang terkecil.</span>
+              </div>
+              <div style="display:grid; grid-template-columns:140px 1fr; gap:1rem; font-size:0.9rem; line-height:1.6;">
+                <span style="font-family:var(--font-mono); font-size:0.75rem; font-weight:700; letter-spacing:0.06em; color:var(--text-muted); text-transform:uppercase;">ANALISIS PENYELESAIAN</span>
+                <span style="color:var(--text);">Urutkan data: 4, 6, 6, 7, 9, 10, 12.<br/>Angka 6 muncul dua kali, angka lain satu kali, jadi modus = 6.<br/>Jumlah data n = 7 (ganjil), maka median ada di urutan ke-(7 + 1) / 2 = ke-4, yaitu 7.</span>
+              </div>
+              <div style="display:grid; grid-template-columns:140px 1fr; gap:1rem; font-size:0.9rem; line-height:1.6;">
+                <span style="font-family:var(--font-mono); font-size:0.75rem; font-weight:700; letter-spacing:0.06em; color:var(--danger); text-transform:uppercase;">POIN KRITIS</span>
+                <span style="color:var(--text-muted);">Urutkan data sebelum mencari median. Untuk n ganjil, median adalah satu nilai tengah, tanpa dirata-rata. Jawaban E muncul dari membulatkan rata-rata (7,71), padahal itu mean.</span>
+              </div>
+            </div>
+          </div>
+        \`;
+      }
+
+      // 5x4 Grid Nav
+      let navGridHtml = "";
+      questions.forEach((item, idx) => {
+        const ans = userAnswers[item.id];
+        const isCur = idx === currentQuestionIndex;
+        let bg = "var(--surface-card)";
+        let color = "var(--text-muted)";
+        let border = isCur ? "1.5px solid var(--text)" : "1px solid var(--border)";
+
+        if (ans !== undefined) {
+          if (ans === item.correct) {
+            bg = "var(--success-bg)"; color = "var(--success)"; border = "1px solid var(--success-border)";
+          } else {
+            bg = "var(--danger-bg)"; color = "var(--danger)"; border = "1px solid var(--danger-border)";
+          }
+        }
+
+        navGridHtml += \`
+          <button onclick="currentQuestionIndex=\${idx}; renderView();" style="height:38px; border-radius:var(--radius-sm); background:\${bg}; border:\${border}; color:\${color}; font-family:var(--font-mono); font-size:0.85rem; font-weight:\${isCur ? 800 : 600}; cursor:pointer; display:flex; align-items:center; justify-content:center;">
+            \${idx + 1}
+          </button>
+        \`;
+      });
+
+      container.innerHTML = \`
+        <main style="max-width:1140px; margin:2rem auto 4rem auto; width:100%; padding:0 1.5rem;">
+          <div style="display:grid; grid-template-columns:1.45fr 1fr; gap:2.5rem; align-items:start;">
+            <div>
+              <div style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-xl); padding:2rem; box-shadow:0 8px 30px rgba(0,0,0,0.2); margin-bottom:1.5rem;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+                  <span style="font-family:var(--font-mono); font-size:0.75rem; font-weight:700; letter-spacing:0.08em; color:var(--accent-gold); text-transform:uppercase;">
+                    SOAL \${currentQuestionIndex + 1} DARI \${questions.length}
+                  </span>
+                  <span style="font-size:0.8rem; color:var(--text-subtle);">Pilih satu jawaban</span>
+                </div>
+                <h2 style="font-size:1.45rem; font-weight:600; line-height:1.45; color:var(--text); margin-bottom:1.25rem;">
+                  \${q.question}
+                </h2>
+                \${dataPillsHtml}
+                <div style="display:grid; gap:0.65rem;">
+                  \${optionsHtml}
+                </div>
+              </div>
+
+              \${expHtml}
+
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <button \${currentQuestionIndex === 0 ? "disabled" : ""} onclick="currentQuestionIndex--; renderView();" class="btn-ghost" style="padding:0.7rem 1.4rem; border-radius:var(--radius-md); font-size:0.88rem; opacity:\${currentQuestionIndex === 0 ? 0.35 : 1};">
+                  ← Sebelumnya
+                </button>
+                <button onclick="nextOrFinish(\${questions.length});" class="btn-gold" style="padding:0.7rem 1.75rem; border-radius:var(--radius-md); font-size:0.92rem;">
+                  \${currentQuestionIndex < questions.length - 1 ? "Berikutnya →" : "Lihat skor modul 🏁"}
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Column -->
+            <div>
+              <div style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-xl); padding:1.5rem; margin-bottom:1.25rem;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+                  <span style="font-size:0.95rem; font-weight:700; color:var(--text);">Navigasi soal</span>
+                  <span style="font-size:0.8rem; color:var(--text-subtle); font-family:var(--font-mono);">\${answered} dari \${questions.length}</span>
+                </div>
+                <div style="display:grid; grid-template-columns:repeat(5, 1fr); gap:0.45rem; margin-bottom:1.25rem;">
+                  \${navGridHtml}
+                </div>
+                <div style="display:flex; gap:1rem; font-size:0.78rem; color:var(--text-subtle);">
+                  <span style="display:flex; align-items:center; gap:0.35rem;"><span style="width:8px; height:8px; border-radius:50%; background:var(--success);"></span> Benar</span>
+                  <span style="display:flex; align-items:center; gap:0.35rem;"><span style="width:8px; height:8px; border-radius:50%; background:var(--danger);"></span> Salah</span>
+                  <span style="display:flex; align-items:center; gap:0.35rem;"><span style="width:8px; height:8px; border-radius:50%; border:1px solid var(--border);"></span> Belum</span>
+                </div>
+              </div>
+
+              <div style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-xl); padding:1.5rem; margin-bottom:1.25rem;">
+                <div style="font-size:0.82rem; color:var(--text-subtle); margin-bottom:0.4rem;">Skor sementara</div>
+                <div style="font-size:2.6rem; font-family:var(--font-serif); font-weight:600; color:var(--text); margin-bottom:1rem;">
+                  \${accuracy}% <span style="font-size:1rem; font-family:var(--font-sans); color:var(--text-muted);">akurasi</span>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; margin-bottom:1rem;">
+                  <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:0.75rem 1rem;">
+                    <div style="font-size:1.3rem; font-weight:700; color:var(--success);">\${correct}</div>
+                    <div style="font-size:0.75rem; color:var(--text-subtle);">Benar</div>
+                  </div>
+                  <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:0.75rem 1rem;">
+                    <div style="font-size:1.3rem; font-weight:700; color:var(--danger);">\${wrong}</div>
+                    <div style="font-size:0.75rem; color:var(--text-subtle);">Salah</div>
+                  </div>
+                </div>
+                <div style="font-size:0.75rem; color:var(--text-subtle); display:flex; align-items:center; gap:0.35rem;">
+                  <span>🗄️</span> Skor tersimpan di perangkat ini
+                </div>
+              </div>
+
+              <div style="display:flex; flex-direction:column; gap:0.5rem;">
+                <button onclick="switchView('summary')" class="btn-ghost" style="width:100%; padding:0.75rem; border-radius:var(--radius-md); font-size:0.88rem; font-weight:600;">
+                  Lihat skor modul
+                </button>
+                <button onclick="resetModuleAnswers()" class="btn-ghost" style="width:100%; padding:0.75rem; border-radius:var(--radius-md); font-size:0.88rem;">
+                  ↺ Ulangi modul
+                </button>
+              </div>
+            </div>
+          </div>
+        </main>
+      \`;
+    }
+
+    function chooseAnswer(qId, optIdx) {
+      if (userAnswers[qId] !== undefined) return;
+      userAnswers[qId] = optIdx;
+      saveState();
+      renderView();
+    }
+
+    function nextOrFinish(total) {
+      if (currentQuestionIndex < total - 1) {
+        currentQuestionIndex++;
+        renderView();
+      } else {
+        switchView("summary");
+      }
+    }
+
+    function resetModuleAnswers() {
+      if (confirm("Kosongkan semua jawaban untuk modul ini?")) {
+        const course = COURSES[currentCourseIndex];
+        const questions = course.bankSoal[currentModuleKey] || [];
+        questions.forEach(q => delete userAnswers[q.id]);
+        currentQuestionIndex = 0;
+        saveState();
+        renderView();
+      }
+    }
+
+    function renderSummaryScreen(container, course, code, questions) {
+      const answered = questions.filter(item => userAnswers[item.id] !== undefined).length;
+      const correct = questions.filter(item => userAnswers[item.id] === item.correct).length;
+      const wrong = answered - correct;
+      const accuracy = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+      const wrongIndices = questions.map((q, idx) => (userAnswers[q.id] !== undefined && userAnswers[q.id] !== q.correct ? idx + 1 : null)).filter(Boolean);
+
+      let gridHtml = "";
+      questions.forEach((item, idx) => {
+        const ans = userAnswers[item.id];
+        let bg = "var(--surface-card)";
+        let color = "var(--text-muted)";
+        let border = "1px solid var(--border)";
+        if (ans !== undefined) {
+          if (ans === item.correct) {
+            bg = "var(--success-bg)"; color = "var(--success)"; border = "1px solid var(--success-border)";
+          } else {
+            bg = "var(--danger-bg)"; color = "var(--danger)"; border = "1px solid var(--danger-border)";
+          }
+        }
+        gridHtml += \`
+          <button onclick="currentQuestionIndex=\${idx}; switchView('quiz');" style="height:44px; border-radius:var(--radius-sm); background:\${bg}; border:\${border}; color:\${color}; font-family:var(--font-mono); font-size:0.88rem; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center;">
+            \${idx + 1}
+          </button>
+        \`;
+      });
+
+      container.innerHTML = \`
+        <main style="max-width:1040px; margin:3rem auto; width:100%; padding:0 1.5rem;">
+          <div style="color:var(--accent-gold); font-family:var(--font-mono); font-size:0.75rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:0.5rem; display:flex; align-items:center; gap:0.4rem;">
+            <span>⚑</span> \${code} · MODUL SELESAI
+          </div>
+          <h1 style="font-size:2.6rem; font-weight:600; color:var(--text); margin-bottom:2.5rem;">
+            Hasil modul \${course.moduleNames[currentModuleKey] || "Ukuran Pemusatan Data"}
+          </h1>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:2rem; margin-bottom:2.5rem;">
+            <!-- Donut -->
+            <div style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-xl); padding:2.5rem 2rem; display:flex; align-items:center; gap:2.5rem;">
+              <div style="position:relative; width:160px; height:160px; flex-shrink:0;">
+                <svg width="160" height="160" viewBox="0 0 160 160" style="transform:rotate(-90deg)">
+                  <circle cx="80" cy="80" r="70" stroke="var(--surface-card)" stroke-width="12" fill="transparent" />
+                  <circle cx="80" cy="80" r="70" stroke="var(--accent-gold)" stroke-width="12" fill="transparent" stroke-dasharray="\${2 * Math.PI * 70}" stroke-dashoffset="\${2 * Math.PI * 70 * (1 - accuracy/100)}" stroke-linecap="round" />
+                </svg>
+                <div style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+                  <span style="font-size:2rem; font-weight:700; font-family:var(--font-serif); color:var(--text); line-height:1;">\${accuracy}%</span>
+                  <span style="font-size:0.7rem; font-family:var(--font-mono); color:var(--text-subtle); letter-spacing:0.08em; margin-top:0.25rem;">AKURASI</span>
+                </div>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:0.85rem; flex:1;">
+                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:0.75rem 1.15rem; display:flex; justify-content:space-between; align-items:center;">
+                  <span style="font-size:0.85rem; color:var(--text-muted);">Jawaban benar</span>
+                  <span style="font-size:1.2rem; font-weight:700; color:var(--success);">\${correct}</span>
+                </div>
+                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:0.75rem 1.15rem; display:flex; justify-content:space-between; align-items:center;">
+                  <span style="font-size:0.85rem; color:var(--text-muted);">Jawaban salah</span>
+                  <span style="font-size:1.2rem; font-weight:700; color:var(--danger);">\${wrong}</span>
+                </div>
+                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:0.75rem 1.15rem; display:flex; justify-content:space-between; align-items:center;">
+                  <span style="font-size:0.85rem; color:var(--text-muted);">Total soal</span>
+                  <span style="font-size:1.2rem; font-weight:700; color:var(--text);">\${questions.length}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Per Soal -->
+            <div style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-xl); padding:2rem;">
+              <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:1.5rem;">
+                <h3 style="font-size:1.3rem; font-weight:600; color:var(--text); margin:0;">Ringkasan per soal</h3>
+                <span style="font-size:0.75rem; color:var(--danger);">
+                  \${wrongIndices.length > 0 ? "Soal " + wrongIndices.join(", ") + " perlu diulang" : "Semua soal benar!"}
+                </span>
+              </div>
+              <div style="display:grid; grid-template-columns:repeat(5, 1fr); gap:0.5rem; margin-bottom:1.25rem;">
+                \${gridHtml}
+              </div>
+              <div style="display:flex; gap:1rem; font-size:0.8rem; color:var(--text-subtle);">
+                <span style="display:flex; align-items:center; gap:0.35rem;"><span style="width:8px; height:8px; border-radius:50%; background:var(--success);"></span> Benar</span>
+                <span style="display:flex; align-items:center; gap:0.35rem;"><span style="width:8px; height:8px; border-radius:50%; background:var(--danger);"></span> Salah</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border); padding-top:1.5rem;">
+            <span style="font-size:0.82rem; color:var(--text-subtle); display:flex; align-items:center; gap:0.4rem;">
+              <span>🗄️</span> Hasil ini tersimpan di LocalStorage perangkatmu.
+            </span>
+            <div style="display:flex; gap:0.75rem;">
+              <button onclick="resetModuleAnswers()" class="btn-ghost" style="padding:0.75rem 1.4rem; border-radius:var(--radius-md); font-size:0.88rem;">
+                ↺ Ulangi modul
+              </button>
+              <button onclick="switchView('home')" class="btn-gold" style="padding:0.75rem 1.6rem; border-radius:var(--radius-md); font-size:0.9rem;">
+                Pilih mata kuliah →
+              </button>
+            </div>
+          </div>
+        </main>
+      \`;
+    }
+
+    function resetAll() {
+      if (confirm("Reset seluruh data dan progres belajar?")) {
+        userAnswers = {};
+        currentQuestionIndex = 0;
+        currentView = "home";
+        saveState();
+        renderView();
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>`;
+
+fs.writeFileSync(path.join(__dirname, "../index.html"), htmlTemplate, "utf8");
+console.log("Successfully generated index.html with dark luxury design & GSAP animations!");

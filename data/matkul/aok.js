@@ -1,0 +1,1284 @@
+export const BANK_SOAL = {
+
+  "prediksi_kuis_2": [
+    {
+      "id": "kuis2_1",
+      "topic": "Bab 2: Kinerja & Hukum Amdahl (Amdahl's Law)",
+      "question": "Sebuah program komputer memiliki 60% porsi kode yang dapat dieksekusi secara paralel menggunakan coprocessor grafis (GPU). Jika GPU tersebut mampu mempercepat porsi paralel tersebut sebesar 4 kali lipat, berapakah perkiraan percepatan keseluruhan (overall speedup) dari sistem tersebut berdasarkan Hukum Amdahl?",
+      "code": "// Formula Amdahl's Law:\n// Speedup S = 1 / [ (1 - f) + (f / s) ]\n// Dimana:\n// f = fraksi komputasi paralel = 0.60\n// s = faktor percepatan pada fraksi f = 4.0",
+      "dataPills": ["f = 0.60", "s = 4.0x", "(1-f) = 0.40"],
+      "options": [
+        "1.82 kali lipat",
+        "2.40 kali lipat",
+        "3.20 kali lipat",
+        "4.00 kali lipat"
+      ],
+      "correct": 0,
+      "explanation": "📌 Konsep Kilat (Hukum Amdahl):\nPercepatan keseluruhan sistem dibatasi oleh bagian program yang tidak dapat ditingkatkan (bagian serial).\n\n📊 Langkah Perhitungan:\n1. Hitung fraksi serial: (1 - f) = 1 - 0.60 = 0.40\n2. Hitung waktu eksekusi paralel yang baru: f / s = 0.60 / 4 = 0.15\n3. Jumlahkan waktu total baru: 0.40 + 0.15 = 0.55\n4. Hitung Speedup total S = 1 / 0.55 = 100 / 55 ≈ 1.818x (dibulatkan menjadi 1.82x).\n\n🎯 Jawaban Akhir:\n1.82 kali lipat (Opsi A)."
+    },
+    {
+      "id": "kuis2_2",
+      "topic": "Bab 9: Standar Floating Point IEEE 754 32-Bit",
+      "question": "Nilai desimal pecahan bertanda -13.625 jika dikonversikan ke dalam format bilangan titik mengambang (Floating Point) presisi tunggal IEEE 754 32-bit akan menghasilkan representasi heksadesimal senilai:",
+      "code": "// Format IEEE 754 Single Precision 32-Bit:\n// [1 bit Sign] [8 bit Biased Exponent (Bias 127)] [23 bit Mantissa/Fraction]",
+      "options": [
+        "0xC15A0000",
+        "0x415A0000",
+        "0xC1DA0000",
+        "0x42360000"
+      ],
+      "correct": 0,
+      "explanation": "📌 Konsep Kilat (Konversi IEEE 754 Single Precision):\n1. Tanda (Sign): Nilai negatif, maka Sign bit S = 1.\n2. Biner Desimal:\n   • 13 = 1101₂\n   • 0.625 = 0.5 + 0.125 = 2⁻¹ + 2⁻³ = 0.101₂\n   • Nilai biner = -1101.101₂\n3. Normalisasi Ilmiah:\n   -1101.101₂ = -1.101101₂ × 2³ (Eksponen aktual e = 3).\n4. Biased Exponent (8 bit, bias 127):\n   E = e + 127 = 3 + 127 = 130 = 10000010₂.\n5. Mantissa (23 bit, leading 1 dibuang):\n   10110100000000000000000₂.\n6. Gabungkan 32-bit biner:\n   1 10000010 10110100000000000000000\n   Kelompokkan per 4-bit:\n   1100 0001 0101 1010 0000 0000 0000 0000₂ = 0xC15A0000.\n\n🎯 Jawaban Akhir:\n0xC15A0000 (Opsi A)."
+    },
+    {
+      "id": "kuis2_3",
+      "topic": "Bab 9: Algoritma Perkalian Booth (Two's Complement)",
+      "question": "Pada Algoritma Perkalian Booth untuk bilangan bertanda, operasi apakah yang harus dilakukan oleh prosesor ketika memeriksa dua bit kontrol terakhir (Q₀, Q₋₁) dan menemukan kombinasinya bernilai (1, 0)?",
+      "code": "// Booth's Transition Table:\n// (Q0, Q-1) = (0, 0) -> No Op\n// (Q0, Q-1) = (0, 1) -> ??\n// (Q0, Q-1) = (1, 0) -> ??\n// (Q0, Q-1) = (1, 1) -> No Op",
+      "options": [
+        "Lakukan pengurangan A ← A - M, kemudian lakukan Arithmetic Shift Right (ASR) pada register gabungan [A, Q, Q₋₁]",
+        "Lakukan penambahan A ← A + M, kemudian lakukan Logical Shift Left (LSL) pada register",
+        "Hanya lakukan Arithmetic Shift Right tanpa operasi aritmatika pada akumulator A",
+        "Putar register Q ke kiri dan setel carry flag menjadi 1"
+      ],
+      "correct": 0,
+      "explanation": "📌 Konsep Kilat (Aturan Transisi Algoritma Booth):\n• (Q₀, Q₋₁) = (1, 0): Menandakan awal dari rangkaian deretan bit 1. Operasi: Kurangkan Multiplicand dari Akumulator (A ← A - M), lalu lakukan pergeseran aritmatika ke kanan (Arithmetic Shift Right / ASR) 1 bit pada [A, Q, Q₋₁].\n• (Q₀, Q₋₁) = (0, 1): Menandakan akhir dari rangkaian deretan bit 1. Operasi: Tambahkan Multiplicand ke Akumulator (A ← A + M), lalu ASR.\n• (Q₀, Q₋₁) = (0, 0) atau (1, 1): Tidak ada operasi penjumlahan/pengurangan, hanya lakukan pergeseran ASR.\n\n🎯 Jawaban Akhir:\nOpsi A."
+    },
+    {
+      "id": "kuis2_4",
+      "topic": "Bab 4: Pemetaan Cache Set-Associative Mapping",
+      "question": "Sebuah sistem komputer menggunakan arsitektur alamat memori fisik 32-bit. Kapasitas memori cache adalah 64 KB dengan ukuran blok (line size) sebesar 16 Byte. Jika cache tersebut dikonfigurasikan dengan pemetaan 4-Way Set-Associative, bagaimanakah pembagian bit alamat untuk [Tag | Set / Index | Word / Offset]?",
+      "code": "// Cache Specs:\n// Physical Address = 32 bit\n// Cache Size = 64 KB = 2^16 Byte\n// Block Size = 16 Byte = 2^4 Byte\n// Associativity = 4-way",
+      "dataPills": ["32-bit Addr", "64 KB Cache", "16B Block", "4-Way"],
+      "options": [
+        "Tag = 18 bit, Set = 10 bit, Word = 4 bit",
+        "Tag = 16 bit, Set = 12 bit, Word = 4 bit",
+        "Tag = 20 bit, Set = 8 bit, Word = 4 bit",
+        "Tag = 14 bit, Set = 14 bit, Word = 4 bit"
+      ],
+      "correct": 0,
+      "explanation": "📌 Konsep Kilat (Perhitungan Bit Set-Associative Cache):\n1. Bit Word / Offset:\n   Ukuran blok = 16 Byte = 2⁴ Byte → butuh 4 bit Word Offset.\n2. Hitung Total Lines (Slot) di Cache:\n   Total Lines = 64 KB / 16 Byte = 65,536 / 16 = 4,096 lines.\n3. Hitung Jumlah Set (karena 4-way set associative):\n   Jumlah Set = Total Lines / 4 = 4,096 / 4 = 1,024 set = 2¹⁰ set → butuh 10 bit Set Index.\n4. Hitung Bit Tag:\n   Panjang alamat total = 32 bit.\n   Tag = 32 - (Set + Word) = 32 - (10 + 4) = 32 - 14 = 18 bit.\n\n🎯 Jawaban Akhir:\nTag = 18 bit, Set = 10 bit, Word = 4 bit (Opsi A)."
+    },
+    {
+      "id": "kuis2_5",
+      "topic": "Bab 5: Kode Hamming Error-Correcting (SEC-DED)",
+      "question": "Sebuah word data memori memiliki panjang 8 bit (M = 8). Berapakah jumlah bit paritas minimum (k) yang wajib ditambahkan agar sistem mampu menerapkan koreksi kesalahan bit tunggal (Single Error Correction / SEC) berdasarkan rumus Hamming?",
+      "code": "// Rumus Koreksi Hamming:\n// 2^k >= M + k + 1\n// M = 8 bit data",
+      "options": [
+        "4 bit paritas",
+        "3 bit paritas",
+        "5 bit paritas",
+        "8 bit paritas"
+      ],
+      "correct": 0,
+      "explanation": "📌 Konsep Kilat (Pertidaksamaan Hamming):\nRumus: 2^k ≥ M + k + 1, dengan M = 8 bit data.\n• Uji k = 3: 2³ = 8 ≥ 8 + 3 + 1 = 12 (Salah, 8 < 12).\n• Uji k = 4: 2⁴ = 16 ≥ 8 + 4 + 1 = 13 (Benar, 16 ≥ 13!).\nJadi dibutuhkan minimal 4 bit paritas (k = 4) yang diletakkan pada posisi bit pangkat dua (posisi 1, 2, 4, dan 8). Panjang total codeword menjadi 12 bit.\n\n🎯 Jawaban Akhir:\n4 bit paritas (Opsi A)."
+    },
+    {
+      "id": "kuis2_6",
+      "topic": "Bab 8: Memori Virtual & Effective Access Time (EAT)",
+      "question": "Sebuah prosesor mengakses memori virtual dengan bantuan Translation Lookaside Buffer (TLB). Waktu pencarian TLB adalah 10 ns dan waktu akses ke memori fisik (RAM) adalah 100 ns. Jika tingkat keberhasilan TLB (Hit Ratio) adalah 90% (0.90), berapakah Waktu Akses Efektif (Effective Access Time / EAT) sistem?",
+      "code": "// Parameter:\n// Hit Ratio (h) = 0.90\n// TLB Search Time = 10 ns\n// RAM Access Time = 100 ns\n// EAT = h * (t_TLB + t_RAM) + (1 - h) * (t_TLB + 2 * t_RAM)",
+      "dataPills": ["Hit = 90%", "t_TLB = 10ns", "t_RAM = 100ns"],
+      "options": [
+        "120 ns",
+        "110 ns",
+        "135 ns",
+        "190 ns"
+      ],
+      "correct": 0,
+      "explanation": "📌 Konsep Kilat (Perhitungan EAT Memori Virtual):\n1. Kondisi TLB Hit (probabilitas 0.90):\n   Waktu = t_TLB + t_RAM = 10 ns + 100 ns = 110 ns.\n2. Kondisi TLB Miss (probabilitas 0.10):\n   CPU harus mencari di TLB (10 ns) → gagal → membaca Page Table di RAM (100 ns) → mengakses alamat data fisik di RAM (100 ns).\n   Total waktu Miss = 10 + 100 + 100 = 210 ns.\n3. Hitung Rata-rata EAT:\n   EAT = (0.90 × 110 ns) + (0.10 × 210 ns)\n   EAT = 99 ns + 21 ns = 120 ns.\n\n🎯 Jawaban Akhir:\n120 ns (Opsi A)."
+    },
+    {
+      "id": "kuis2_7",
+      "topic": "Bab 10: Arsitektur Endianness (Little vs Big Endian)",
+      "question": "Sebuah nilai integer 32-bit heksadesimal 0x5A8B2C4F disimpan pada alamat memori mulai dari 0x1000 hingga 0x1003. Pada sistem yang menggunakan arsitektur Little-Endian (seperti x86), apakah isi nilai byte pada alamat memori 0x1000?",
+      "code": "// Word: 0x 5A 8B 2C 4F\n// Byte: MSB = 5A, Mid1 = 8B, Mid2 = 2C, LSB = 4F\n// Memory Address: 0x1000, 0x1001, 0x1002, 0x1003",
+      "options": [
+        "0x4F",
+        "0x5A",
+        "0x8B",
+        "0x2C"
+      ],
+      "correct": 0,
+      "explanation": "📌 Konsep Kilat (Little-Endian vs Big-Endian):\n• Nilai data: MSB = 0x5A, LSB = 0x4F.\n• Prinsip Little-Endian (Little End first): Byte paling tidak berbobot (Least Significant Byte / LSB) disimpan di alamat memori terendah.\n  - Alamat 0x1000: 0x4F (LSB)\n  - Alamat 0x1001: 0x2C\n  - Alamat 0x1002: 0x8B\n  - Alamat 0x1003: 0x5A (MSB)\n• Pada Big-Endian (Big End first), alamat 0x1000 justru akan menyimpan MSB (0x5A).\n\n🎯 Jawaban Akhir:\n0x4F (Opsi A)."
+    },
+    {
+      "id": "kuis2_8",
+      "topic": "Bab 13/14: Pipeline Hazards & Data Forwarding",
+      "question": "Diberikan dua baris instruksi bahasa assembly berikut:\nI1: ADD R1, R2, R3   // R1 <- R2 + R3\nI2: SUB R4, R1, R5   // R4 <- R1 - R5\nJenis ketergantungan data (Data Hazard) apakah yang terjadi antara instruksi I1 dan I2, dan bagaimanakah cara prosesor menanganinya tanpa menyisipkan stall (bubble)?",
+      "code": "// Pipeline Dependency:\n// I1 produces result in R1 at Write-Back (WB) stage\n// I2 requires R1 at Execute (EX) stage",
+      "options": [
+        "Read-After-Write (RAW) / True Data Dependency; ditangani menggunakan teknik Operand Forwarding (Bypassing)",
+        "Write-After-Read (WAR) / Anti-dependency; ditangani dengan mematikan clock prosesor",
+        "Write-After-Write (WAW) / Output dependency; ditangani dengan branch prediction",
+        "Structural Hazard; ditangani dengan mengganti RAM utama"
+      ],
+      "correct": 0,
+      "explanation": "📌 Konsep Kilat (Pipeline Data Hazard):\n• RAW (Read-After-Write): Terjadi saat I2 mencoba membaca register (R1) sebelum I1 selesai menuliskan hasil kalkulasinya ke register tersebut. Ini adalah ketergantungan sejati (true dependency).\n• Solusi Tanpa Stall (Forwarding/Bypassing): Hasil kalkulasi I1 yang baru keluar dari ALU pada akhir tahap Execute (EX) langsung diumpankan (forward) melalui bus internal ke input ALU untuk I2 pada siklus berikutnya, tanpa harus menunggu I1 melewati tahap Write-Back (WB).\n\n🎯 Jawaban Akhir:\nOpsi A."
+    },
+    {
+      "id": "kuis2_9",
+      "topic": "Bab 5: Struktur Fisik SRAM vs DRAM",
+      "question": "Mengapa memori Static RAM (SRAM) memiliki kecepatan akses yang jauh lebih tinggi dibanding Dynamic RAM (DRAM), namun tidak digunakan sebagai memori utama komputer?",
+      "code": "// SRAM Cell: 6 Transistors (Flip-flop bistable latch, no leakage)\n// DRAM Cell: 1 Transistor + 1 Capacitor (Charges leak, requires periodic refresh)",
+      "options": [
+        "Karena sel SRAM menggunakan rangkaian bistable 6-transistor tanpa kapasitor sehingga tidak butuh penyegaran (refresh), namun ukurannya besar dan biayanya sangat mahal",
+        "Karena SRAM hanya bisa menyimpan angka 0 sedangkan DRAM menyimpan angka 1",
+        "Karena SRAM memerlukan pendingin nitrogen cair agar tidak meleleh",
+        "Karena DRAM dibuat dari serat kaca sedangkan SRAM dibuat dari tembaga"
+      ],
+      "correct": 0,
+      "explanation": "📌 Konsep Kilat (Perbandingan Fundamental SRAM vs DRAM):\n• SRAM (Static RAM): Dibuat dari konfigurasi gerbang logika flip-flop 6 transistor (6T). Data stabil selama ada daya listrik, tidak ada muatan yang bocor, dan tidak membutuhkan siklus penyegaran (refresh cycle). Sangat cepat (1-5 ns), tapi makan tempat di die silikon dan harganya mahal → ideal untuk Cache L1/L2/L3.\n• DRAM (Dynamic RAM): Tiap bit hanya terdiri dari 1 transistor dan 1 kapasitor kecil (1T-1C). Muatan kapasitor bocor dalam hitungan milidetik sehingga wajib di-refresh berkala. Lebih lambat, tapi sangat rapat dan murah per gigabyte → ideal untuk Main Memory (RAM).\n\n🎯 Jawaban Akhir:\nOpsi A."
+    },
+    {
+      "id": "kuis2_10",
+      "topic": "Bab 7: Direct Memory Access (DMA) & Cycle-Stealing",
+      "question": "Pada arsitektur sistem I/O, bagaimanakah kontroler Direct Memory Access (DMA) mentransfer blok data berkecepatan tinggi ke memori utama tanpa membebani CPU secara berlebihan?",
+      "code": "// DMA Operation:\n// CPU inisialisasi parameter transfer -> DMA ambil alih bus -> Cycle-Stealing -> DMA kirim interupsi penutup",
+      "options": [
+        "DMA meminjam satu siklus bus CPU (Cycle-Stealing) untuk memindahkan tiap word data langsung ke RAM, dan hanya mengirim satu sinyal interupsi saat seluruh blok data selesai ditransfer",
+        "DMA memaksa CPU berhenti beroperasi permanen hingga komputer dimatikan",
+        "DMA mengeksekusi instruksi perulangan IN dan OUT pada register akumulator CPU",
+        "DMA mengubah data hard disk menjadi sinyal suara"
+      ],
+      "correct": 0,
+      "explanation": "📌 Konsep Kilat (Prinsip Kerja DMA & Cycle Stealing):\n1. CPU mendelegasikan tugas: CPU hanya menulis alamat asal, alamat tujuan, dan jumlah byte ke register DMA, lalu CPU bebas mengerjakan proses komputasi lain.\n2. Cycle Stealing: Setiap kali modul DMA siap memindahkan satu word data, DMA mengambil alih bus sistem selama tepat satu siklus bus clock dari CPU.\n3. Interupsi Tunggal: Setelah seluruh blok (misal 4 KB data disk) selesai disalin ke RAM, kontroler DMA membangkitkan tepat 1 interupsi penutup ke CPU untuk memberi tahu bahwa transfer telah tuntas.\n\n🎯 Jawaban Akhir:\nOpsi A."
+    },
+    {
+      "id": "kuis2_11",
+      "topic": "Bab 6: Arsitektur RAID (RAID 5 vs RAID 6)",
+      "question": "Sebuah server basis data membutuhkan kapasitas penyimpanan yang besar dengan toleransi kerusakan perangkat keras. Apakah keunggulan utama arsitektur RAID 6 dibandingkan dengan RAID 5 saat terjadi kegagalan disk?",
+      "code": "// RAID Comparison:\n// RAID 5: Distributed single parity -> Toleransi max 1 disk failure\n// RAID 6: Distributed dual parity (P + Q) -> Toleransi max 2 disk failures",
+      "options": [
+        "RAID 6 menggunakan skema dual-parity terdistribusi sehingga tetap dapat beroperasi normal dan memulihkan data meskipun terjadi kerusakan hingga 2 hard disk secara bersamaan",
+        "RAID 6 tidak memerlukan hard disk tambahan untuk menyimpan bit paritas",
+        "RAID 6 melipatgandakan kecepatan putaran motor piringan hard disk",
+        "RAID 6 menghapus seluruh file virus secara otomatis"
+      ],
+      "correct": 0,
+      "explanation": "📌 Konsep Kilat (RAID 5 vs RAID 6):\n• RAID 5: Menggunakan paritas tunggal terdistribusi (XOR). Membutuhkan minimal 3 disk. Hanya mampu menoleransi kehilangan tepat 1 disk. Jika disk kedua rusak sebelum proses rebuild selesai, seluruh data hilang.\n• RAID 6: Menggunakan dua blok paritas independen terdistribusi (misalnya skema XOR dan Reed-Solomon P+Q). Membutuhkan minimal 4 disk. Sanggup bertahan dari kegagalan 2 disk secara bersamaan, memberikan keandalan jauh lebih tinggi pada array disk berkapasitas masif.\n\n🎯 Jawaban Akhir:\nOpsi A."
+    },
+    {
+      "id": "kuis2_12",
+      "topic": "Digital Logic: Karnaugh Map & Gerbang Universal",
+      "question": "Mengapa dalam perancangan sirkuit digital modern gerbang NAND dan NOR disebut sebagai 'Gerbang Universal' (Universal Gates)?",
+      "code": "// Universal Logic Gates:\n// AND, OR, dan NOT dapat direalisasikan seluruhnya hanya dengan kombinasi gerbang NAND (atau NOR)",
+      "options": [
+        "Karena sembarang fungsi logika Boolean (termasuk AND, OR, dan NOT) dapat diimplementasikan sepenuhnya hanya menggunakan kombinasi jenis gerbang tersebut saja",
+        "Karena gerbang tersebut dapat beroperasi di seluruh dunia tanpa tegangan listrik",
+        "Karena gerbang tersebut hanya memiliki 1 input dan tidak memiliki output",
+        "Karena gerbang tersebut dibuat oleh konsorsium PBB"
+      ],
+      "correct": 0,
+      "explanation": "📌 Konsep Kilat (Gerbang Universal):\n• Definisi Universal: Sekumpulan gerbang logika dikatakan fungsional komplit / universal bila dapat merepresentasikan ketiga operasi logika dasar: konjungsi (AND), disjungsi (OR), dan negasi (NOT).\n• Pembuktian NAND:\n  1. NOT A = A NAND A\n  2. A AND B = (A NAND B) NAND (A NAND B)\n  3. A OR B = (A NAND A) NAND (B NAND B)  [Hukum De Morgan]\nHal ini sangat menyederhanakan proses fabrikasi sirkuit terpadu (IC) karena pabrik hanya perlu mencetak satu jenis sirkuit dasar secara berulang.\n\n🎯 Jawaban Akhir:\nOpsi A."
+    },
+    {
+      "id": "kuis2_13",
+      "topic": "Bab 1: Komputer IAS & Register Eksekusi Instruksi",
+      "question": "Pada arsitektur komputer IAS (Von Neumann klasik), sebuah word memori 40-bit dapat memuat dua instruksi 20-bit (Instruksi Kiri dan Instruksi Kanan). Register internal manakah yang berfungsi menampung sementara instruksi sebelah kanan saat instruksi sebelah kiri sedang dieksekusi?",
+      "code": "// IAS Memory Word (40 bits):\n// [ 8b Opcode | 12b Address ] (Left)  |  [ 8b Opcode | 12b Address ] (Right)\n// Execution: Left -> IR/MAR, Right -> IBR",
+      "options": [
+        "Instruction Buffer Register (IBR)",
+        "Memory Buffer Register (MBR)",
+        "Accumulator (AC)",
+        "Multiplier Quotient (MQ)"
+      ],
+      "correct": 0,
+      "explanation": "📌 Konsep Kilat (Register Komputer IAS):\n• IBR (Instruction Buffer Register): Menampung instruksi sebelah kanan (right-hand instruction) dari word memori 40-bit agar saat eksekusi instruksi kiri selesai, prosesor tidak perlu melakukan siklus baca memori (memory fetch) kedua.\n• MBR: Berisi word yang baru dibaca dari atau akan ditulis ke memori.\n• MAR: Menentukan alamat memori yang akan dibaca/ditulis.\n• IR: Memuat 8-bit kode operasi (opcode) instruksi yang sedang dieksekusi.\n• AC & MQ: Menampung operan dan hasil operasi ALU sementara.\n\n🎯 Jawaban Akhir:\nInstruction Buffer Register (IBR) (Opsi A)."
+    },
+    {
+      "id": "kuis2_14",
+      "topic": "Bab 8: Fenomena Thrashing pada Memori Virtual",
+      "question": "Pada sistem operasi yang menerapkan sistem Paging Memori Virtual, kondisi apakah yang menyebabkan timbulnya fenomena 'Thrashing' (Labrakan) dan apa dampak langsungnya terhadap performa komputer?",
+      "code": "// Thrashing Cause & Effect:\n// Total Working Sets > Physical RAM Size -> Continuous Page Faults -> CPU spends all time Swapping -> CPU Utilization drops to ~0%",
+      "options": [
+        "Jumlah ukuran gabungan working set seluruh proses melebihi kapasitas RAM fisik sehingga sistem terjebak dalam siklus pertukaran halaman (swapping) terus-menerus dan utilisasi CPU merosot tajam",
+        "Hard disk komputer kehabisan ruang penyimpanan akibat virus trojan",
+        "Kabel bus data terputus sehingga monitor tidak dapat menampilkan gambar",
+        "Cache L1 terlalu cepat sehingga memori utama mengalami panas berlebih"
+      ],
+      "correct": 0,
+      "explanation": "📌 Konsep Kilat (Fenomena Thrashing):\n• Penyebab: Saat derajat multiprogramming terlalu tinggi atau memori fisik terlalu terbatas, alokasi frame halaman untuk tiap proses lebih kecil dari himpunan halaman yang aktif digunakan (Working Set). Akibatnya, setiap kali suatu halaman dieksekusi, halaman lain yang segera dibutuhkan terpaksa dibuang ke disk.\n• Dampak: Page fault terjadi berulang-ulang tanpa henti. Antrean I/O disk menjadi penuh sesak, prosesor menghabiskan hampir 100% waktunya hanya untuk menunggu operasi I/O swapping halaman disk alih-alih mengeksekusi instruksi program, dan utilisasi komputasi CPU runtuh mendekati nol.\n\n🎯 Jawaban Akhir:\nOpsi A."
+    },
+    {
+      "id": "kuis2_15",
+      "topic": "Bab 10: Fitur ISA ARM (Eksekusi Kondisional & Link Register)",
+      "question": "Arsitektur ARM memiliki keistimewaan desain di mana hampir setiap instruksinya memuat kode kondisi 4-bit, serta menyediakan instruksi Branch with Link (BL). Mengapa mekanisme panggilan prosedur via instruksi 'BL' pada ARM dinilai jauh lebih cepat daripada mekanisme 'CALL' pada arsitektur x86?",
+      "code": "// Procedure Call Comparison:\n// x86 CALL : PUSH return address to Stack in RAM (slow memory write)\n// ARM BL   : Copies (PC + 4) directly to Link Register R14 (fast register write)",
+      "options": [
+        "Karena instruksi BL otomatis menyimpan alamat kembali (return address) langsung ke register internal (Link Register / R14) tanpa perlu melakukan operasi push yang lambat ke memori stack di RAM",
+        "Karena instruksi BL menghapus seluruh instruksi berikutnya dari sistem operasi",
+        "Karena arsitektur ARM tidak memerlukan sinyal clock untuk memanggil fungsi",
+        "Karena ARM mengeksekusi fungsi di dalam chip kartu grafis eksternal"
+      ],
+      "correct": 0,
+      "explanation": "📌 Konsep Kilat (Keunggulan Branch with Link ARM):\n• Pada arsitektur CISC seperti x86, instruksi CALL harus melakukan operasi PUSH alamat kembali ke dalam struktur Stack di RAM utama (yang memerlukan siklus tulis memori dan manipulasi Stack Pointer ESP).\n• Pada RISC ARM, instruksi BL otomatis menyalin alamat instruksi berikutnya (PC + 4) secara instan ke dalam register fisik prosesor yaitu Link Register (R14 / LR). Karena register internal berada di dalam inti CPU, latensi operasinya hanya 1 siklus clock tanpa overhead akses memori RAM.\n\n🎯 Jawaban Akhir:\nOpsi A."
+    },
+
+    {
+        "id": "kuis2_16",
+        "topic": "Bab 2: Perhitungan Waktu Eksekusi CPU & MIPS",
+        "question": "Sebuah prosesor berjalan pada frekuensi clock 2.0 GHz (2 × 10⁹ Hz). Suatu program uji memerlukan 10⁷ instruksi untuk diselesaikan dengan rata-rata Cycles Per Instruction (CPI) sebesar 2.5. Berapakah waktu eksekusi CPU (CPU Execution Time) dan nilai rating MIPS dari prosesor tersebut?",
+        "code": "// Rumus CPU Time: T = (Instruction Count * CPI) / Clock Rate\n// Rumus MIPS: MIPS = Clock Rate / (CPI * 10^6)",
+        "dataPills": [
+            "f = 2.0 GHz",
+            "I = 10^7 inst",
+            "CPI = 2.5"
+        ],
+        "options": [
+            "Waktu = 12.5 ms, MIPS = 800",
+            "Waktu = 25.0 ms, MIPS = 500",
+            "Waktu = 5.0 ms, MIPS = 1000",
+            "Waktu = 1.25 ms, MIPS = 400"
+        ],
+        "correct": 0,
+        "explanation": "📌 Konsep Kilat (Metrik Performa CPU):\n1. Hitung Waktu Eksekusi CPU (T):\n   Total siklus clock = I × CPI = 10⁷ × 2.5 = 25 × 10⁶ siklus.\n   T = Total Siklus / Frekuensi = (25 × 10⁶) / (2 × 10⁹) = 12.5 × 10⁻³ detik = 12.5 milidetik (ms).\n2. Hitung Nilai MIPS (Million Instructions Per Second):\n   MIPS = f / (CPI × 10⁶) = (2 × 10⁹) / (2.5 × 10⁶) = 2000 / 2.5 = 800 MIPS.\n\n🎯 Jawaban Akhir:\nWaktu = 12.5 ms, MIPS = 800 (Opsi A)."
+    },
+    {
+        "id": "kuis2_17",
+        "topic": "Bab 2: Periode Clock Cycle Time vs Clock Rate",
+        "question": "Sebuah pabrikan prosesor meningkatkan frekuensi clock prosesor dari 2.5 GHz menjadi 4.0 GHz. Berapakah penurunan durasi satu siklus clock (Clock Cycle Time / τ) yang diperoleh?",
+        "code": "// Periode clock: tau = 1 / f\n// tau_1 = 1 / (2.5 * 10^9) = 0.40 ns\n// tau_2 = 1 / (4.0 * 10^9) = 0.25 ns",
+        "options": [
+            "Berkurang sebesar 0.15 ns (turun 37.5%)",
+            "Berkurang sebesar 0.25 ns (turun 50.0%)",
+            "Berkurang sebesar 0.05 ns (turun 12.5%)",
+            "Berkurang sebesar 0.30 ns (turun 60.0%)"
+        ],
+        "correct": 0,
+        "explanation": "📌 Konsep Kilat (Durasi Siklus Clock):\n• Pada f₁ = 2.5 GHz: τ₁ = 1 / (2.5 × 10⁹) detik = 0.40 nanodetik (ns).\n• Pada f₂ = 4.0 GHz: τ₂ = 1 / (4.0 × 10⁹) detik = 0.25 nanodetik (ns).\n• Penurunan durasi siklus = τ₁ - τ₂ = 0.40 ns - 0.25 ns = 0.15 ns.\n• Persentase penurunan = (0.15 / 0.40) × 100% = 37.5%.\n\n🎯 Jawaban Akhir:\nBerkurang sebesar 0.15 ns (turun 37.5%) (Opsi A)."
+    },
+    {
+        "id": "kuis2_18",
+        "topic": "Bab 9: Pengurangan Biner Komplemen Dua (Two's Complement)",
+        "question": "Dalam representasi bertanda Two's Complement 8-bit, bagaimanakah proses kalkulasi 45 - 60 dilakukan oleh sirkuit Adder/Subtractor pada ALU?",
+        "code": "// Desimal: 45 - 60 = -15\n// 45  = 00101101_2\n// 60  = 00111100_2\n// -60 = Two's Complement(60) = Invert + 1 = 11000011 + 1 = 11000100_2",
+        "options": [
+            "Menjumlahkan 00101101₂ dengan 11000100₂, menghasilkan 11110001₂ (-15)",
+            "Mengurangkan bit per bit secara langsung tanpa mengubah tanda operan kedua",
+            "Membalik semua bit 45 dan menambahkannya dengan 60",
+            "Menghasilkan nilai biner 00001111₂ dengan bit tanda 0"
+        ],
+        "correct": 0,
+        "explanation": "📌 Konsep Kilat (Pengurangan Komplemen Dua):\n• Rumus hardware: A - B = A + (~B + 1).\n• Biner 45 = 00101101₂.\n• Biner 60 = 00111100₂. Invert bit-bitnya: 11000011₂. Tambah 1: 11000100₂ (ini adalah -60).\n• Lakukan penjumlahan:\n    00101101 (45)\n  + 11000100 (-60)\n  -----------\n    11110001 (-15)\n• Verifikasi: ~11110001 + 1 = 00001110 + 1 = 00001111₂ (15), sehingga nilainya benar -15.\n\n🎯 Jawaban Akhir:\nOpsi A."
+    },
+    {
+        "id": "kuis2_19",
+        "topic": "Bab 9: Aturan Deteksi Integer Overflow Hardware",
+        "question": "Kapan kondisi Integer Overflow dipastikan terjadi pada operasi penjumlahan dua bilangan bertanda komplemen dua, dan bagaimanakah kondisi sirkuit logika gerbang XOR pada ALU mendeteksinya?",
+        "code": "// Overflow Detection Logic:\n// V = C_in XOR C_out pada bit tanda (MSB)\n// Terjadi HANYA JIKA dua bilangan dengan tanda SAMA menghasilkan tanda yang BERBEDA",
+        "options": [
+            "Overflow terjadi jika dua bilangan positif menghasilkan hasil negatif, atau dua bilangan negatif menghasilkan hasil positif; dideteksi dari C_in XOR C_out pada bit MSB",
+            "Overflow terjadi setiap kali ada bit carry keluar dari bit paling kanan (LSB)",
+            "Overflow terjadi jika hasil penjumlahan bernilai nol",
+            "Overflow terjadi hanya saat mengalikan dua bilangan ganjil"
+        ],
+        "correct": 0,
+        "explanation": "📌 Konsep Kilat (Deteksi Overflow Hardware):\n1. Aturan Tanda: Menjumlahkan positif + negatif tidak akan pernah memicu overflow. Overflow hanya terjadi jika Positif + Positif = Negatif, atau Negatif + Negatif = Positif (karena kapasitas bit tidak cukup menampung magnitudo).\n2. Implementasi Gerbang Logika: Flag Overflow (V) dibangkitkan dari gerbang XOR antara carry-in yang masuk ke bit tanda (MSB) dan carry-out yang keluar dari bit tanda (V = C_in ⊕ C_out). Jika C_in ≠ C_out, maka V = 1.\n\n🎯 Jawaban Akhir:\nOpsi A."
+    },
+    {
+        "id": "kuis2_20",
+        "topic": "Bab 9: Algoritma Pembagian Pemulihan (Restoring Division)",
+        "question": "Pada Algoritma Pembagian Pemulihan (Restoring Division) perangkat keras untuk integer biner, apakah yang dilakukan prosesor jika setelah operasi pengurangan A ← A - M diperoleh nilai akumulator A bernilai negatif (bit tanda A = 1)?",
+        "code": "// Restoring Division Step:\n// 1. Shift Left [A, Q]\n// 2. A = A - M\n// 3. If A < 0 -> Set Q0 = 0, RESTORE: A = A + M\n//    If A >= 0 -> Set Q0 = 1",
+        "options": [
+            "Setel bit hasil bagi Q₀ = 0 dan pulihkan nilai akumulator dengan menambahkan kembali M (A ← A + M)",
+            "Setel bit hasil bagi Q₀ = 1 dan abaikan nilai akumulator A",
+            "Hentikan prosesor dan bangkitkan ArithmeticException",
+            "Geser akumulator ke kanan sebanyak 2 bit tanpa memulihkan nilai"
+        ],
+        "correct": 0,
+        "explanation": "📌 Konsep Kilat (Restoring Division):\n• Dinamakan 'Restoring' karena nilai A dipulihkan kembali jika tebakan pembagian salah (hasil negatif).\n• Jika A - M menghasilkan nilai negatif (bit tanda A bernilai 1), ini berarti M tidak muat pada A. Maka bit kuosien paling rendah disetel Q₀ = 0, lalu nilai A segera dikembalikan ke nilai sebelumnya dengan menambahkan Multiplicand kembali: A ← A + M.\n\n🎯 Jawaban Akhir:\nOpsi A."
+    },
+    {
+        "id": "kuis2_21",
+        "topic": "Bab 9: Nilai Khusus Format IEEE 754 (Infinity, NaN, Denormalized)",
+        "question": "Pada format floating-point standar IEEE 754 32-bit, kombinasi nilai apakah yang merepresentasikan nilai 'Not a Number' (NaN)?",
+        "code": "// IEEE 754 Special Bit Patterns:\n// E = 00000000, M = 0 -> Angka Nol (+0 / -0)\n// E = 00000000, M != 0 -> Bilangan Denormalized\n// E = 11111111, M = 0 -> Tak Hingga (+/- Infinity)\n// E = 11111111, M != 0 -> NaN (Not a Number)",
+        "options": [
+            "Seluruh bit Eksponen bernilai 1 (E = 255) dan Mantissa/Fraction tidak sama dengan nol (M ≠ 0)",
+            "Seluruh bit Eksponen bernilai 0 dan Mantissa bernilai 0",
+            "Seluruh bit Eksponen bernilai 1 dan Mantissa bernilai tepat 0",
+            "Bit tanda bernilai 1 dan seluruh bit lainnya bernilai 0"
+        ],
+        "correct": 0,
+        "explanation": "📌 Konsep Kilat (Pola Khusus IEEE 754):\n• Zero: E = 0, M = 0.\n• Denormalized (Subnormal): E = 0, M ≠ 0 (bilangan sangat kecil mendekati nol dengan leading 0 implisit).\n• Infinity (±∞): E = 255 (semua bit 1), M = 0.\n• NaN (Not a Number, hasil dari 0/0 atau √-1): E = 255 (semua bit 1), M ≠ 0.\n\n🎯 Jawaban Akhir:\nOpsi A."
+    },
+    {
+        "id": "kuis2_22",
+        "topic": "Bab 5: Sindrom Koreksi Kode Hamming (Hamming SEC)",
+        "question": "Sebuah codeword Hamming 7-bit (4 bit data + 3 bit paritas di posisi 1, 2, 4) diterima oleh memori komputer. Setelah dihitung kembali, sindrom paritas menghasilkan nilai biner C = C₄C₂C₁ = 110₂ (desimal 6). Apakah arti dari nilai sindrom ini?",
+        "code": "// Hamming Syndrome Evaluation:\n// C = 000 -> Tidak ada error\n// C != 000 -> Terjadi error bit tunggal tepat pada posisi indeks C!",
+        "options": [
+            "Terjadi kerusakan (bit-flip) tepat pada bit posisi ke-6 dari codeword, sehingga bit ke-6 harus dibalik (invert)",
+            "Terdapat 6 buah bit yang rusak secara bersamaan",
+            "Seluruh data rusak permanen dan sistem harus reboot",
+            "Paritas genap tidak berlaku untuk kelipatan 3"
+        ],
+        "correct": 0,
+        "explanation": "📌 Konsep Kilat (Evaluasi Sindrom Hamming):\n• Nilai sindrom C = C₄C₂C₁ bertindak sebagai penunjuk alamat bit yang mengalami galat (error locator).\n• Jika C = 0, tidak ada error.\n• Jika C ≠ 0, nilai biner desimalnya langsung menunjukkan posisi nomor bit yang terbalik. Karena C = 110₂ = 6, maka hardware secara otomatis membalik bit pada posisi ke-6 (0 menjadi 1 atau 1 menjadi 0) untuk mengoreksi data.\n\n🎯 Jawaban Akhir:\nOpsi A."
+    },
+    {
+        "id": "kuis2_23",
+        "topic": "Bab 4: Algoritma Penggantian Cache (LRU vs FIFO)",
+        "question": "Sebuah cache memiliki 3 slot baris kosong. Diberikan urutan referensi blok memori: 1, 2, 3, 2, 4, 1. Menggunakan algoritma Least Recently Used (LRU), blok manakah yang akan digusur (evicted) saat blok 4 dipanggil?",
+        "code": "// Slot Capacity = 3\n// Ref sequence: 1 -> [1], 2 -> [1, 2], 3 -> [1, 2, 3]\n// Ref 2 (HIT!) -> [1, 3, 2] (2 menjadi most recently used, 1 adalah least recently used)\n// Ref 4 (MISS! Cache Full) -> Siapa yang digusur?",
+        "options": [
+            "Blok 1",
+            "Blok 2",
+            "Blok 3",
+            "Blok 4"
+        ],
+        "correct": 0,
+        "explanation": "📌 Konsep Kilat (Tracing LRU Cache):\n1. Akses 1: [1]\n2. Akses 2: [1, 2]\n3. Akses 3: [1, 2, 3] (Slot penuh)\n4. Akses 2: HIT! Karena 2 baru saja disentuh, urutan waktu pemakaian dari terlama ke terbaru adalah: 1 (paling lama tidak dipakai), 3, 2 (baru saja dipakai).\n5. Akses 4: MISS! Algoritma LRU menggusur blok yang paling lama tidak disentuh, yaitu Blok 1. Isi slot menjadi [4, 3, 2].\n\n🎯 Jawaban Akhir:\nBlok 1 (Opsi A)."
+    },
+    {
+        "id": "kuis2_24",
+        "topic": "Bab 4: Kebijakan Penulisan Cache (Write-Through vs Write-Back)",
+        "question": "Apakah perbedaan mekanisme kerja dan efisiensi bandwidth bus antara kebijakan Write-Through dengan Write-Back pada memori cache?",
+        "code": "// Write-Through: CPU -> Cache AND Main Memory synchronously\n// Write-Back   : CPU -> Cache only; writes to Main Memory ONLY when block is evicted (uses Dirty Bit)",
+        "options": [
+            "Write-Through selalu menulis ke cache dan RAM utama secara bersamaan (konsisten tapi boros bus); Write-Back hanya menulis ke cache dan menandai 'Dirty Bit', penulisan ke RAM ditunda hingga blok digusur",
+            "Write-Back tidak pernah menyimpan data di RAM",
+            "Write-Through menghapus data dari cache setiap kali instruksi store dijalankan",
+            "Keduanya memiliki kecepatan dan penggunaan bus yang persis sama"
+        ],
+        "correct": 0,
+        "explanation": "📌 Konsep Kilat (Write-Through vs Write-Back):\n• Write-Through: Setiap operasi penulisan langsung disalurkan ke cache dan RAM secara simultan. Keuntungan: memori utama selalu up-to-date (konsistensi terjamin). Kerugian: menciptakan kemacetan (bottleneck) pada bus memori karena operasi tulis RAM sangat lambat.\n• Write-Back: Operasi penulisan hanya memodifikasi blok di cache dan mengaktifkan bit penanda kotor (Dirty/Modified Bit = 1). Penulisan ke RAM utama hanya dilakukan saat blok tersebut digusur (evicted) oleh blok baru. Keuntungan: menghemat bandwidth bus secara dramatis.\n\n🎯 Jawaban Akhir:\nOpsi A."
+    },
+    {
+        "id": "kuis2_25",
+        "topic": "Bab 4: Average Memory Access Time (AMAT)",
+        "question": "Sebuah sistem komputer memiliki L1 Cache dengan waktu akses 2 ns dan tingkat keberhasilan (Hit Ratio) sebesar 95% (0.95). Jika waktu penalti saat terjadi cache miss untuk mengambil data dari RAM adalah 50 ns, berapakah Average Memory Access Time (AMAT) sistem tersebut?",
+        "code": "// Rumus AMAT: T_avg = Hit Time + (Miss Rate * Miss Penalty)\n// Hit Time = 2 ns\n// Miss Rate = 1 - 0.95 = 0.05\n// Miss Penalty = 50 ns",
+        "options": [
+            "4.5 ns",
+            "2.5 ns",
+            "5.2 ns",
+            "12.0 ns"
+        ],
+        "correct": 0,
+        "explanation": "📌 Konsep Kilat (Perhitungan AMAT):\n• Rumus standar AMAT = T_hit + (Miss Rate × Miss Penalty)\n• Miss Rate = 1 - Hit Ratio = 1 - 0.95 = 0.05 (5%).\n• AMAT = 2 ns + (0.05 × 50 ns)\n• AMAT = 2 ns + 2.5 ns = 4.5 ns.\nTerlihat bahwa dengan Hit Ratio 95%, rata-rata akses memori terpangkas drastis dari 50 ns menjadi hanya 4.5 ns!\n\n🎯 Jawaban Akhir:\n4.5 ns (Opsi A)."
+    },
+    {
+        "id": "kuis2_26",
+        "topic": "Bab 4: Hirarki Multi-Level Cache (L1, L2, L3)",
+        "question": "Mengapa pada arsitektur prosesor multicore kontemporer, L1 Cache umumnya dipisahkan menjadi Instruction Cache (I-Cache) dan Data Cache (D-Cache), sedangkan L3 Cache dirancang menyatu (Unified)?",
+        "code": "// Split L1 Cache: I-Cache (Fetch Unit) | D-Cache (Load/Store Unit)\n// Unified L3 Cache: Shared across all Cores for data sharing & coherence",
+        "options": [
+            "L1 dipisah agar unit Fetch instruksi dan unit Load/Store data dapat mengakses memori pada siklus yang sama tanpa benturan (mencegah Structural Hazard di pipeline); sedangkan L3 disatukan agar fleksibel berbagi data antar core",
+            "Karena instruksi prosesor berukuran 8 byte sedangkan data berukuran 1 bit",
+            "Karena I-Cache hanya dibuat dari tembaga sedangkan D-Cache dibuat dari emas",
+            "Agar prosesor tidak dapat mengeksekusi instruksi perulangan"
+        ],
+        "correct": 0,
+        "explanation": "📌 Konsep Kilat (Split L1 vs Unified L3):\n• Pemisahan L1 (Split Harvard Architecture): Tahap Instruction Fetch (IF) dan Memory Access (MEM) terjadi bersamaan di pipeline prosesor. Jika cache L1 menyatu, akan terjadi perebutan port akses memori (Structural Hazard). Dengan memisahkannya menjadi I-Cache dan D-Cache mandiri, kedua operasi dapat berjalan paralel tanpa stall.\n• L3 Cache Bersama (Unified): Terletak di luar inti dan dibagi bersama seluruh core untuk memfasilitasi pertukaran data antar thread, mengoptimalkan utilisasi kapasitas, dan mempermudah protokol koherensi cache (MESI).\n\n🎯 Jawaban Akhir:\nOpsi A."
+    },
+    {
+        "id": "kuis2_27",
+        "topic": "Bab 6: Komponen Waktu Akses Disk Magnetik (Hard Disk)",
+        "question": "Waktu total yang dibutuhkan hard disk magnetik untuk membaca sebuah sektor data terdiri dari beberapa komponen mekanis. Komponen manakah yang didefinisikan sebagai waktu yang dibutuhkan lengan mekanis (actuator arm) untuk menggerakkan read/write head ke silinder/track target?",
+        "code": "// Total Disk Access Time = Seek Time + Rotational Latency + Transfer Time\n// Seek Time: Waktu head bergerak ke track\n// Rotational Latency: Waktu sektor berputar ke bawah head",
+        "options": [
+            "Seek Time",
+            "Rotational Latency",
+            "Transfer Time",
+            "Queuing Delay"
+        ],
+        "correct": 0,
+        "explanation": "📌 Konsep Kilat (Komponen Latensi Hard Disk):\n1. Seek Time: Waktu mekanis menggerakkan lengan head ke track/silinder target (komponen paling lambat, skala milidetik).\n2. Rotational Latency: Waktu tunggu piringan (platter) berputar hingga sektor yang diinginkan berada tepat di bawah head (rata-rata setengah putaran: 1 / (2 × RPM)).\n3. Transfer Time: Waktu mentransfer bit data dari media magnetik ke buffer disk.\n\n🎯 Jawaban Akhir:\nSeek Time (Opsi A)."
+    },
+    {
+        "id": "kuis2_28",
+        "topic": "Bab 6: Efisiensi Kapasitas Penyimpanan RAID (RAID 0, 1, 5)",
+        "question": "Sebuah server dipasangi 4 buah hard disk dengan kapasitas masing-masing 2 TB (total kapasitas fisik 8 TB). Berapakah kapasitas penyimpanan bersih yang dapat digunakan (usable storage capacity) jika array disk tersebut dikonfigurasikan sebagai RAID 5?",
+        "code": "// RAID 5 Usable Capacity Formula:\n// Usable = (N - 1) * Disk Size\n// N = 4 hard disk, Size = 2 TB",
+        "options": [
+            "6 TB (efisiensi 75%)",
+            "8 TB (efisiensi 100%)",
+            "4 TB (efisiensi 50%)",
+            "2 TB (efisiensi 25%)"
+        ],
+        "correct": 0,
+        "explanation": "📌 Konsep Kilat (Kapasitas Array RAID):\n• RAID 0 (Striping): Usable = N × Size = 4 × 2 TB = 8 TB (100% efisiensi, tanpa toleransi kesalahan).\n• RAID 1 (Mirroring murni): Usable = 2 TB (25% efisiensi).\n• RAID 5 (Distributed Parity): Paritas setara dengan 1 kapasitas disk disebar di seluruh drive. Rumus: (N - 1) × Size = (4 - 1) × 2 TB = 3 × 2 TB = 6 TB (efisiensi 75%). Mampu bertahan jika salah satu dari ke-4 disk rusak.\n\n🎯 Jawaban Akhir:\n6 TB (efisiensi 75%) (Opsi A)."
+    },
+    {
+        "id": "kuis2_29",
+        "topic": "Bab 13/14: Pipeline Structural Hazards & Harvard Architecture",
+        "question": "Apakah yang dimaksud dengan 'Structural Hazard' pada pipeline prosesor dan bagaimanakah arsitektur memori Harvard menghilangkannya?",
+        "code": "// Structural Hazard: Hardware resource conflict at the same clock cycle\n// Cycle 4: Instruction 4 in Fetch (needs Memory) AND Instruction 1 in Memory Access (needs Memory)",
+        "options": [
+            "Konflik perangkat keras di mana dua instruksi pada stage berbeda memerlukan komponen hardware fisik yang sama pada siklus clock yang sama; diatasi dengan memisahkan bus memori instruksi dan data (arsitektur Harvard)",
+            "Kondisi ketika kabel motherboard patah akibat getaran kipas",
+            "Kondisi ketika instruksi melompat ke alamat yang belum dikompilasi",
+            "Kondisi ketika tegangan listrik prosesor drop"
+        ],
+        "correct": 0,
+        "explanation": "📌 Konsep Kilat (Structural Hazard & Arsitektur Harvard):\n• Terjadi saat hardware tidak dapat mendukung seluruh kombinasi eksekusi instruksi secara bersamaan dalam satu siklus clock. Contoh paling klasik: Stage IF (Instruction Fetch) dan Stage MEM (Data Memory Access) sama-sama memerlukan akses ke memori.\n• Pada arsitektur Von Neumann (bus tunggal), salah satu instruksi harus di-stall (menganggur 1 siklus).\n• Solusi Arsitektur Harvard / Split L1 Cache: Memisahkan memori instruksi dan data secara fisik sehingga pembacaan instruksi dan pembacaan/penulisan data dapat berlangsung bersamaan tanpa stall.\n\n🎯 Jawaban Akhir:\nOpsi A."
+    },
+    {
+        "id": "kuis2_30",
+        "topic": "Bab 13/14: Branch Penalty & Prediksi Percabangan (Branch Prediction)",
+        "question": "Pada pipeline standar 5-tahap (IF, ID, EX, MEM, WB), hasil evaluasi instruksi percabangan bersyarat (conditional branch) baru diketahui pada akhir tahap EX (tahap ke-3). Jika prosesor salah memprediksi arah cabang (Branch Misprediction), berapa siklus clock yang terbuang sia-sia (Branch Penalty)?",
+        "code": "// Pipeline Stages: [1. IF] -> [2. ID] -> [3. EX] -> [4. MEM] -> [5. WB]\n// Branch outcome resolved at Stage 3 (EX).\n// Instructions fetched during Cycle 2 and 3 must be FLUSHED!",
+        "options": [
+            "2 siklus clock",
+            "5 siklus clock",
+            "1 siklus clock",
+            "0 siklus clock"
+        ],
+        "correct": 0,
+        "explanation": "📌 Konsep Kilat (Branch Penalty Calculation):\n• Siklus 1: Instruksi Branch di-Fetch (IF).\n• Siklus 2: Branch di-Decode (ID); Instruksi spekulatif berikutnya I+1 di-Fetch (IF).\n• Siklus 3: Branch di-Execute (EX) dan target alamat dihitung; Instruksi spekulatif I+2 di-Fetch (IF).\n• Pada akhir Siklus 3, prosesor menyadari bahwa cabang harus berbelok (prediksi salah!). Maka kedua instruksi (I+1 dan I+2) yang terlanjur masuk harus dibatalkan (Pipeline Flush) dan diganti gelembung (bubble). Akibatnya, tepat 2 siklus clock terbuang.\n\n🎯 Jawaban Akhir:\n2 siklus clock (Opsi A)."
+    },
+    {
+        "id": "kuis2_31",
+        "topic": "Bab 13/14: Register Renaming & Eliminasi False Dependency",
+        "question": "Bagaimanakah teknik 'Register Renaming' pada prosesor Superscalar Out-of-Order mampu melipatgandakan Instruction-Level Parallelism (ILP)?",
+        "code": "// False Dependencies:\n// WAR (Anti-dependency): I2 writes to R1 after I1 reads R1\n// WAW (Output dependency): I2 writes to R1 after I1 writes to R1\n// Renaming: Map architectural R1 to physical P1 and P2 -> Now I1 and I2 can execute in PARALLEL!",
+        "options": [
+            "Dengan memetakan register arsitektural perangkat lunak ke sekumpulan register fisik hardware yang lebih banyak, sehingga ketergantungan semu (WAR dan WAW) dapat dieliminasi sepenuhnya",
+            "Dengan mengubah nama variabel Java secara otomatis saat runtime",
+            "Dengan menghapus kebutuhan program counter (PC)",
+            "Dengan mengganti ALU dengan coprocessor grafis"
+        ],
+        "correct": 0,
+        "explanation": "📌 Konsep Kilat (Register Renaming):\n• Ketergantungan data sejati adalah RAW (Read-After-Write) yang merefleksikan alur data program murni dan tidak bisa dihilangkan.\n• Namun WAR (Write-After-Read) dan WAW (Write-After-Write) adalah ketergantungan semu (false dependencies) yang hanya timbul karena keterbatasan jumlah nama register arsitektural (misal hanya ada 16 atau 32 register).\n• Hardware Register Renaming memetakan nama register yang sama ke register fisik berbeda di dalam prosesor (misal 128 physical registers), memungkinkan instruksi dieksekusi secara independen dan paralel di luar urutan aslinya (Out-of-Order Execution).\n\n🎯 Jawaban Akhir:\nOpsi A."
+    },
+    {
+        "id": "kuis2_32",
+        "topic": "Bab 13/14: Reorder Buffer (ROB) & In-Order Commit",
+        "question": "Meskipun prosesor modern mengeksekusi instruksi secara tidak berurutan (Out-of-Order Execution) demi performa maksimal, mengapa hasil akhir instruksi tetap wajib di-commit secara berurutan (In-Order Commit) menggunakan Reorder Buffer (ROB)?",
+        "code": "// Out-of-Order Engine:\n// Fetch (In-Order) -> Dispatch/Execute (Out-of-Order) -> Commit via ROB (In-Order)\n// Purpose: Precise Exceptions & Program Consistency",
+        "options": [
+            "Untuk menjamin konsistensi status program dan mendukung penanganan interupsi/eksepsi yang presisi (Precise Interrupts) jika terjadi kegagalan instruksi di tengah jalan",
+            "Karena memori utama menolak menerima data berkecepatan tinggi",
+            "Agar prosesor dapat dimatikan dengan aman setiap 100 siklus",
+            "Karena instruksi percabangan tidak memiliki alamat tujuan"
+        ],
+        "correct": 0,
+        "explanation": "📌 Konsep Kilat (Peran Vital In-Order Commit & ROB):\n• Jika instruksi diizinkan menulis langsung ke status permanen prosesor (arsitektur register/RAM) di luar urutan, maka saat terjadi pembagian nol atau Page Fault pada instruksi sebelumnya, sistem tidak dapat menentukan batas instruksi mana yang sah dieksekusi dan mana yang belum (Imprecise Interrupts).\n• Reorder Buffer (ROB) menampung hasil eksekusi sementara dalam antrean sirkular FIFO. Hasil hanya dituliskan secara resmi ke register arsitektural (Commit/Retire) sesuai urutan asli kode program, sehingga saat terjadi interupsi, status CPU dapat dipulihkan dengan presisi sempurna.\n\n🎯 Jawaban Akhir:\nOpsi A."
+    },
+    {
+        "id": "kuis2_33",
+        "topic": "Bab 7: Overhead CPU pada Programmed I/O vs Interrupt-Driven",
+        "question": "Mengapa teknik Programmed I/O dinilai sangat tidak efisien dan merupakan pemborosan sumber daya komputasi yang masif untuk perangkat periferal lambat seperti keyboard?",
+        "code": "// Programmed I/O Busy-Waiting Loop:\n// read_status: READ STATUS_REG -> IF NOT READY GOTO read_status (CPU burns billions of cycles waiting for human fingers!)",
+        "options": [
+            "Karena CPU terjebak dalam perulangan pengujian status (busy-waiting loop) yang menyita hampir 100% kapasitas pemrosesan hanya untuk menunggu pengguna menekan tombol",
+            "Karena Programmed I/O hanya dapat bekerja pada komputer mainframe",
+            "Karena keyboard tidak memiliki kabel data",
+            "Karena Programmed I/O merusak register akumulator"
+        ],
+        "correct": 0,
+        "explanation": "📌 Konsep Kilat (Kelemahan Programmed I/O):\n• Kecepatan manusia mengetik keyboard berkisar beberapa byte per detik, sedangkan CPU beroperasi pada miliaran siklus per detik (GHz).\n• Pada Programmed I/O, prosesor mengeksekusi instruksi pengujian status terus menerus (busy-waiting / polling). CPU menghabiskan miliaran siklus clock hanya untuk menanyakan: 'Apakah tombol sudah ditekan?'.\n• Interrupt-Driven I/O mengatasi ini: CPU membiarkan keyboard dan mengerjakan program lain. Saat tombol ditekan, modul I/O mengirim interupsi perangkat keras untuk meminta perhatian CPU sesaat.\n\n🎯 Jawaban Akhir:\nOpsi A."
+    },
+    {
+        "id": "kuis2_34",
+        "topic": "Bab 7: Mekanisme Penanganan Interupsi Perangkat Keras",
+        "question": "Bagaimanakah urutan tahapan yang dilakukan perangkat keras prosesor saat menerima sinyal interupsi (Interrupt Request) dari saluran bus?",
+        "code": "// Interrupt Cycle Flow:\n// 1. Finish Current Instruction -> 2. Push PC & PSW to Stack -> 3. Load ISR Address -> 4. Run Handler -> 5. IRET (Restore)",
+        "options": [
+            "Menyelesaikan eksekusi instruksi saat ini → Menyimpan status prosesor (PC dan PSW) ke memori stack → Memuat alamat Interrupt Service Routine (ISR) ke PC → Mengeksekusi penangan",
+            "Menghentikan eksekusi secara mendadak di tengah siklus decode dan mematikan daya bus",
+            "Menghapus seluruh isi register akumulator dan mereboot sistem operasi",
+            "Mengirim data hard disk ke monitor secara acak"
+        ],
+        "correct": 0,
+        "explanation": "📌 Konsep Kilat (Siklus Interupsi Hardware):\n1. Tahap Eksekusi: CPU tidak pernah memotong instruksi di tengah jalan; CPU selalu menyelesaikan instruksi saat ini terlebih dahulu.\n2. Simpan Status: Nilai Program Counter (alamat kembali) dan Program Status Word (flag PSW) disimpan otomatis ke dalam Call Stack di memori.\n3. Lompat ke ISR: Alamat vektor interupsi dimuat ke PC untuk memulai rutin pelayanan interupsi (Interrupt Service Routine).\n4. Pemulihan: Di akhir rutin, instruksi khusus (seperti IRET) memulihkan PC dan PSW dari stack agar program semula berlanjut transparan seolah tidak terjadi apa-apa.\n\n🎯 Jawaban Akhir:\nOpsi A."
+    },
+    {
+        "id": "kuis2_35",
+        "topic": "Bab 8: Struktur Tabel Halaman Bertingkat (Two-Level Page Table)",
+        "question": "Pada sistem memori virtual 32-bit dengan ukuran halaman 4 KB, mengapa sistem operasi mengimplementasikan Tabel Halaman Dua Tingkat (Two-Level Page Table) alih-alih tabel halaman linier tunggal?",
+        "code": "// Single Page Table Size: 2^32 / 4 KB = 1 Million Entries * 4 Byte = 4 MB PER PROSES di RAM!\n// Two-Level Table: Only active page tables need to be allocated in RAM.",
+        "options": [
+            "Karena tabel halaman linier tunggal membutuhkan 4 MB ruang memori berurutan untuk setiap proses bahkan jika proses hanya memakai sedikit memori; tabel dua tingkat menghemat RAM karena hanya mengalokasikan tabel level-2 yang aktif",
+            "Karena prosesor 32-bit tidak mampu melakukan pembagian matematika",
+            "Agar alamat memori fisik dapat diakses tanpa Memory Management Unit (MMU)",
+            "Karena sistem operasi tidak mendukung array berindeks besar"
+        ],
+        "correct": 0,
+        "explanation": "📌 Konsep Kilat (Motivasi Multi-Level Page Table):\n• Ruang alamat 32-bit memiliki 4 GB memori virtual. Dengan ukuran page 4 KB (2¹² byte), terdapat 2²⁰ (1.048.576) halaman.\n• Jika tiap entri berukuran 4 byte, tabel linier membutuhkan 4 MB memori fisik kontigu per proses. Jika ada 100 proses, terbuang 400 MB hanya untuk tabel halaman!\n• Pada Two-Level Paging, terdapat Page Directory (10 bit) dan Page Table (10 bit). Tabel halaman tingkat kedua hanya dibuat jika halaman virtual tersebut benar-benar digunakan oleh program, menghemat ruang memori fisik secara drastis.\n\n🎯 Jawaban Akhir:\nOpsi A."
+    },
+    {
+        "id": "kuis2_36",
+        "topic": "Bab 8: Anomali Belady pada Algoritma Penggantian Halaman FIFO",
+        "question": "Apakah yang dimaksud dengan 'Anomali Belady' dalam konteks algoritma penggantian halaman (Page Replacement) pada sistem operasi?",
+        "code": "// Belady's Anomaly:\n// Intuisi normal: Tambah RAM Frame -> Page Fault turun\n// Anomali Belady pada FIFO: Tambah RAM Frame -> Page Fault JUSTRU MENINGKAT!",
+        "options": [
+            "Fenomena di mana penambahan alokasi frame memori fisik pada algoritma FIFO justru mengakibatkan peningkatan jumlah Page Fault pada pola akses tertentu",
+            "Kondisi saat hard disk komputer berputar berlawanan arah jarum jam",
+            "Kesalahan kompilasi akibat penulisan fungsi rekursif tanpa basis",
+            "Fenomena hilangnya data memori cache saat suhu prosesor naik"
+        ],
+        "correct": 0,
+        "explanation": "📌 Konsep Kilat (Anomali Belady):\n• Logika umum: Semakin banyak frame RAM yang dialokasikan ke proses, semakin sedikit page fault yang terjadi.\n• Anomali Belady: Pada algoritma FIFO (First-In First-Out), terdapat pola referensi halaman tertentu (seperti 1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5) di mana menambah frame dari 3 menjadi 4 frame justru meningkatkan page fault dari 9 menjadi 10 kali!\n• Algoritma seperti LRU dan Optimal termasuk golongan *Stack Algorithms* dan terbukti secara matematis kebal dari Anomali Belady.\n\n🎯 Jawaban Akhir:\nOpsi A."
+    },
+    {
+        "id": "kuis2_37",
+        "topic": "Bab 8: Segmentasi vs Paging pada Memori",
+        "question": "Apakah perbedaan mendasar antara teknik Segmentasi dan Paging dalam manajemen memori virtual?",
+        "code": "// Paging     : Fixed-size blocks (Hardware-driven, transparent to programmer, no external fragmentation)\n// Segmentation: Variable-size blocks (Logical program units: Code, Data, Stack; programmer-visible, external fragmentation)",
+        "options": [
+            "Paging membagi memori menjadi blok fisik berukuran tetap tanpa fragmentasi eksternal; sedangkan Segmentasi membagi memori secara logis berdasarkan modul program dengan ukuran bervariasi",
+            "Paging hanya digunakan pada kartu memori SD card sedangkan Segmentasi pada SSD",
+            "Paging tidak memerlukan alamat biner sedangkan Segmentasi memerlukan",
+            "Segmentasi selalu menggunakan ukuran blok 4 KB tetap"
+        ],
+        "correct": 0,
+        "explanation": "📌 Konsep Kilat (Paging vs Segmentasi):\n• Paging: Membagi ruang alamat menjadi potongan berukuran tetap (Page dan Frame, misal 4 KB). Diatur sepenuhnya oleh hardware MMU, transparan bagi programmer. Keuntungan: bebas dari fragmentasi eksternal, penggantian blok sangat mudah.\n• Segmentasi: Membagi ruang alamat menjadi segmen-segmen logis yang merefleksikan struktur program (Segmen Fungsi Utama, Segmen Data Global, Segmen Stack, Segmen Heap). Ukuran tiap segmen fleksibel sesuai panjang kode/data. Kerugian: memicu fragmentasi eksternal di RAM.\n\n🎯 Jawaban Akhir:\nOpsi A."
+    },
+    {
+        "id": "kuis2_38",
+        "topic": "Bab 10: Karakteristik Filosofi Desain RISC vs CISC",
+        "question": "Manakah di antara karakteristik berikut yang merupakan ciri khas arsitektur prosesor Reduced Instruction Set Computer (RISC) murni?",
+        "code": "// RISC Philosophy (ARM, RISC-V, MIPS):\n// - Simple & fixed-length instructions (e.g. 32-bit)\n// - Load/Store Architecture (Only LOAD & STORE touch RAM)\n// - Large General-Purpose Register File\n// - Hardwired Control Unit for single-cycle execution",
+        "options": [
+            "Instruksi berukuran seragam (fixed-length), model Load/Store murni di mana instruksi aritmatika hanya beroperasi pada register, serta unit kontrol berbasis hardwired",
+            "Ratusan instruksi berukuran bervariasi yang dapat langsung mengakses RAM pada operasi aritmatika (seperti ADD [EBX], EAX)",
+            "Unit kontrol berbasis Microcode kompleks di memori ROM",
+            "Hanya memiliki 1 register akumulator tunggal tanpa register umum"
+        ],
+        "correct": 0,
+        "explanation": "📌 Konsep Kilat (Karakteristik RISC vs CISC):\n• RISC (Reduced Instruction Set Computer):\n  1. Format instruksi seragam (biasanya 32-bit tetap), menyederhanakan decoding dan pipeline.\n  2. Arsitektur Load/Store: Operasi aritmatika/logika HANYA dapat memproses data di dalam register. Hanya instruksi LOAD dan STORE yang diizinkan mengakses memori utama.\n  3. Memiliki banyak register umum (biasanya 32 register).\n  4. Dieksekusi via Hardwired Control Unit dalam 1 siklus clock per instruksi.\n• CISC (Complex Instruction Set Computer, seperti x86): Instruksi panjang variabel, mode pengalamatan sangat banyak, operasi aritmatika langsung ke memori diizinkan, unit kontrol mikrokode.\n\n🎯 Jawaban Akhir:\nOpsi A."
+    },
+    {
+        "id": "kuis2_39",
+        "topic": "Bab 10: Mode Pengalamatan Displacement: PC-Relative & Base-Register",
+        "question": "Dalam mode pengalamatan PC-Relative, alamat efektif (Effective Address / EA) dihitung dengan menjumlahkan isi register Program Counter dengan field displacement alamat instruksi (EA = PC + A). Apakah keuntungan utama dari penggunaan mode pengalamatan ini?",
+        "code": "// PC-Relative Addressing: EA = (PC) + Offset\n// Advantage: Code can be loaded ANYWHERE in memory without rewriting addresses (Position-Independent Code / PIC)",
+        "options": [
+            "Menghasilkan kode program yang bebas relokasi (Position-Independent Code / PIC) sehingga kode dapat ditempatkan di alamat memori mana pun tanpa perlu mengubah alamat lompatan",
+            "Menghilangkan kebutuhan RAM utama pada saat eksekusi instruksi percabangan",
+            "Membuat prosesor dapat mengeksekusi instruksi tanpa sinyal clock",
+            "Menyimpan nilai data langsung di dalam opcode instruksi"
+        ],
+        "correct": 0,
+        "explanation": "📌 Konsep Kilat (Keunggulan Mode PC-Relative):\n• Alamat Efektif dihitung relatif terhadap lokasi instruksi saat ini: EA = (PC) + A.\n• Keuntungan Utama: Mendukung pembuatan Position-Independent Code (PIC) dan Shared Libraries (.so / .dll). Karena jarak percabangan diukur relatif terhadap PC (misal: 'lompat 12 byte ke depan'), maka blok kode tersebut dapat diletakkan di alamat memori fisik mana pun oleh OS tanpa perlu menata ulang (re-link) alamat lompatan branch di dalam biner.\n\n🎯 Jawaban Akhir:\nOpsi A."
+    },
+    {
+        "id": "kuis2_40",
+        "topic": "Bab 1: Konsep Fundamental Von Neumann Bottleneck",
+        "question": "Apakah yang dimaksud dengan fenomena 'Von Neumann Bottleneck' dan faktor arsitektural apakah yang menyebabkannya timbul pada sistem komputer modern?",
+        "code": "// Von Neumann Bottleneck:\n// CPU Speed (exponential growth) >> Memory Bus Throughput (linear growth)\n// System throughput is constrained by the data transfer rate between CPU and Memory across the shared bus",
+        "options": [
+            "Keterbatasan throughput sistem yang disebabkan oleh laju transfer data bus antara CPU dan Memori yang jauh lebih lambat dibanding kecepatan kalkulasi pemrosesan CPU",
+            "Kelemahan sistem karena prosesor hanya dapat memproses bilangan bulat positif",
+            "Kerusakan sirkuit komputer yang terjadi saat mematikan tombol daya secara mendadak",
+            "Kondisi ketika kartu grafis bekerja lebih cepat daripada monitor"
+        ],
+        "correct": 0,
+        "explanation": "📌 Konsep Kilat (Von Neumann Bottleneck):\n• Pada arsitektur Von Neumann, program dan data disimpan bersama di memori utama, dan CPU berkomunikasi dengan memori melalui satu saluran bus sistem.\n• Selama beberapa dekade, performa kecepatan CPU meningkat pesat (~50% per tahun), sedangkan kecepatan akses memori dan throughput bus hanya meningkat lambat (~7% per tahun) — fenomena ini dikenal sebagai Memory Wall.\n• Akibatnya, CPU yang sangat cepat sering kali harus menganggur menunggu data dan instruksi dialirkan dari memori melintasi bus. Fenomena inilah yang dinamakan Von Neumann Bottleneck, dan merupakan alasan utama diciptakannya hierarki memori cache multi-level.\n\n🎯 Jawaban Akhir:\nOpsi A."
+    }
+
+  ],
+
+  "pengantar_struktur": [
+    {
+      "id": "aok_1",
+      "topic": "Arsitektur vs Organisasi Komputer",
+      "question": "Dalam ilmu komputer, apa perbedaan paling fundamental antara 'Arsitektur Komputer' dan 'Organisasi Komputer' menurut William Stallings?",
+      "code": "// Architecture vs Organization Concept\n// Referensi: Stallings COA 10th Ed. Bab 1",
+      "options": [
+        "Arsitektur berkaitan dengan kecepatan GHz prosesor, sedangkan Organisasi berkaitan dengan kapasitas memori RAM",
+        "Arsitektur adalah atribut yang tampak bagi pemrogram (programmer-visible) seperti set instruksi dan format data, sedangkan Organisasi adalah realisasi operasional hardware seperti sinyal kontrol dan teknologi memori",
+        "Arsitektur berfokus pada software sistem operasi, sedangkan Organisasi berfokus pada motherboard fisik",
+        "Arsitektur berubah setiap kali prosesor dirilis ke pasar, sedangkan Organisasi selalu tetap tidak pernah berubah demi kompatibilitas"
+      ],
+      "correct": 1,
+      "explanation": "📌 Konsep Kilat:\n• Arsitektur Komputer: Atribut-atribut sistem komputer yang tampak langsung bagi pemrogram bahasa mesin (programmer-visible attributes) dan memiliki dampak langsung pada eksekusi logis program. Mencakup: Instruction Set Architecture (ISA), representasi tipe data biner, mekanisme I/O, serta teknik pengalamatan memori (addressing modes).\n• Organisasi Komputer: Unit-unit operasional perangkat keras dan interkoneksi fisik di antaranya yang merealisasikan spesifikasi arsitektur tersebut. Mencakup: sinyal kontrol hardware, antarmuka antar periferal, dan teknologi sirkuit memori.\n\n🔍 Contoh Nyata Industri:\nKeluarga prosesor Intel x86 mempertahankan Arsitektur (ISA) dasar yang konsisten selama berdekad-dekad sehingga software lama tetap kompatibel (backward compatibility). Namun, Organisasi hardware di dalamnya terus dirombak total di setiap generasi chip (ukuran transistor, jumlah pipeline stage, sirkuit cache) agar lebih kencang dan hemat daya.\n\n⚠️ Jebakan Ujian:\nMahasiswa sering terbalik: menyangka 'arsitektur' adalah susunan fisik hardware. Ingat: Arsitektur = 'Apa yang dilihat programmer' (kontrak software-hardware); Organisasi = 'Bagaimana hardware membuatnya bekerja di lapangan'.\n\n🎯 Jawaban Akhir:\nOpsi B."
+    },
+    {
+      "id": "aok_2",
+      "topic": "Empat Fungsi Dasar Komputer",
+      "question": "Sebuah sistem komputer secara umum hanya menjalankan 4 fungsi dasar operasi. Manakah klasifikasi yang tepat mengenai keempat fungsi tersebut?",
+      "code": "// 4 Basic Computer Functions\n// 1. Data Processing\n// 2. Data Storage\n// 3. Data Movement\n// 4. Control",
+      "options": [
+        "Kompilasi, Eksekusi, Debugging, dan Optimasi",
+        "Pengolahan Data (Processing), Penyimpanan Data (Storage), Pemindahan Data (Movement), dan Kontrol (Control)",
+        "Input Keyboard, Output Layar, Download Internet, dan Shutdown",
+        "Arithmetic Logic, Register Fetch, Paging Virtual, dan Interrupt Handling"
+      ],
+      "correct": 1,
+      "explanation": "📌 Konsep Kilat:\nBerdasarkan buku ajar standar arsitektur komputer (Stallings / Tanenbaum), terlepas dari kerumitan superkomputer maupun mikrokontroler IoT, seluruh komputer di dunia hanya menjalankan 4 fungsi esensial:\n1. Data Processing (Pengolahan Data): Operasi komputasi aritmatika & logika pada data oleh ALU.\n2. Data Storage (Penyimpanan Data): Penyimpanan jangka pendek (RAM/Register) maupun jangka panjang (HDD/SSD/File).\n3. Data Movement (Pemindahan Data): Transfer data antara komputer dengan dunia luar (I/O) atau antar perangkat komunikasi jarak jauh (jaringan).\n4. Control (Kendali): Pengaturan seluruh sumber daya dan pengarahan operasi unit-unit fungsional oleh Control Unit (CU) berdasarkan instruksi yang dieksekusi.\n\n⚠️ Jebakan Ujian:\nOpsi lain berisi aktivitas software tingkat tinggi (kompilasi/debugging) atau spesifik periferal tertentu, bukan 4 fungsi sistemik level arsitektur.\n\n🎯 Jawaban Akhir:\nOpsi B."
+    },
+    {
+      "id": "aok_3",
+      "topic": "Struktur Internal CPU",
+      "question": "Komponen struktural utama di dalam CPU yang bertanggung jawab langsung untuk menerjemahkan (decode) kode biner instruksi dan membangkitkan sinyal-sinyal kendali ke seluruh sirkuit hardware adalah...",
+      "code": "// CPU Internal Core Structure:\n// - ALU (Arithmetic & Logic Unit)\n// - CU (Control Unit)\n// - Registers\n// - Internal CPU Interconnection",
+      "options": [
+        "Arithmetic and Logic Unit (ALU)",
+        "System Bus Interface",
+        "Control Unit (CU)",
+        "Program Counter (PC)"
+      ],
+      "correct": 2,
+      "explanation": "📌 Konsep Kilat:\nEmpat pilar struktur internal CPU:\n• Control Unit (CU): Otak dari prosesor yang mengendalikan seluruh operasi komputer. CU bertugas menjemput instruksi, mendekodenya, dan membangkitkan micro-operation timing control signals ke ALU, register, dan bus eksternal.\n• ALU (Arithmetic and Logic Unit): Sirkuit pelaksana fungsi komputasi data murni (penjumlahan, pengurangan, pergeseran bit, operasi logika AND/OR/XOR).\n• Registers: Area memori internal berkecepatan paling tinggi di dalam chip prosesor untuk menampung data/instruksi sementara.\n• CPU Interconnection: Jalur komunikasi internal penghubung antara CU, ALU, dan register.\n\n⚠️ Jebakan Ujian:\nProgram Counter (PC) memang register penunjuk alamat instruksi berikutnya, namun PC BUKAN unit yang membangkitkan sinyal kontrol ke seluruh hardware—tugas penafsir dan orkestrator adalah milik Control Unit (CU).\n\n🎯 Jawaban Akhir:\nControl Unit (CU)."
+    }
+  ],
+
+  "evolusi_kinerja": [
+    {
+      "id": "aok_4",
+      "topic": "Mesin IAS Von Neumann & Register",
+      "question": "Pada arsitektur Mesin IAS (Stored-Program Concept) rancangan John von Neumann, memori menyimpan format Word 40-bit yang memuat dua instruksi 20-bit. Register manakah yang bertugas menampung opcode instruksi 8-bit yang sedang dieksekusi?",
+      "code": "// IAS Machine Word Format:\n// [0..7: Opcode] [8..19: Memory Address] (20-bit Left Instruction)\n// [20..27: Opcode] [28..39: Memory Address] (20-bit Right Instruction)",
+      "options": [
+        "IBR (Instruction Buffer Register)",
+        "IR (Instruction Register)",
+        "MAR (Memory Address Register)",
+        "MBR (Memory Buffer Register)"
+      ],
+      "correct": 1,
+      "explanation": "📌 Konsep Kilat (Register Penting Mesin IAS):\n• MBR (Memory Buffer Register): Menampung sebuah word 40-bit yang baru saja dibaca dari atau akan ditulis ke memori utama.\n• MAR (Memory Address Register): Menyimpan alamat fisik memori 12-bit yang sedang dituju oleh pembacaan/penulisan.\n• IR (Instruction Register): Berisi 8-bit Opcode instruksi yang sedang didekode dan dieksekusi saat ini.\n• IBR (Instruction Buffer Register): Menyimpan sementara instruksi 20-bit sebelah kanan (Right Instruction) dari word yang baru diambil.\n• PC (Program Counter): Menyimpan alamat pasangan instruksi berikutnya di memori.\n• AC (Accumulator) & MQ (Multiplier Quotient): Menyimpan operan dan hasil komputasi ALU sementara.\n\n🔍 Analisis Soal:\nInstruksi 20-bit terdiri dari 8-bit Opcode dan 12-bit Alamat Memori. Bagian 8-bit opcode inilah yang langsung diarahkan ke Instruction Register (IR) untuk diterjemahkan oleh sirkuit kontrol.\n\n🎯 Jawaban Akhir:\nInstruction Register (IR)."
+    },
+    {
+      "id": "aok_5",
+      "topic": "Hukum Moore & Implikasinya",
+      "question": "Hukum Moore (Gordon Moore, 1965) menyatakan bahwa jumlah transistor yang dapat dipadatkan ke dalam satu keping chip silikon akan berlipat ganda kira-kira setiap...",
+      "code": "// Moore's Law Trend:\n// Transistor count doubles every ~18-24 months",
+      "options": [
+        "6 bulan",
+        "18 hingga 24 bulan",
+        "5 tahun",
+        "10 tahun"
+      ],
+      "correct": 1,
+      "explanation": "📌 Konsep Kilat:\nGordon Moore (salah satu pendiri Intel) pada tahun 1965 mengamati bahwa jumlah transistor per chip silikon terintegrasi meningkat dua kali lipat setiap tahun, yang kemudian pada pertengahan 1970-an direvisi menjadi kira-kira setiap 18 hingga 24 bulan.\n\n🔍 Konsekuensi Luar Biasa Hukum Moore:\n1. Biaya per transistor turun drastis (komputer semakin murah dan terjangkau).\n2. Kerapatan komponen yang makin padat memperpendek jarak fisik jalur listrik antar gerbang logika, sehingga kecepatan clock prosesor meningkat drastis.\n3. Ukuran fisik komputer semakin menyusut (dari seukuran lemari hingga ke jam tangan pintar).\n4. Konsumsi daya dan pelepasan panas per fungsi logika menurun.\n\n⚠️ Jebakan Ujian:\nJangan keliru antara 18 bulan (Moore's Law) dengan 'kecepatan clock CPU berlipat'. Sejak 2004, batas panas (thermal wall) menghentikan kenaikan frekuensi single-core (GHz), sehingga industri beralih ke arsitektur Multicore (banyak core dalam 1 chip) untuk mempertahankan pertumbuhan daya komputasi.\n\n🎯 Jawaban Akhir:\n18 hingga 24 bulan."
+    },
+    {
+      "id": "aok_6",
+      "topic": "Hukum Amdahl & Multiprocessor Speedup",
+      "question": "Sebuah program komputasi memiliki bagian kode yang dapat diparalelkan sebesar 75% (f = 0.75), sedangkan sisa 25% kodenya bersifat sekuensial murni. Berdasarkan Hukum Amdahl, berapa percepatan (Speedup) teoritis maksimal yang dapat dicapai meskipun kita menggunakan prosesor dengan jumlah core tak hingga (N -> ∞)?",
+      "code": "// Amdahl's Law Formula:\n// Speedup = 1 / [ (1 - f) + (f / N) ]\n// f = 0.75 (fraksi paralel)\n// N -> infinity",
+      "options": [
+        "2 kali lipat",
+        "4 kali lipat",
+        "10 kali lipat",
+        "Tak terhingga (infinite speedup)"
+      ],
+      "correct": 1,
+      "explanation": "📌 Konsep Kilat (Hukum Amdahl):\nGene Amdahl (1967) merumuskan batas percepatan sistem paralel:\nSpeedup = 1 / [ (1 - f) + (f / N) ]\ndi mana:\n• f = proporsi program yang bisa diparalelkan secara sempurna.\n• (1 - f) = proporsi serial/sekuensial murni yang tidak bisa diparalelkan.\n• N = jumlah core/prosesor.\n\n🔍 Langkah Pengerjaan:\nJika jumlah core bertambah sangat banyak menuju tak hingga (N -> ∞), suku (f / N) akan mendekati 0:\nLimit Speedup (N -> ∞) = 1 / (1 - f)\n\nMasukkan nilai f = 0.75:\nLimit Speedup = 1 / (1 - 0.75) = 1 / 0.25 = 4 kali lipat!\n\n⚠️ Jebakan Ujian:\nBanyak mahasiswa beranggapan bahwa menambah 1000 core prosesor akan membuat program 1000x lebih cepat. Hukum Amdahl membuktikan bahwa kinerja sistem paralel selalu dibatasi secara ketat oleh bagian program yang bersifat serial (bottleneck serial)!\n\n🎯 Jawaban Akhir:\n4 kali lipat (Opsi B)."
+    },
+    {
+      "id": "aok_7",
+      "topic": "Klasifikasi Prosesor ARM Cortex",
+      "question": "Keluarga prosesor ARM RISC membagi lini arsitektur Cortex ke dalam tiga profil utama (A, R, M). Profil manakah yang dirancang khusus untuk sistem 'Real-Time' dengan latensi deterministik tinggi seperti kontroler rem ABS otomotif dan hard disk drive?",
+      "code": "// ARM Cortex Family Profiles:\n// - Cortex-A (Application)\n// - Cortex-R (Real-time)\n// - Cortex-M (Microcontroller)",
+      "options": [
+        "ARM Cortex-A",
+        "ARM Cortex-R",
+        "ARM Cortex-M",
+        "ARM Cortex-X"
+      ],
+      "correct": 1,
+      "explanation": "📌 Konsep Kilat (Tiga Varian ARM Cortex):\n1. Cortex-A (Application):\n   • Dirancang untuk beban komputasi tinggi dengan frekuensi > 1 GHz.\n   • Memiliki Memory Management Unit (MMU) lengkap untuk menjalankan sistem operasi modern seperti Android, Linux, dan iOS (contoh: smartphone, tablet).\n2. Cortex-R (Real-Time):\n   • Dirancang khusus untuk sistem dengan tenggat waktu kritis (hard/soft real-time) dan respons deterministik mikrodetik.\n   • Menggunakan MPU (Memory Protection Unit) dan toleransi kesalahan tinggi (contoh: ECU mesin mobil, sistem pengereman ABS, avionik pesawat, kontroler baseband 5G).\n3. Cortex-M (Microcontroller):\n   • Dirancang untuk perangkat IoT berdaya sangat rendah, biaya murah, dan footprint silikon sekecil mungkin (contoh: sensor, smart meter, Arduino).\n\n🎯 Jawaban Akhir:\nARM Cortex-R."
+    }
+  ],
+
+  "logika_digital": [
+    {
+      "id": "aok_8",
+      "topic": "Gerbang Logika Universal (NAND & NOR)",
+      "question": "Mengapa gerbang NAND dan NOR disebut sebagai 'Universal Gate' dalam perancangan rangkaian digital?",
+      "code": "// Universal Logic Gate Proof:\n// NOT(A) = A NAND A\n// A AND B = NOT(A NAND B) = (A NAND B) NAND (A NAND B)\n// A OR B = (NOT A) NAND (NOT B) = (A NAND A) NAND (B NAND B)",
+      "options": [
+        "Karena hanya gerbang NAND yang dapat diproduksi dengan teknologi silikon",
+        "Karena seluruh fungsi logika dasar (NOT, AND, OR, XOR) dapat dibangun secara utuh hanya dengan menggunakan kombinasi gerbang NAND saja atau NOR saja",
+        "Karena memiliki delay propagasi sinyal paling rendah di antara semua gerbang logika",
+        "Karena gerbang NAND tidak memerlukan sumber tegangan VCC"
+      ],
+      "correct": 1,
+      "explanation": "📌 Konsep Kilat:\nGerbang Universal (NAND dan NOR) memiliki sifat matematis yang komplet secara fungsional (functional completeness): dengan hanya menyusun gerbang NAND saja (atau NOR saja), kita dapat merekayasa fungsi NOT, AND, OR, XOR, hingga membangun full adder dan memori flip-flop tanpa membutuhkan tipe IC gerbang logika lain sama sekali!\n\n🔍 Pembuktian Rangkaian Setara NAND:\n• NOT(A) = A NAND A\n• A AND B = (A NAND B) NAND (A NAND B)\n• A OR B = (A NAND A) NAND (B NAND B)\n\n🎯 Jawaban Akhir:\nOpsi B."
+    },
+    {
+      "id": "aok_9",
+      "topic": "Hukum De Morgan & Aljabar Boolean",
+      "question": "Berdasarkan Hukum De Morgan, ekspresi logika Boolean ¬(A ∧ B) ekuivalen secara identik dengan...",
+      "code": "// De Morgan's Law Formulation:\n// ~(A . B) = ?\n// Jembatan Keledai: 'Pecah garis barnya, ubah operatornya!'",
+      "options": [
+        "(¬A) ∨ (¬B)",
+        "(¬A) ∧ (¬B)",
+        "A ∨ B",
+        "¬(A ∨ B)"
+      ],
+      "correct": 0,
+      "explanation": "📌 Konsep Kilat (Dua Teorema De Morgan):\n1. Komplementasi Perkalian Logika (AND):\n   NOT(A AND B) = (NOT A) OR (NOT B)  ->  ~(A . B) = ~A + ~B\n2. Komplementasi Penjumlahan Logika (OR):\n   NOT(A OR B) = (NOT A) AND (NOT B)  ->  ~(A + B) = ~A . ~B\n\n🔍 Jembatan Keledai Ruangguru:\n'Break the line, change the sign!'\nPecahkan garis bar negasi di atasnya, lalu ubah tanda AND menjadi OR (atau sebaliknya).\n\n🎯 Jawaban Akhir:\n(¬A) ∨ (¬B) atau (NOT A) OR (NOT B)."
+    },
+    {
+      "id": "aok_10",
+      "topic": "Peta Karnaugh (K-Map) & Gray Code",
+      "question": "Pada penyusunan Peta Karnaugh (K-Map) 4-variabel (AB untuk baris, CD untuk kolom), mengapa label urutan biner antar sel diatur secara spesifik: 00, 01, 11, 10 (bukan 00, 01, 10, 11)?",
+      "code": "// K-Map 4-Variable Coordinate Setup:\n// Rows (AB):    00, 01, 11, 10\n// Columns (CD): 00, 01, 11, 10",
+      "options": [
+        "Karena urutan tersebut adalah standar heksadesimal kuno",
+        "Untuk memastikan penerapan Gray Code, di mana hanya tepat SATU bit yang berubah nilai di antara dua sel yang bertetangga",
+        "Agar nilai desimal ganjil dan genap terpisah sempurna di setiap kuadran",
+        "Karena memori komputer hanya bisa membaca bit 1 jika didahului oleh bit 1"
+      ],
+      "correct": 1,
+      "explanation": "📌 Konsep Kilat (Gray Code pada K-Map):\nPrinsip kerja Karnaugh Map bertumpu pada penyederhanaan aljabar Boolean: X·Y + X·¬Y = X(Y + ¬Y) = X·(1) = X.\nAgar dua sel yang posisinya berdampingan (geometris bertetangga) dapat disederhanakan dengan mengeliminasi variabel yang saling berkebalikan (Y dan ¬Y), maka kedua sel tersebut HANYA BOLEH BERBEDA TEPAT 1 BIT!\n\n🔍 Analisis Urutan:\n• 00 ke 01: beda 1 bit (bit kedua berubah).\n• 01 ke 11: beda 1 bit (bit pertama berubah).\n• 11 ke 10: beda 1 bit (bit kedua berubah).\n• 10 ke 00 (wrap-around siklis ujung ke ujung): beda 1 bit (bit pertama berubah).\nJika memakai biner konvensional (01 ke 10), kedua bit langsung berubah serentak (beda 2 bit) sehingga sifat ketetanggaan aljabar Boolean gagal terpenuhi!\n\n🎯 Jawaban Akhir:\nOpsi B."
+    },
+    {
+      "id": "aok_11",
+      "topic": "Flip-Flop Sekuensial (JK & D Flip-Flop)",
+      "question": "Pada rangkaian sekuensial, sebuah JK Flip-Flop mengatasi kelemahan kondisi terlarang (invalid state S=1, R=1) pada SR Latch. Apa yang terjadi pada output Q dari JK Flip-Flop ketika kedua input diberi nilai J = 1 dan K = 1 saat pulsa clock tiba?",
+      "code": "// JK Flip-Flop Truth Table State:\n// J=0, K=0 -> No Change (Memory)\n// J=0, K=1 -> Reset (Q = 0)\n// J=1, K=0 -> Set (Q = 1)\n// J=1, K=1 -> ?",
+      "options": [
+        "Kondisi output Q menjadi tidak tentu (race condition / error)",
+        "Output Q melakukan Toggle (membalikkan nilai state sebelumnya: jika sebelumnya 0 menjadi 1, jika 1 menjadi 0)",
+        "Output Q selalu dipaksa bernilai 0",
+        "Sirkuit flip-flop langsung mengalami korsleting internal"
+      ],
+      "correct": 1,
+      "explanation": "📌 Konsep Kilat (Karakteristik JK Flip-Flop):\n• J = 0, K = 0: No change (Hold / Mempertahankan state lama Q).\n• J = 0, K = 1: Reset (Output Q dipaksa menjadi 0).\n• J = 1, K = 0: Set (Output Q dipaksa menjadi 1).\n• J = 1, K = 1: TOGGLE! Nilai Q akan membalik (Q_next = ¬Q_prev).\n\n🔍 Aplikasi Nyata:\nSifat Toggle pada J=1, K=1 adalah fondasi utama pembuatan Frequency Divider (pembagi frekuensi clock dengan faktor 2) dan Binary Ripple Counter (pencacah biner).\n\n🎯 Jawaban Akhir:\nOutput Q melakukan Toggle (Opsi B)."
+    }
+  ],
+
+  "aritmatika_komputer": [
+    {
+      "id": "aok_12",
+      "topic": "Representasi Two's Complement 8-Bit",
+      "question": "Berapakah representasi biner 8-bit Two's Complement dari bilangan desimal bertanda -43?",
+      "code": "// Hitung representasi Two's Complement 8-bit dari desimal -43:\n// Langkah 1: Ubah +43 ke biner 8-bit\n// Langkah 2: Lakukan One's Complement (inversi semua bit)\n// Langkah 3: Tambahkan 1",
+      "options": [
+        "11010101",
+        "11010100",
+        "10101011",
+        "11101011"
+      ],
+      "correct": 0,
+      "explanation": "📌 Konsep Kilat (Metode 3 Langkah Two's Complement):\nLangkah 1: Tulis nilai positifnya (+43) dalam format biner 8-bit:\n43 = 32 + 8 + 2 + 1 = 00101011_2\n\nLangkah 2: Lakukan Inversi Bit (One's Complement):\n00101011 -> 11010100_2\n\nLangkah 3: Tambahkan biner 1 pada LSB (Least Significant Bit):\n  11010100\n+        1\n----------\n  11010101_2\n\n🔍 Pembuktian Nilai Pembobotan Two's Complement:\nBit 7 (bobot -128) bernilai 1 = -128\nBit 6 (bobot 64) bernilai 1 = +64\nBit 4 (bobot 16) bernilai 1 = +16\nBit 2 (bobot 4) bernilai 1 = +4\nBit 0 (bobot 1) bernilai 1 = +1\nTotal = -128 + 64 + 16 + 4 + 1 = -128 + 85 = -43. Tepat terbukti!\n\n🎯 Jawaban Akhir:\n11010101 (Opsi A)."
+    },
+    {
+      "id": "aok_13",
+      "topic": "Aturan Deteksi Overflow Penjumlahan",
+      "question": "Pada sistem aritmatika biner Two's Complement, kapankah kondisi Overflow (kejenuhan kapasitas bit) PASTI terjadi saat melakukan penjumlahan dua bilangan?",
+      "code": "// Two's Complement Overflow Rule:\n// Contoh 8-bit: Rentang valid [-128 s.d. +127]\n// Kasus 1: (+70) + (+80) = +150 (Melebihi batas +127 -> Overflow!)\n// Kasus 2: (+70) + (-30) = +40 (Beda tanda -> Tidak pernah overflow)",
+      "options": [
+        "Setiap kali ada bit carry-out yang keluar dari posisi paling kiri (MSB)",
+        "Jika dan hanya jika dua bilangan bertanda sama dijumlahkan dan menghasilkan nilai dengan tanda yang berlawanan",
+        "Setiap kali bilangan positif dijumlahkan dengan bilangan negatif",
+        "Hanya terjadi jika kedua bilangan yang dijumlahkan bernilai nol"
+      ],
+      "correct": 1,
+      "explanation": "📌 Konsep Kilat (Aturan Emas Deteksi Overflow):\nDalam aritmatika Two's Complement:\n• Penjumlahan dua bilangan beda tanda (Positif + Negatif) TIDAK PERNAH menghasilkan overflow, karena hasilnya pasti berada di antara kedua bilangan tersebut.\n• Overflow HANYA TERJADI jika:\n  1. Bilangan Positif + Bilangan Positif menghasilkan angka NEGATIF.\n  2. Bilangan Negatif + Bilangan Negatif menghasilkan angka POSITIF.\n\n🔍 Implementasi Sirkuit Hardware:\nOverflow dideteksi menggunakan satu gerbang XOR sederhana antara Carry-in ke bit tanda (MSB) dan Carry-out dari bit tanda:\nOverflow = C_in(MSB) ⊕ C_out(MSB).\n\n⚠️ Jebakan Ujian:\nBanyak siswa mengira munculnya carry-out dari MSB otomatis berarti overflow. Ini SALAH BESAR! Pada Two's Complement, carry-out sering muncul pada operasi normal (misal -5 + 7) tanpa terjadi overflow sama sekali.\n\n🎯 Jawaban Akhir:\nOpsi B."
+    },
+    {
+      "id": "aok_14",
+      "topic": "Algoritma Perkalian Booth (Booth's Algorithm)",
+      "question": "Pada Algoritma Perkalian Booth untuk bilangan bertanda Two's Complement, sepasang bit multiplier [Q0, Q-1] diperiksa pada setiap iterasi. Jika pasangan bit bernilai '1 0', operasi aritmatika apa yang harus dilakukan sebelum pergeseran biner (Arithmetic Shift Right)?",
+      "code": "// Booth's Algorithm Bit Inspection Table:\n// [Q0, Q-1] = 0 0 -> No-op (langsung Shift)\n// [Q0, Q-1] = 0 1 -> A = A + M, lalu Shift\n// [Q0, Q-1] = 1 0 -> ?\n// [Q0, Q-1] = 1 1 -> No-op (langsung Shift)",
+      "options": [
+        "A = A + M (Penjumlahan Akumulator dengan Multiplicand)",
+        "A = A - M (Pengurangan Akumulator dengan Multiplicand)",
+        "A = A * 2 (Penggandaan nilai Akumulator)",
+        "Reset nilai register Q menjadi nol"
+      ],
+      "correct": 1,
+      "explanation": "📌 Konsep Kilat (Aturan Pasangan Bit Booth):\nAlgoritma Booth mempercepat perkalian bilangan bertanda dengan mendeteksi batas string angka biner 1:\n• 1 0 : Transisi awal blok angka 1 -> Lakukan A = A - M (atau A = A + ~M + 1).\n• 0 1 : Transisi akhir blok angka 1 -> Lakukan A = A + M.\n• 0 0 : Bagian tengah deretan nol -> Tidak ada operasi aritmatika (No-op).\n• 1 1 : Bagian tengah deretan satu -> Tidak ada operasi aritmatika (No-op).\nSetelah salah satu aksi di atas dieksekusi, selalu lakukan Arithmetic Shift Right (ASR) pada gabungan register [A, Q, Q_-1] dengan tetap mempertahankan bit tanda MSB dari A.\n\n🎯 Jawaban Akhir:\nA = A - M (Opsi B)."
+    },
+    {
+      "id": "aok_15",
+      "topic": "Standar Floating-Point IEEE 754",
+      "question": "Format bilangan titik kambang IEEE 754 Presisi Tunggal (Single Precision 32-bit) terdiri dari 1 bit tanda (Sign), 8 bit eksponen, dan 23 bit fraksi. Berapakah nilai Bias eksponen yang digunakan, dan apa arti khusus jika seluruh 8 bit eksponen bernilai '1' sementara seluruh bit fraksi bernilai '0'?",
+      "code": "// IEEE 754 Single Precision 32-bit:\n// [s: 1 bit] [e: 8 bit] [f: 23 bit]\n// Exponent Bias = ?\n// Special case: e = 11111111 (255), f = 000...0 -> ?",
+      "options": [
+        "Bias = 128; merepresentasikan bilangan Denormalized",
+        "Bias = 127; merepresentasikan Infinity (±∞)",
+        "Bias = 1023; merepresentasikan Not a Number (NaN)",
+        "Bias = 63; merepresentasikan angka nol (0.0)"
+      ],
+      "correct": 1,
+      "explanation": "📌 Konsep Kilat (Struktur IEEE 754 Single Precision 32-bit):\n• 1 bit Sign: 0 untuk positif, 1 untuk negatif.\n• 8 bit Exponent: Menggunakan nilai BIAS = 127 (Excess-127), sehingga nilai eksponen aktual E = e - 127.\n• 23 bit Fraction (Significand): Memiliki implicit leading 1 (1.F) untuk format normalized.\n\n🔍 Nilai-Nilai Khusus (Special Values):\n1. Exponent = 255 (semua 1) & Fraction = 0 -> Merepresentasikan INFINITY (±∞, hasil pembagian bilangan dengan nol).\n2. Exponent = 255 (semua 1) & Fraction ≠ 0 -> Merepresentasikan NaN (Not a Number, hasil operasi tidak terdefinisi seperti 0/0 atau akar negatif).\n3. Exponent = 0 & Fraction = 0 -> Merepresentasikan angka 0 (+0 atau -0).\n4. Exponent = 0 & Fraction ≠ 0 -> Merepresentasikan Denormalized / Subnormal number (tanpa leading 1, yaitu 0.F) untuk mencegah abrupt underflow.\n\n🎯 Jawaban Akhir:\nBias = 127; merepresentasikan Infinity (±∞) (Opsi B)."
+    }
+  ],
+
+  "memori_internal": [
+    {
+      "id": "aok_16",
+      "topic": "SRAM vs DRAM Semikonduktor",
+      "question": "Manakah pernyataan yang paling akurat mengenai perbandingan teknologi antara Static RAM (SRAM) dan Dynamic RAM (DRAM)?",
+      "code": "// Semiconductor Memory Comparison:\n// SRAM: Flip-flop circuit (~6 transistors/bit)\n// DRAM: Capacitor + 1 transistor/bit",
+      "options": [
+        "DRAM lebih cepat daripada SRAM sehingga DRAM selalu dipakai untuk Cache CPU L1 dan L2",
+        "SRAM menyimpan bit menggunakan sirkuit flip-flop gerbang logika dan tidak memerlukan penyegaran (refresh), sedangkan DRAM menyimpan bit sebagai muatan pada kapasitor sehingga memerlukan sirkuit penyegaran berkala",
+        "DRAM mempertahankan datanya secara permanen saat komputer dimatikan, sedangkan SRAM bersifat volatile",
+        "SRAM memiliki kerapatan sel yang jauh lebih tinggi dan harga per bit yang jauh lebih murah dibandingkan DRAM"
+      ],
+      "correct": 1,
+      "explanation": "📌 Konsep Kilat (Perbandingan SRAM vs DRAM):\n1. SRAM (Static RAM):\n   • Sel memori dibangun dari rangkaian flip-flop gerbang logika (umumnya 6 transistor per bit).\n   • Tidak ada muatan yang bocor sehingga TIDAK MEMERLUKAN refresh berkala selama catu daya menyala.\n   • Waktu akses super cepat (dalam satuan fraksi nanodetik).\n   • Struktur sirkuit memakan area silikon besar -> kerapatan rendah dan harga mahal -> Digunakan untuk Cache Memory (L1, L2, L3).\n2. DRAM (Dynamic RAM):\n   • Sel memori hanya tersusun dari 1 kapasitor mikro dan 1 transistor switching per bit.\n   • Muatan kapasitor bocor seiring waktu sehingga WAJIB disegarkan secara berkala (refresh cycles).\n   • Struktur sangat ringkas -> kerapatan sel super tinggi dan harga murah per gigabyte -> Digunakan untuk Memori Utama (Main Memory / RAM komputer).\n\n🎯 Jawaban Akhir:\nOpsi B."
+    },
+    {
+      "id": "aok_17",
+      "topic": "Prinsip Locality of Reference",
+      "question": "Dalam hierarki memori dan desain cache, manakah skenario yang menjadi contoh konkret dari penerapan prinsip 'Spatial Locality' (Lokalisasi Spasial)?",
+      "code": "// Locality of Reference:\n// 1. Temporal Locality: Mengakses data yang SAMA berulang kali dalam waktu dekat.\n// 2. Spatial Locality: Mengakses data di SEKITAR lokasi yang baru saja diakses.",
+      "options": [
+        "CPU membaca nilai variabel counter loop 'int i = 0' yang terus dicek pada setiap iterasi pengulangan",
+        "CPU memanggil method rekursif berulang-ulang di stack frame yang sama",
+        "CPU membaca elemen-elemen array 1-dimensi secara berurutan dari indeks 0, 1, 2, hingga N",
+        "CPU membaca instruksi acak hasil branch tak terprediksi di lokasi memori yang berjauhan"
+      ],
+      "correct": 2,
+      "explanation": "📌 Konsep Kilat (Dua Jenis Prinsip Locality):\n• Spatial Locality (Lokalisasi Ruang): Jika sebuah lokasi memori diakses, maka lokasi memori yang letaknya berdekatan secara fisik kemungkinan besar akan segera diakses berikutnya. Contoh: Pembacaan elemen array secara sekuensial (a[0], a[1], a[2]) atau eksekusi baris kode instruksi berurutan tanpa jump.\n• Temporal Locality (Lokalisasi Waktu): Jika sebuah lokasi memori diakses, data di alamat yang SAMA kemungkinan besar akan diakses berulang kali dalam waktu dekat. Contoh: Variabel penghitung perulangan (loop counter `i++`) atau badan loop kecil.\n\n🎯 Jawaban Akhir:\nCPU membaca elemen-elemen array secara berurutan (Opsi C)."
+    },
+    {
+      "id": "aok_18",
+      "topic": "Klasifikasi Memori ROM & Flash",
+      "question": "Tipe memori semikonduktor non-volatile manakah yang dapat dihapus dan ditulis ulang secara elektrik pada tingkat blok (block-level), tersusun rapat dengan 1 gerbang transistor per sel, dan menjadi teknologi dasar Solid State Drive (SSD) serta flashdisk USB?",
+      "code": "// ROM Technologies:\n// - Mask ROM (Pabrikasi)\n// - PROM (Write Once)\n// - EPROM (UV Light erase)\n// - EEPROM (Byte-level electric erase)\n// - Flash Memory (Block-level electric erase)",
+      "options": [
+        "EPROM (Erasable Programmable ROM)",
+        "EEPROM (Electrically Erasable Programmable ROM)",
+        "Flash Memory",
+        "Mask ROM"
+      ],
+      "correct": 2,
+      "explanation": "📌 Konsep Kilat (Evolusi ROM ke Flash):\n• Mask ROM: Data ditanam permanen saat pabrikasi di pabrik silikon (tidak bisa diubah).\n• PROM: Kosong dari pabrik, diprogram 1 kali dengan membakar fuse listrik (Write-Once).\n• EPROM: Dihapus seluruh isinya menggunakan paparan sinar ultraviolet (UV light) melalui jendela kaca kuarsa.\n• EEPROM: Dapat dihapus dan ditulis ulang menggunakan sinyal elektrik pada tingkat BYTE demi byte tanpa sinar UV, namun sel memori transistornya rumit (2-3 transistor per bit).\n• Flash Memory: Penyempurnaan dari EEPROM yang menggunakan 1 floating-gate transistor per sel. Menghapus data secara serentak dalam satuan BLOK (Block-level erase). Jauh lebih padat dan murah, menjadi tulang punggung SSD dan kartu memori modern (NAND Flash).\n\n🎯 Jawaban Akhir:\nFlash Memory (Opsi C)."
+    },
+    {
+      "id": "aok_19",
+      "topic": "Kode Hamming SEC-DED (Error Correction)",
+      "question": "Pada algoritma Kode Hamming penentu kesalahan memori (SEC-DED), di manakah posisi bit-bit paritas (check bits) selalu diletakkan di dalam rangkaian codeword biner?",
+      "code": "// Hamming Code Bit Positioning:\n// Posisi bit: 1, 2, 3, 4, 5, 6, 7, 8, ...\n// Di mana letak Parity Bit P1, P2, P4, P8?",
+      "options": [
+        "Diletakkan di bagian paling depan codeword secara berurutan",
+        "Diletakkan di posisi indeks bit yang merupakan bilangan pangkat dua (posisi 1, 2, 4, 8, 16, ...)",
+        "Diletakkan di posisi indeks bit ganjil saja (posisi 1, 3, 5, 7, ...)",
+        "Diletakkan acak tergantung instruksi kompilator"
+      ],
+      "correct": 1,
+      "explanation": "📌 Konsep Kilat (Struktur Kode Hamming SEC-DED):\nRichard Hamming (1950) merancang tata letak bit paritas secara matematis elegan:\nSetiap bit paritas $P_i$ ditempatkan pada posisi bit yang merupakan BILANGAN PANGKAT DUA ($2^n$):\n• Posisi 1 ($2^0$): Parity Bit 1\n• Posisi 2 ($2^1$): Parity Bit 2\n• Posisi 4 ($2^2$): Parity Bit 3\n• Posisi 8 ($2^3$): Parity Bit 4\n• Posisi sisanya (3, 5, 6, 7, 9, 10, ...) diisi oleh Bit Data sesungguhnya ($D_1, D_2, D_3, \dots$).\n\n🔍 Mengapa Pangkat Dua?\nKarena representasi biner dari bilangan pangkat dua hanya memiliki tepat satu angka '1' (misal: 1 = 001, 2 = 010, 4 = 100). Ini memudahkan perhitungan sindrom kesalahan (syndrome word). Jika terjadi single error, nilai desimal dari syndrome word langsung menunjukkan nomor indeks posisi bit yang mengalami bit-flip sehingga dapat langsung dibalikkan untuk diperbaiki (Single Error Correction)!\n\n🎯 Jawaban Akhir:\nPosisi bilangan pangkat dua (1, 2, 4, 8, 16, ...) (Opsi B)."
+    }
+  ],
+
+  "cache_memory": [
+    {
+      "id": "aok_20",
+      "topic": "Fungsi Pemetaan Cache (Cache Mapping)",
+      "question": "Pada pemetaan Cache memori, teknik 'Direct Mapping' memetakan setiap blok memori utama j ke baris cache i dengan rumus i = j mod m (di mana m adalah jumlah baris cache). Apa kelemahan utama dari teknik pemetaan ini?",
+      "code": "// Direct Mapping vs Set-Associative:\n// i = j mod m\n// Contoh: Blok 0, Blok 16, Blok 32 memperebutkan Line 0 yang sama!",
+      "options": [
+        "Sirkuit komparator pencariannya sangat rumit dan mahal",
+        "Rentan terjadi 'Thrashing' (dua blok memori yang sering diakses berebut baris cache yang sama sehingga terus-menerus saling menendang keluar)",
+        "Tidak bisa digunakan pada prosesor 64-bit",
+        "Waktu penjemputan cache line menjadi paling lambat dibanding metode lain"
+      ],
+      "correct": 1,
+      "explanation": "📌 Konsep Kilat (Kelemahan Direct Mapping & Solusinya):\n• Direct Mapping sangat murah dan cepat karena setiap blok memori hanya punya SATU lokasi baris pasti di dalam cache.\n• Namun jika sebuah program mengeksekusi instruksi dari dua blok memori yang berbeda yang kebetulan memiliki nilai `j mod m` yang sama, CPU akan mengalami THRASHING (cache miss beruntun karena kedua blok terus-menerus saling menggusur keluar dari baris cache yang sama).\n\n🔍 Solusi Industri:\nProsesor modern beralih ke K-Way Set-Associative Mapping (misal 4-way atau 8-way), di mana satu blok memori dapat ditempatkan di salah satu dari $k$ baris dalam set yang bersangkutan, sehingga secara drastis menekan rasio thrashing.\n\n🎯 Jawaban Akhir:\nRentan terjadi 'Thrashing' (Opsi B)."
+    },
+    {
+      "id": "aok_21",
+      "topic": "Perhitungan Format Alamat Set-Associative Cache",
+      "question": "Sebuah sistem komputer 32-bit memiliki Cache berukuran 64 KB dengan ukuran blok (line size) 64 Byte. Cache tersebut dirancang dengan arsitektur 4-Way Set-Associative. Berapakah pembagian panjang bit alamat fisik untuk [ Tag | Set Index | Word Offset ]?",
+      "code": "// Parameter Perhitungan:\n// Alamat Fisik = 32 bit\n// Kapasitas Cache = 64 KB = 2^16 Byte\n// Ukuran Blok = 64 Byte = 2^6 Byte\n// K = 4-way",
+      "options": [
+        "Tag: 18 bit, Set Index: 8 bit, Word Offset: 6 bit",
+        "Tag: 16 bit, Set Index: 10 bit, Word Offset: 6 bit",
+        "Tag: 20 bit, Set Index: 6 bit, Word Offset: 6 bit",
+        "Tag: 14 bit, Set Index: 12 bit, Word Offset: 6 bit"
+      ],
+      "correct": 0,
+      "explanation": "📌 Konsep Kilat (Langkah Menghitung Field Alamat Cache):\n1. Hitung Word / Byte Offset:\n   Ukuran Blok = 64 Byte = 2^6 Byte.\n   -> Jumlah bit Word Offset = 6 bit.\n\n2. Hitung Jumlah Baris (Lines) dalam Cache:\n   Total Lines = Kapasitas Cache / Ukuran Blok = (64 × 1024) / 64 = 1024 baris.\n\n3. Hitung Jumlah Set (karena 4-Way Set-Associative):\n   Setiap set berisi 4 baris.\n   Jumlah Set (v) = 1024 / 4 = 256 Set.\n   256 = 2^8.\n   -> Jumlah bit Set Index = 8 bit.\n\n4. Hitung Bit Tag Sisanya:\n   Total Alamat Fisik = 32 bit.\n   Panjang Tag = 32 bit - (Set Index + Word Offset)\n   Panjang Tag = 32 - (8 + 6) = 32 - 14 = 18 bit.\n\n🔍 Format Pembagian Alamat:\n[ Tag: 18 bit ] [ Set Index: 8 bit ] [ Word Offset: 6 bit ].\n\n🎯 Jawaban Akhir:\nTag: 18 bit, Set Index: 8 bit, Word Offset: 6 bit (Opsi A)."
+    },
+    {
+      "id": "aok_22",
+      "topic": "Kebijakan Penulisan Cache (Write Policy)",
+      "question": "Pada kebijakan penulisan cache 'Write-Back', bagaimanakah cara prosesor mengetahui bahwa data pada suatu baris cache telah mengalami modifikasi dan harus dituliskan kembali ke RAM saat baris tersebut digusur?",
+      "code": "// Cache Write Policies:\n// 1. Write-Through: Tulis ke Cache dan RAM secara bersamaan\n// 2. Write-Back: Tulis ke Cache saja, baru update RAM saat digusur (menggunakan Dirty Bit)",
+      "options": [
+        "CPU selalu menulis ulang seluruh isi cache ke RAM setiap siklus clock",
+        "Menggunakan satu bit penanda khusus bernama 'Dirty Bit' (atau Update Bit) pada baris cache tersebut",
+        "Dengan membandingkan seluruh isi memori secara berkala melalui polling",
+        "Dengan mengirim interupsi hardware ke kartu grafis"
+      ],
+      "correct": 1,
+      "explanation": "📌 Konsep Kilat (Write-Through vs Write-Back):\n• Write-Through: Setiap operasi penulisan CPU langsung dituliskan ke Cache DAN Memori Utama secara serentak. Sangat aman dan konsisten, tetapi boros bandwidth bus memori sehingga memperlambat eksekusi.\n• Write-Back: Operasi penulisan HANYA dilakukan pada Cache untuk kecepatan maksimal. Setiap kali ada perubahan nilai data, sirkuit cache akan mengaktifkan sebuah flag 1-bit bernama 'Dirty Bit' (atau Modified Bit).\n\n🔍 Cara Kerja Penggusuran (Eviction):\nKetika baris cache yang memegang dirty bit = 1 hendak digantikan oleh blok memori baru, controller cache akan menyalin blok lama tersebut ke RAM utama terlebih dahulu sebelum menimpanya. Jika dirty bit = 0 (data tidak pernah diubah), blok lama langsung ditimpa tanpa perlu membuang waktu menulis ke RAM!\n\n🎯 Jawaban Akhir:\nMenggunakan Dirty Bit (Opsi B)."
+    }
+  ],
+
+  "memori_eksternal_ilp": [
+    {
+      "id": "aok_23",
+      "topic": "Karakteristik Disk Magnetik & Waktu Akses",
+      "question": "Pada piringan keras magnetik (Hard Disk Drive), komponen waktu akses manakah yang membutuhkan durasi paling lama karena melibatkan pergerakan mekanik fisik lengan aktuator menuju nomor silinder/lintasan yang dituju?",
+      "code": "// Magnetic Disk Total Access Time Formula:\n// T_akses = T_seek + T_rotational_latency + T_transfer\n// Manakah komponen paling lambat?",
+      "options": [
+        "Transfer Time",
+        "Seek Time",
+        "Rotational Latency",
+        "Controller Overhead"
+      ],
+      "correct": 1,
+      "explanation": "📌 Konsep Kilat (Tiga Komponen Waktu Akses Disk):\n1. Seek Time (Waktu Cari): Waktu mekanik yang dibutuhkan oleh actuator arm untuk menggerakkan head baca/tulis dari posisinya saat ini hingga tepat berada di atas track (lintasan) yang dituju. Membutuhkan waktu sekitar 3 - 10 milidetik. Ini adalah KOMPONEN PALING LAMBAT dan paling mendominasi waktu akses hard disk!\n2. Rotational Latency (Latensi Putar): Waktu tunggu hingga sektor data yang dituju berputar tepat di bawah head. Rata-rata bernilai setengah periode putaran disk (misal pada disk 7200 RPM, latensi putar rata-rata ~4.17 ms).\n3. Transfer Time: Waktu elektris yang diperlukan untuk menyalin bit-bit data dari permukaan magnetik ke buffer memori setelah head berada di sektor yang benar (paling cepat, dalam satuan fraksi milidetik).\n\n🎯 Jawaban Akhir:\nSeek Time (Opsi B)."
+    },
+    {
+      "id": "aok_24",
+      "topic": "Tingkatan Arsitektur RAID (RAID 0 - 6)",
+      "question": "Konfigurasi RAID manakah yang menggunakan teknik 'Block-level Striping dengan Paritas Terdistribusi' (Distributed Parity), menghilangkan bottleneck pada satu disk paritas tunggal, dan dapat menoleransi kegagalan tepat 1 disk tanpa kehilangan data sama sekali?",
+      "code": "// RAID Comparison:\n// - RAID 0: Non-redundant striping (0 fault tolerance)\n// - RAID 1: Mirroring (duplikasi 100%)\n// - RAID 4: Dedicated Parity disk (Parity bottleneck)\n// - RAID 5: Distributed Parity (1 disk failure tolerated)\n// - RAID 6: Dual Distributed Parity (2 disk failures tolerated)",
+      "options": [
+        "RAID 0",
+        "RAID 1",
+        "RAID 5",
+        "RAID 6"
+      ],
+      "correct": 2,
+      "explanation": "📌 Konsep Kilat (Perbandingan Komprehensif RAID):\n• RAID 0: Striping data murni tanpa redundansi. Kecepatan baca/tulis maksimal, tetapi 1 disk rusak = SELURUH DATA HANCUR (toleransi kegagalan = 0).\n• RAID 1: Mirroring (duplikasi identik). Toleran terhadap kegagalan disk, tetapi kapasitas efektif hanya 50% karena ada salinan kembar.\n• RAID 4: Block striping dengan SATU DEDICATED PARITY DISK. Memiliki kelemahan parah: Parity Disk Bottleneck (setiap proses penulisan ke disk mana pun harus mengantre menulis ke disk paritas yang sama).\n• RAID 5: Menyebarkan blok-blok paritas secara bergantian (Round-Robin Distributed Parity) ke seluruh disk dalam array. Menghilangkan bottleneck paritas, menoleransi 1 disk rusak, dengan kapasitas efektif (N - 1) × kapasitas disk.\n• RAID 6: Menggunakan Dual Distributed Parity (skema P + Q) sehingga sanggup menoleransi kegagalan HINGGA 2 DISK sekaligus!\n\n🎯 Jawaban Akhir:\nRAID 5 (Opsi C)."
+    },
+    {
+      "id": "aok_25",
+      "topic": "Superscalar & Ketergantungan Data (Data Hazards)",
+      "question": "Perhatikan dua instruksi bahasa assembly berikut ini:\nInstruksi 1: R1 <- R2 + R3\nInstruksi 2: R4 <- R1 + R5\nKetergantungan data jenis apakah yang terjadi antara Instruksi 1 dan Instruksi 2?",
+      "code": "// Program Segment:\n// I1: R1 <- R2 + R3  (Menulis ke R1)\n// I2: R4 <- R1 + R5  (Membaca dari R1)",
+      "options": [
+        "True Data Dependency / Read-After-Write (RAW)",
+        "Output Dependency / Write-After-Write (WAW)",
+        "Antidependency / Write-After-Read (WAR)",
+        "Structural Hazard"
+      ],
+      "correct": 0,
+      "explanation": "📌 Konsep Kilat (Tiga Bentuk Ketergantungan Register):\n1. Read-After-Write (RAW) / True Data Dependency:\n   Instruksi 2 mencoba membaca operan dari register (R1) sebelum Instruksi 1 selesai menuliskan hasilnya ke R1. Ini adalah ketergantungan SEJATI (intrinsic algorithmic dependency). Instruksi 2 mutlak harus menunggu nilai baru R1 selesai dihitung!\n2. Write-After-Write (WAW) / Output Dependency:\n   Dua instruksi menulis ke register tujuan yang sama (I1: R1 <- ...; I2: R1 <- ...). Urutan akhir penulisan harus dijaga agar isi register konsisten.\n3. Write-After-Read (WAR) / Antidependency:\n   Instruksi 2 mencoba menulis ke register yang masih sedang dibaca oleh Instruksi 1 (I1: R4 <- R1 + R5; I2: R1 <- R2 + R3). Nilai lama R1 tidak boleh tertimpa sebelum I1 selesai membacanya.\n\n⚠️ Catatan Penting:\nWAW dan WAR disebut 'Ketergantungan Semu' (False/Storage Dependency) karena hanya disebabkan oleh keterbatasan nama register, dan DAPAT DIHILANGKAN DENGAN REGISTER RENAMING. Sedangkan RAW adalah ketergantungan sejati yang tidak bisa dihilangkan dengan renaming!\n\n🎯 Jawaban Akhir:\nTrue Data Dependency / Read-After-Write (RAW) (Opsi A)."
+    },
+    {
+      "id": "aok_26",
+      "topic": "Register Renaming & Reorder Buffer (ROB)",
+      "question": "Pada prosesor Superscalar modern dengan eksekusi tidak berurutan (Out-of-Order Execution), teknik arsitektural manakah yang digunakan untuk menghilangkan ketergantungan semu WAR (Antidependency) dan WAW (Output Dependency)?",
+      "code": "// Register Renaming Concept:\n// Logical Register R1 dipetakan secara dinamis ke Physical Register:\n// I1: R1b <- R2 + R3\n// I2: R1c <- R4 + R5\n// Tidak ada lagi konflik nama register R1!",
+      "options": [
+        "Branch Target Buffer (BTB)",
+        "Register Renaming (Penggantian Nama Register secara Dinamis ke Register Fisik Perangkat Keras)",
+        "Static Compiler Profiling",
+        "Hardware Watchdog Timer"
+      ],
+      "correct": 1,
+      "explanation": "📌 Konsep Kilat (Mengapa Register Renaming Dibutuhkan?):\n• Ketergantungan WAR dan WAW terjadi semata-mata karena jumlah register arsitektural logis yang didefinisikan oleh ISA (misalnya RAX, RBX, RCX pada x86) terbatas jumlahnya, sehingga instruksi yang berbeda terpaksa menggunakan nama register yang sama untuk data yang tidak saling berhubungan.\n• Register Renaming memetakan register logis tersebut ke dalam kumpulan register fisik hardware yang jumlahnya jauh lebih banyak secara transparan di dalam chip CPU.\n\n🔍 Contoh Kerja Renaming:\n• I1: R1a <- R2 + R3\n• I2: R4 <- R1a + R5\n• I3: R1b <- R6 + R7 (I3 menggunakan register fisik baru R1b, bukan menimpa R1a!)\nDengan demikian, I3 dapat dieksekusi secara paralel tanpa perlu menunggu I2 selesai membaca R1a! Konflik WAR dan WAW lenyap sepenuhnya.\n• Selanjutnya, Reorder Buffer (ROB) memastikan bahwa saat instruksi selesai dihitung secara out-of-order, hasil akhirnya tetap di-commit dan di-retire secara IN-ORDER ke register arsitektural demi menjaga integritas eksekusi program.\n\n🎯 Jawaban Akhir:\nRegister Renaming (Opsi B)."
+    },
+    {
+      "id": "aok_27",
+      "topic": "Studi Kasus Superscalar: Pentium 4 vs Cortex-A8",
+      "question": "Prosesor Intel Pentium 4 mengimplementasikan arsitektur NetBurst dengan pipeline yang sangat dalam (20-stage hingga 31-stage). Komponen unik manakah pada Pentium 4 yang menggantikan Cache L1 instruksi konvensional dan bertugas menyimpan instruksi x86 yang sudah diterjemahkan ke dalam bentuk micro-operations (µops)?",
+      "code": "// Pentium 4 NetBurst Innovation:\n// Replaces conventional L1 Instruction Cache\n// Stores decoded micro-ops (~12,000 uops)",
+      "options": [
+        "Execution Trace Cache",
+        "Data Translation Lookaside Buffer (DTLB)",
+        "Floating Point Matrix Unit",
+        "Branch History Table (BHT)"
+      ],
+      "correct": 0,
+      "explanation": "📌 Konsep Kilat (Execution Trace Cache pada Pentium 4):\n• Instruksi CISC x86 memiliki panjang biner yang bervariasi (variable-length) dan rumit didekode. Men-decode instruksi ini berulang kali di setiap loop memboroskan daya dan menambah tahapan pipeline.\n• Inovasi besar arsitektur NetBurst Intel Pentium 4 adalah mengganti L1 Instruction Cache biasa dengan EXECUTION TRACE CACHE:\n  Trace Cache menampung sekitar 12.000 micro-operations (µops) yang SUDAH DIDEKODE secara berurutan sesuai alur eksekusi dinamis (trace), termasuk melintasi percabangan yang diprediksi.\n• Manfaatnya: Saat CPU mengeksekusi instruksi dari Trace Cache, tahapan decode x86 yang lambat dilewati sama sekali, sehingga micro-ops langsung dapat disalurkan ke Out-of-Order Execution Logic dengan latensi minimal!\n\n🎯 Jawaban Akhir:\nExecution Trace Cache (Opsi A)."
+    }
+  ],
+
+  "sistem_io": [
+    {
+      "id": "aok_28",
+      "topic": "Alasan Modul I/O & Karakteristik Periferal",
+      "question": "Mengapa perangkat periferal eksternal (seperti keyboard, printer, sensor, dan disk) tidak dihubungkan langsung ke bus sistem utama (System Bus) komputer secara mandiri tanpa perantara modul I/O?",
+      "code": "// Generic I/O Interface Rationale:\n// System Bus (High Speed) <---> I/O Module (Bridge/Buffer) <---> Peripheral Devices (Varying Speeds)",
+      "options": [
+        "Karena bus sistem hanya dapat mengalirkan tegangan listrik arus searah (DC) sedangkan periferal selalu menggunakan arus bolak-balik (AC)",
+        "Karena kecepatan transfer periferal jauh lebih lambat dibanding CPU/memori, metode operasinya sangat beragam, serta format dan panjang data sering kali berbeda",
+        "Karena periferal eksternal tidak memiliki alamat memori fisik dan dilarang berkomunikasi dengan komponen digital",
+        "Karena sistem operasi tidak mengizinkan perangkat lunak membaca data dari luar motherboard"
+      ],
+      "correct": 1,
+      "explanation": "📌 Konsep Kilat (3 Alasan Modul I/O Mutlak Diperlukan):\n1. Disparitas Kecepatan: Laju transfer periferal (keyboard beberapa byte/detik) jauh lebih lambat dibanding bus CPU/memori (gigabyte/detik). Jika dihubungkan langsung, CPU akan mengalami idle time ekstrem.\n2. Ragam Metode Operasi: Setiap periferal memiliki mekanisme mekanis/elektromagnetik yang unik; tidak praktis bila CPU harus memuat logika kontrol hardware tiap periferal.\n3. Format & Ukuran Data: Format data dan panjang word periferal sering kali berlainan dengan arsitektur internal CPU, sehingga modul I/O bertindak sebagai penerjemah dan buffer.\n\n🎯 Jawaban Akhir:\nOpsi B."
+    },
+    {
+      "id": "aok_29",
+      "topic": "Programmed I/O: Memory-Mapped vs Isolated I/O",
+      "question": "Pada teknik Programmed I/O, apa perbedaan utama dan konsekuensi arsitektural antara metode Memory-Mapped I/O dengan Isolated I/O?",
+      "code": "// I/O Addressing Approaches:\n// Memory-Mapped: Single address space for Memory & I/O\n// Isolated I/O: Separate address spaces & separate bus control lines",
+      "options": [
+        "Memory-Mapped I/O memisahkan bus alamat menjadi dua kabel terpisah, sedangkan Isolated I/O menggabungkan CPU dengan periferal",
+        "Memory-Mapped I/O menggunakan ruang alamat tunggal sehingga instruksi memori biasa (LOAD/STORE) dapat mengakses I/O namun memakan ruang alamat RAM; sedangkan Isolated I/O memisahkan ruang alamat dan membutuhkan instruksi khusus (seperti IN/OUT)",
+        "Memory-Mapped I/O hanya dapat digunakan untuk keyboard, sedangkan Isolated I/O hanya untuk monitor",
+        "Isolated I/O selalu menggunakan interupsi perangkat keras, sedangkan Memory-Mapped I/O tidak membutuhkan sinyal clock"
+      ],
+      "correct": 1,
+      "explanation": "📌 Konsep Kilat (Memory-Mapped vs Isolated I/O):\n• Memory-Mapped I/O: Terdapat ruang tunggal untuk memori dan I/O. Register I/O diperlakukan persis seperti lokasi memori biasa. Keuntungan: pemrograman sangat efisien karena semua instruksi pengolahan memori bisa dipakai langsung ke I/O. Kerugian: memakan porsi ruang pengalamatan memori fisik.\n• Isolated I/O (Port-Mapped): Ruang pengalamatan I/O terpisah dari memori. Membutuhkan saluran kontrol khusus pada bus sistem serta instruksi mesin spesifik (misalnya IN dan OUT pada arsitektur x86). Keuntungan: ruang alamat memori tetap utuh sepenuhnya.\n\n🎯 Jawaban Akhir:\nOpsi B."
+    },
+    {
+      "id": "aok_30",
+      "topic": "Interrupt-Driven I/O: Daisy Chain & Arbitrasi",
+      "question": "Ketika CPU menerima sinyal interupsi perangkat keras dari beberapa modul I/O, bagaimanakah cara kerja teknik 'Daisy Chain' (Hardware Poll) dalam menentukan modul mana yang meminta layanan?",
+      "code": "// Daisy Chain Hardware Polling:\n// CPU ---> [Interrupt Ack Signal] ---> Modul 1 ---> Modul 2 ---> Modul N\n// Modul pertama yang meminta interupsi menangkap sinyal acknowledge tersebut",
+      "options": [
+        "CPU menjalankan loop software untuk membaca register status setiap modul satu demi satu",
+        "CPU mengirimkan sinyal Interrupt Acknowledge yang merambat secara seri (melingkar/chain) melalui modul-modul I/O, dan modul pertama yang mengajukan interupsi akan mengklaim sinyal tersebut",
+        "Seluruh modul I/O mengirimkan datanya secara bersamaan ke bus data untuk saling bertabrakan",
+        "CPU mematikan seluruh modul I/O yang terhubung dan melakukan reboot otomatis"
+      ],
+      "correct": 1,
+      "explanation": "📌 Konsep Kilat (Teknik Identifikasi Interupsi):\n• Software Poll: CPU melompat ke rutin interupsi dan menguji register status tiap modul secara berurutan. Kerugian: lambat karena harus memeriksa seluruh modul.\n• Daisy Chain (Hardware Poll): Sinyal Interrupt Acknowledge dilewatkan secara berantai dari satu modul ke modul berikutnya. Modul prioritas tertinggi yang mengajukan interupsi akan mencegat sinyal tersebut dan menempatkan vektor alamatnya ke bus data.\n• Bus Arbitration: Modul I/O harus memenangkan hak kepemilikan bus (bus grant) terlebih dahulu sebelum mengaktifkan saluran interupsi.\n\n🎯 Jawaban Akhir:\nOpsi B."
+    },
+    {
+      "id": "aok_31",
+      "topic": "Direct Memory Access (DMA) & Cycle-Stealing",
+      "question": "Bagaimanakah prinsip kerja Direct Memory Access (DMA) dan apakah yang dimaksud dengan fenomena 'Cycle-Stealing' dalam transfer data berkecepatan tinggi?",
+      "code": "// DMA Operation & Cycle-Stealing:\n// CPU delegates block transfer -> DMA Controller takes bus control -> transfers word directly to RAM\n// Cycle-Stealing = DMA borrows 1 bus clock cycle from CPU without full interrupt",
+      "options": [
+        "DMA menghapus seluruh isi memori utama dan menggantikannya dengan cache prosesor",
+        "CPU mendelegasikan transfer blok data kepada kontroler DMA; DMA mengambil alih satu siklus bus dari CPU (Cycle-Stealing) untuk mentransfer data langsung ke/dari memori tanpa melalui register CPU di setiap word",
+        "DMA menghentikan sistem komputer secara permanen hingga seluruh data disk terbaca",
+        "Cycle-Stealing adalah infeksi virus yang mencuri frekuensi GHz prosesor"
+      ],
+      "correct": 1,
+      "explanation": "📌 Konsep Kilat (Direct Memory Access & Cycle-Stealing):\n• Peran DMA: Menghilangkan overhead CPU pada transfer data bervolume besar (seperti membaca blok disk/jaringan). CPU hanya menginisialisasi DMA di awal (memberikan alamat awal memori, alamat I/O, dan jumlah byte), lalu CPU bebas mengerjakan komputasi lain.\n• Cycle-Stealing: Ketika modul DMA siap memindahkan satu word data, DMA meminta kendali bus dari CPU. DMA 'mencuri' tepat 1 siklus bus (bus cycle). CPU sedikit tertunda jika sedang butuh bus, namun tidak terjadi interupsi penuh atau context switch. Setelah seluruh blok selesai, baru DMA mengirim 1 interupsi penutup ke CPU.\n\n🎯 Jawaban Akhir:\nOpsi B."
+    }
+  ],
+
+  "dukungan_os": [
+    {
+      "id": "aok_32",
+      "topic": "Multiprogramming & Pemanfaatan Sumber Daya",
+      "question": "Pada sistem komputer uniprogramming, prosesor sering kali menghabiskan lebih dari 90% waktunya dalam keadaan menganggur (idle). Mengapa sistem Multiprogramming sanggup melipatgandakan utilisasi CPU secara drastis?",
+      "code": "// Utilization Comparison:\n// Uniprogramming: Run A -> Wait I/O (CPU Idle) -> Run A -> Wait I/O\n// Multiprogramming: Run A -> A Waits I/O -> Immediately Switch to Run B -> CPU Stays Busy!",
+      "options": [
+        "Karena Multiprogramming melipatgandakan kecepatan clock fisik transistor prosesor",
+        "Karena ketika sebuah proses tertahan menunggu operasi I/O yang lambat, CPU langsung dialihkan untuk mengeksekusi proses lain yang berada di memori",
+        "Karena Multiprogramming menghapus kebutuhan sistem operasi dan driver perangkat",
+        "Karena Multiprogramming menggabungkan seluruh instruksi program menjadi satu file gambar"
+      ],
+      "correct": 1,
+      "explanation": "📌 Konsep Kilat (Esensi Multiprogramming):\n• Operasi I/O periferal berlangsung ribuan kali lebih lambat dibanding kecepatan kalkulasi CPU. Pada Uniprogramming, CPU terpaksa menganggur menunggu I/O selesai.\n• Pada Multiprogramming, memori menampung beberapa proses sekaligus. Begitu Proses A terhambat menunggu I/O, CPU segera melakukan context switch ke Proses B yang berstatus Ready. Hal ini menjaga CPU tetap sibuk dan meningkatkan throughput sistem secara dramatis.\n\n🎯 Jawaban Akhir:\nOpsi B."
+    },
+    {
+      "id": "aok_33",
+      "topic": "Hierarki Penjadwalan: Long, Medium, Short-Term",
+      "question": "Sistem operasi modern mengimplementasikan beberapa tingkatan penjadwalan proses. Manakah jenis penjadwal yang dikenal sebagai 'Dispatcher' dan bertugas menentukan proses siap (Ready) mana yang akan segera dialokasikan ke CPU?",
+      "code": "// 3 Levels of Scheduling:\n// 1. Long-Term: Add to process pool (Degree of Multiprogramming)\n// 2. Medium-Term: Swapping (Disk <-> RAM)\n// 3. Short-Term (Dispatcher): Allocate CPU to Ready process (Milliseconds frequency)",
+      "options": [
+        "Long-Term Scheduler",
+        "Medium-Term Scheduler",
+        "Short-Term Scheduler (Dispatcher)",
+        "I/O Queue Manager"
+      ],
+      "correct": 2,
+      "explanation": "📌 Konsep Kilat (3 Level Penjadwalan OS):\n• Long-Term Scheduling: Menentukan program mana yang diizinkan masuk ke dalam antrean proses sistem (mengontrol derajat multiprogramming).\n• Medium-Term Scheduling: Bagian dari fungsi swapping; memutuskan kapan suatu proses ditukar keluar ke disk (swap-out) atau ditarik kembali ke RAM (swap-in) untuk mengelola ruang memori.\n• Short-Term Scheduling (Dispatcher): Mengambil keputusan instan mengenai proses mana di memori utama yang akan dieksekusi oleh CPU berikutnya. Dijalankan sangat sering (skala milidetik) setiap kali terjadi interupsi clock, I/O, atau system call.\n\n🎯 Jawaban Akhir:\nShort-Term Scheduler (Dispatcher) (Opsi C)."
+    },
+    {
+      "id": "aok_34",
+      "topic": "Memori Virtual: Demand Paging & Thrashing",
+      "question": "Pada sistem Memori Virtual dengan skema Demand Paging, apakah yang memicu terjadinya 'Page Fault', dan apa dampak buruk jika terjadi fenomena 'Thrashing' (Labrakan)?",
+      "code": "// Demand Paging & Page Fault Handling:\n// CPU accesses Virtual Address -> Page NOT in RAM (Present bit = 0) -> Page Fault Interrupt!\n// Thrashing: System spends more time swapping pages than executing instructions!",
+      "options": [
+        "Page Fault dipicu oleh kabel bus yang putus, dan Thrashing menyebabkan hard disk terformat ulang secara otomatis",
+        "Page Fault terjadi saat program mengakses alamat halaman yang belum ada di memori utama (RAM); sedangkan Thrashing terjadi saat prosesor menghabiskan sebagian besar waktunya hanya untuk bertukar halaman (swapping) daripada menjalankan instruksi",
+        "Page Fault terjadi saat prosesor kehabisan instruksi register, dan Thrashing adalah teknik percepatan cache L1",
+        "Page Fault terjadi saat kompilator menemukan sintaks salah, dan Thrashing adalah pembersihan memori otomatis"
+      ],
+      "correct": 1,
+      "explanation": "📌 Konsep Kilat (Demand Paging, Page Fault & Thrashing):\n• Demand Paging: Halaman program hanya dimuat ke RAM fisik saat benar-benar dipanggil (just-in-time) memanfaatkan prinsip lokalitas referensi.\n• Page Fault: Jika instruksi CPU mereferensikan halaman yang bit keberadaannya (Present bit) bernilai 0 (belum ada di RAM), hardware membangkitkan interupsi Page Fault. OS menghentikan proses sesaat, membaca halaman dari disk ke frame kosong di RAM, memperbarui Page Table, lalu mengulang instruksi yang gagal.\n• Thrashing (Labrakan): Jika memori fisik terlalu sempit atau derajat multiprogramming terlalu tinggi, halaman yang baru digusur segera dibutuhkan kembali. Akibatnya sistem terjebak dalam siklus tanpa henti menukar halaman ke disk (swapping), dan utilisasi CPU merosot tajam menuju nol!\n\n🎯 Jawaban Akhir:\nOpsi B."
+    },
+    {
+      "id": "aok_35",
+      "topic": "Translation Lookaside Buffer (TLB) & Paging",
+      "question": "Mengapa dalam sistem arsitektur translasi alamat memori virtual diperlukan hardware khusus bernama Translation Lookaside Buffer (TLB)?",
+      "code": "// Virtual Memory Translation Flow:\n// CPU Virtual Address [Page # | Offset]\n//       |\n//       v\n// [TLB Check] --HIT--> Get Frame # instantly (Fast Cache!)\n//       |\n//     MISS\n//       v\n// Access Page Table in RAM (2 Memory Accesses overhead without TLB)",
+      "options": [
+        "Untuk menyimpan salinan backup sistem operasi saat komputer mengalami mati listrik",
+        "Karena tanpa TLB setiap kali CPU mengakses memori virtual dibutuhkan minimal dua kali akses memori fisik (satu untuk membaca Page Table dan satu untuk mengambil data); TLB bertindak sebagai cache penampung entri translasi halaman terbaru untuk memangkas latensi tersebut",
+        "Untuk menghubungkan printer eksternal dengan kartu grafis",
+        "Untuk menggantikan peran register ALU dalam operasi pembagian biner"
+      ],
+      "correct": 1,
+      "explanation": "📌 Konsep Kilat (Peran Vital TLB):\n• Masalah Translasi Paging: Setiap kali CPU ingin mengakses alamat memori virtual, CPU harus membaca entri Page Table di memori utama terlebih dahulu untuk menemukan Frame fisik, baru kemudian mengakses data aslinya di memori fisik (2x akses RAM = penurunan kecepatan 50%).\n• Solusi Hardware TLB: TLB adalah memori asosiatif berkecepatan sangat tinggi di dalam Memory Management Unit (MMU) chip prosesor yang menyimpan entri pemetaan halaman yang baru saja digunakan. Jika terjadi TLB Hit, nomor frame fisik diperoleh dalam fraksi nanodetik tanpa perlu mengakses RAM!\n\n🎯 Jawaban Akhir:\nOpsi B."
+    }
+  ],
+
+  "set_instruksi_isa": [
+    {
+      "id": "aok_36",
+      "topic": "Format Jumlah Alamat Instruksi (3, 2, 1, vs 0 Alamat)",
+      "question": "Dalam perancangan Instruction Set Architecture (ISA), bagaimanakah perbandingan antara format instruksi 1-Alamat dengan format instruksi 0-Alamat saat mengeksekusi operasi aritmatika?",
+      "code": "// Instruction Formats Comparison:\n// 1-Address: ADD B  -->  AC <- AC + B (Implicit Accumulator)\n// 0-Address: ADD    -->  S[top] <- S[top-1] + S[top] (Implicit Stack via PUSH/POP)",
+      "options": [
+        "Instruksi 1-alamat tidak menggunakan register sama sekali, sedangkan 0-alamat membutuhkan 16 register",
+        "Instruksi 1-alamat menggunakan register implisit bernama Akumulator (AC) untuk menampung salah satu operan dan hasil; sedangkan instruksi 0-alamat menggunakan struktur Stack implisit di mana operan diambil dari puncak stack (TOS) via operasi PUSH dan POP",
+        "Instruksi 0-alamat hanya dapat mengeksekusi percabangan tanpa syarat",
+        "Format 1-alamat selalu menghasilkan kode program yang lebih pendek daripada format 3-alamat"
+      ],
+      "correct": 1,
+      "explanation": "📌 Konsep Kilat (Klasifikasi Format Alamat Instruksi):\n• 3-Alamat (OP Y, A, B): Format paling ekspresif (Y = A op B), program lebih pendek jumlah instruksinya, namun format bit instruksi sangat panjang dan butuh banyak register.\n• 2-Alamat (OP Y, B): Format standar industri (Y = Y op B), hasil menimpa salah satu operan.\n• 1-Alamat (OP B): Menggunakan Akumulator implisit (AC = AC op B). Hanya perlu menyertakan 1 alamat operan kedua.\n• 0-Alamat (OP, misal ADD): Semua alamat operan bersifat implisit di dalam Stack memori (mengambil 2 elemen teratas stack dan menyimpan kembali hasilnya ke puncak stack). Memerlukan instruksi eksplisit PUSH dan POP untuk memasukkan/mengambil data.\n\n🎯 Jawaban Akhir:\nOpsi B."
+    },
+    {
+      "id": "aok_37",
+      "topic": "Endianness: Big-Endian vs Little-Endian & ARM E-Bit",
+      "question": "Sebuah nilai integer heksadesimal 32-bit 0x12674592 disimpan ke dalam memori mulai dari alamat 0x00400000. Bagaimanakah urutan byte yang tersimpan pada mode Big-Endian dibandingkan dengan Little-Endian?",
+      "code": "// Hex Word: 0x12 0x67 0x45 0x92 (MSB = 12, LSB = 92)\n// Memory Addresses: 0x00, 0x01, 0x02, 0x03\n// Big-Endian   : [0x12] [0x67] [0x45] [0x92] (MSB at Lowest Address)\n// Little-Endian: [0x92] [0x45] [0x67] [0x12] (LSB at Lowest Address)",
+      "options": [
+        "Big-Endian menyimpan [0x92, 0x45, 0x67, 0x12], sedangkan Little-Endian menyimpan [0x12, 0x67, 0x45, 0x92]",
+        "Big-Endian menyimpan Most Significant Byte (MSB) pada alamat terendah [0x12, 0x67, 0x45, 0x92]; sedangkan Little-Endian menyimpan Least Significant Byte (LSB) pada alamat terendah [0x92, 0x45, 0x67, 0x12]",
+        "Keduanya menyimpan urutan yang persis sama karena format biner selalu identik",
+        "Little-Endian hanya dapat menyimpan angka ganjil, sedangkan Big-Endian menyimpan angka genap"
+      ],
+      "correct": 1,
+      "explanation": "📌 Konsep Kilat (Big-Endian vs Little-Endian):\n• Nilai data 0x12674592 memiliki byte MSB = 12h dan byte LSB = 92h.\n• Big-Endian (Big-End first): Byte paling berbobot (MSB) disimpan di alamat memori paling rendah (awal): alamat 0x00=12, 0x01=67, 0x02=45, 0x03=92.\n• Little-Endian (Little-End first, dipakai Intel x86): Byte paling tidak berbobot (LSB) disimpan di alamat memori paling rendah (awal): alamat 0x00=92, 0x01=45, 0x02=67, 0x03=12.\n• Fitur ARM Bi-Endian: Prosesor ARM mendukung kedua mode secara dinamis melalui status E-bit (Endian bit) pada register kontrol yang dapat diubah dengan instruksi SETEND.\n\n🎯 Jawaban Akhir:\nOpsi B."
+    },
+    {
+      "id": "aok_38",
+      "topic": "Ekstensi SIMD x86 (MMX) & Aritmatika Saturasi",
+      "question": "Mengapa pada instruksi multimedia SIMD (seperti Intel MMX) diperkenalkan fitur 'Aritmatika Saturasi' (Saturating Arithmetic) sebagai pengganti aritmatika modular wraparound standar?",
+      "code": "// Saturation vs Wraparound Example (8-bit Pixel Addition):\n// Color pixel: F0h (very bright) + 30h (addition)\n// Wraparound: F0h + 30h = 120h -> 20h (tiba-tiba piksel menjadi sangat GELAP!)\n// Saturation: F0h + 30h = FFh (mentok di batas maksimum putih terang, tidak overflow)",
+      "options": [
+        "Untuk mencegah data multimedia bocor keluar dari register ke internet",
+        "Untuk mencegah efek visual cacat (seperti piksel warna sangat terang yang tiba-tiba meluap dan berubah menjadi warna sangat gelap akibat overflow wraparound); hasil operasi dibatasi mentok pada nilai representasi maksimum atau minimum",
+        "Untuk mengompres file video menjadi ukuran 0 byte",
+        "Karena instruksi MMX tidak memiliki sirkuit adder"
+      ],
+      "correct": 1,
+      "explanation": "📌 Konsep Kilat (Aritmatika Saturasi pada MMX):\n• Masalah Wraparound Standar: Pada aritmatika unsigned 8-bit biasa, jika nilai 240 (F0h) ditambah 48 (30h) menghasilkan 288, bit carry dipotong (truncation/wraparound) sehingga tersisa 32 (20h). Dalam pengolahan gambar/video, menambahkan cahaya pada warna terang justru membuatnya tiba-tiba menjadi gelap gulita (artefak visual cacat).\n• Solusi Aritmatika Saturasi: Jika hasil perhitungan meluap (overflow), nilainya dijenuhkan (saturate) dan dikunci pada batas representasi tertinggi (FFh / 255 untuk unsigned byte). Jika underflow, dikunci pada nilai terendah (00h). Hal ini menjaga konsistensi visual pada manipulasi grafis, video, dan audio.\n\n🎯 Jawaban Akhir:\nOpsi B."
+    },
+    {
+      "id": "aok_39",
+      "topic": "Karakteristik ISA ARM: Eksekusi Kondisional & Link Register",
+      "question": "Arsitektur ARM memiliki keunikan desain di mana hampir setiap instruksinya memuat field kode kondisi 4-bit (Conditional Execution). Apa keuntungan utama dari fitur ini, dan di manakah alamat kembali disimpan saat instruksi Branch with Link (BL) dipanggil?",
+      "code": "// ARM Conditional Execution:\n// ADDEQ R1, R2, R3  (Hanya dieksekusi jika Zero Flag Z = 1)\n// BL subroutine     (Melompat ke subrutin dan menyimpan return address di R14 / LR)",
+      "options": [
+        "Keuntungannya memangkas kebutuhan instruksi percabangan pendek (branch) yang dapat merusak alur pipeline prosesor; dan alamat kembali disimpan di Link Register (R14 / LR)",
+        "Keuntungannya membuat prosesor dapat berjalan tanpa arus listrik; dan alamat kembali disimpan di flash disk",
+        "Keuntungannya menggantikan peran cache L2; dan alamat kembali disimpan di accumulator",
+        "Keuntungannya menghapus semua register dan hanya menyisakan stack"
+      ],
+      "correct": 0,
+      "explanation": "📌 Konsep Kilat (Inovasi ISA ARM):\n1. Eksekusi Kondisional Penuh: Setiap instruksi 32-bit ARM memiliki 4-bit Condition Code (EQ, NE, CS, CC, MI, PL, VS, VC, HI, LS, GE, LT, GT, LE, AL). Jika kondisi tidak terpenuhi, instruksi dianggap NOP (No Operation). Ini menghilangkan lompatan branch pendek yang sering mengacaukan pipeline prosesor (branch penalty).\n2. Branch with Link (BL): Saat memanggil prosedur, instruksi BL otomatis menyalin alamat instruksi berikutnya ke Link Register (R14 / LR). Ini jauh lebih cepat daripada prosesor x86 yang harus melakukan operasi push ke stack di memori utama.\n\n🎯 Jawaban Akhir:\nOpsi A."
+    }
+  ]
+
+};
+
+export const MODULE_NAMES = {
+  "prediksi_kuis_2": "🎯 SIMULASI & PREDIKSI KUIS 2 (Semua Bab)",
+  "pengantar_struktur": "1. Konsep Dasar, Struktur & Fungsi Komputer",
+  "evolusi_kinerja": "2. Evolusi Komputer, Hukum Moore & Amdahl",
+  "logika_digital": "3. Gerbang Logika, Aljabar Boolean & Rangkaian Digital",
+  "aritmatika_komputer": "4. Aritmatika Biner, Booth & Standar IEEE 754",
+  "memori_internal": "5. SRAM vs DRAM, Hirarki Memori & Kode Hamming",
+  "cache_memory": "6. Pemetaan Cache, Replacement Policy & Write Policy",
+  "memori_eksternal_ilp": "7. Disk Magnetik, RAID 0-6 & Superscalar ILP",
+  "sistem_io": "8. Sistem Input/Output (I/O), Interupsi & DMA",
+  "dukungan_os": "9. Dukungan Sistem Operasi, Scheduling & Memori Virtual",
+  "set_instruksi_isa": "10. Instruction Set Architecture: Format, Operasi & Endian"
+};
+
+export const DIKTAT = [
+  {
+    "title": "Modul Ekstra: Formula Kunci & Rumus Ujian Kuis 2 Komprehensif",
+    "points": [
+      "Hukum Amdahl: Speedup S = 1 / [ (1 - f) + (f / s) ], di mana f adalah fraksi paralel dan s adalah faktor percepatan. Menunjukkan batas teoretis percepatan sistem serial.",
+      "IEEE 754 Presisi Tunggal 32-Bit: Terdiri dari 1 bit Sign, 8 bit Biased Exponent (Bias = 127, rentang nilai tersimpan 1 s.d. 254), dan 23 bit Mantissa (leading 1 implisit dinormalisasi). Nilai = (-1)^S × 1.M × 2^(E - 127).",
+      "Algoritma Booth: Aturan transisi (Q0, Q-1): (1, 0) -> A = A - M, lalu ASR; (0, 1) -> A = A + M, lalu ASR; (0, 0) & (1, 1) -> hanya ASR. Bit tanda pada register A selalu diduplikasi saat Arithmetic Shift Right (ASR).",
+      "Pemetaan Cache Set-Associative: Alamat 32-bit = [Tag | Set Index | Word Offset]. Word Offset = log2(ukuran blok dalam byte). Jumlah Set = (Kapasitas Cache / Ukuran Blok) / Way. Tag = 32 - (Set + Word).",
+      "Koreksi Kode Hamming SEC-DED: 2^k >= M + k + 1, dengan M bit data dan k bit paritas pada posisi pangkat dua (1, 2, 4, 8, ...). Sindrom paritas menunjukkan posisi bit biner yang mengalami kerusakan.",
+      "Effective Access Time (EAT) Virtual Memory: EAT = h × (t_TLB + t_RAM) + (1 - h) × (t_TLB + 2 × t_RAM). Menghitung dampak TLB hit ratio terhadap penurunan overhead penjelajahan Page Table.",
+      "Endianness Memory Ordering: Big-Endian menyimpan Most Significant Byte (MSB) pada alamat terendah; Little-Endian menyimpan Least Significant Byte (LSB) pada alamat terendah. ARM mendukung Bi-Endian dinamis via bit E.",
+      "Mekanisme I/O: Programmed I/O (polling CPU terus menerus), Interrupt-Driven I/O (Daisy Chain hardware poll / arbitrase bus), DMA (Direct Memory Access melakukan Cycle-Stealing meminjam 1 siklus bus tanpa interupsi per-word).",
+      "Struktur Fisik Memori: SRAM (6 transistor bistable flip-flop, tanpa refresh, sangat cepat, untuk Cache) vs DRAM (1 transistor 1 kapasitor bocor, butuh refresh periodik, murah dan rapat, untuk Main Memory RAM).",
+      "RAID Data Protection: RAID 0 (Striping tanpa toleransi), RAID 1 (Mirroring), RAID 5 (Distributed Single Parity, toleransi 1 disk gagal), RAID 6 (Dual Distributed Parity Reed-Solomon P+Q, toleransi 2 disk gagal bersamaan)."
+    ]
+  },
+
+  {
+    "title": "Modul 1: Konsep Dasar, Struktur & Fungsi Komputer",
+    "points": [
+      "Arsitektur Komputer adalah atribut sistem yang terlihat oleh pemrogram (programmer-visible) dan berdampak langsung pada eksekusi logis program (contoh: Instruction Set, representasi tipe data, format instruksi, addressing modes).",
+      "Organisasi Komputer adalah unit-unit operasional perangkat keras dan interkoneksi fisiknya yang merealisasikan spesifikasi arsitektur tersebut (contoh: sinyal kontrol hardware, antarmuka periferal, teknologi sirkuit memori).",
+      "Empat Fungsi Dasar Komputer: Data Processing (pengolahan data di ALU), Data Storage (penyimpanan sementara di RAM dan permanen di disk), Data Movement (perpindahan data I/O dan jaringan), serta Control (pengendalian oleh CU).",
+      "Struktur Utama Komputer: CPU (Central Processing Unit), Main Memory, I/O Subsystem, dan System Bus. Struktur internal CPU terdiri atas Control Unit (CU), Arithmetic and Logic Unit (ALU), Registers, dan Internal CPU Interconnection."
+    ]
+  },
+  {
+    "title": "Modul 2: Evolusi Komputer, Hukum Moore & Hukum Amdahl",
+    "points": [
+      "Mesin IAS (John von Neumann, 1946) meletakkan konsep Stored-Program di mana data dan instruksi disimpan bersama dalam memori. Format Word 40-bit memuat dua instruksi 20-bit (masing-masing 8-bit Opcode dan 12-bit Alamat).",
+      "Register Kunci Mesin IAS: MAR (Memory Address Register), MBR (Memory Buffer Register), IR (Instruction Register - memuat 8-bit opcode), IBR (Instruction Buffer Register - menampung right instruction), PC (Program Counter), serta AC dan MQ untuk perhitungan ALU.",
+      "Hukum Moore (Gordon Moore, 1965): Jumlah transistor per chip silikon berlipat ganda kira-kira setiap 18-24 bulan, menurunkan biaya komputasi, meningkatkan kerapatan, memperpendek jalur listrik, dan mendorong evolusi dari IC ke LSI, VLSI, ULSI, hingga Multicore modern.",
+      "Hukum Amdahl: Mengukur batas percepatan Speedup sistem paralel: Speedup = 1 / [(1 - f) + (f / N)]. Ketika N -> ∞, percepatan maksimal mutlak dibatasi oleh bagian sekuensial: Limit Speedup = 1 / (1 - f).",
+      "Keluarga Prosesor ARM Cortex: Cortex-A (Application - smartphone, tablet, >1GHz, dilengkapi MMU untuk full OS), Cortex-R (Real-Time - kontroler deterministik otomotif/ABS/storage, MPU), dan Cortex-M (Microcontroller - IoT hemat daya ekstrim)."
+    ]
+  },
+  {
+    "title": "Modul 3: Gerbang Logika, Aljabar Boolean & Rangkaian Digital",
+    "points": [
+      "Gerbang Universal: NAND dan NOR dapat merealisasikan seluruh fungsi logika dasar (NOT, AND, OR, XOR) tanpa membutuhkan gerbang logika lain sama sekali.",
+      "Hukum De Morgan: ~(A · B) = ~A + ~B (NOT AND = OR antar inversi) dan ~(A + B) = ~A · ~B (NOT OR = AND antar inversi).",
+      "Karnaugh Map (K-Map): Penyederhanaan grafis fungsi Boolean. Sel-sel K-Map diatur menggunakan Gray Code (00, 01, 11, 10) di mana hanya tepat 1 bit yang berubah di antara dua sel bertetangga. Ukuran grouping harus pangkat dua (1, 2, 4, 8, 16).",
+      "Rangkaian Kombinasional: Multiplexer (MUX 2^n-to-1 memilih 1 input dari n pemilih), Decoder (n-to-2^n mengaktifkan 1 jalur output biner), Half Adder (Sum = A ⊕ B, Carry = A · B), dan Full Adder.",
+      "Rangkaian Sekuensial: Mengandung memori (feedback). Flip-flop bersifat edge-triggered (aktif pada transisi clock). JK Flip-Flop mengatasi invalid state SR latch dengan menghasilkan kondisi TOGGLE saat J = 1 dan K = 1."
+    ]
+  },
+  {
+    "title": "Modul 4: Aritmatika Biner, Algoritma Booth & Standar IEEE 754",
+    "points": [
+      "Representasi Two's Complement 8-bit memiliki rentang [-128 s.d. +127]. Nilai negatif diperoleh dengan cara One's Complement (inversi semua bit) lalu ditambah 1.",
+      "Aturan Deteksi Overflow: Overflow HANYA TERJADI jika dua bilangan bertanda sama dijumlahkan dan menghasilkan nilai bertanda sebaliknya (Positif + Positif = Negatif, atau Negatif + Negatif = Positif). Terdeteksi hardware lewat Carry_in(MSB) ⊕ Carry_out(MSB).",
+      "Algoritma Perkalian Booth: Memeriksa pasangan bit [Q0, Q-1]. Jika 10 -> A = A - M; jika 01 -> A = A + M; jika 00 atau 11 -> No-op. Diakhiri dengan Arithmetic Shift Right (ASR) yang mempertahankan bit tanda MSB.",
+      "Standar IEEE 754 Single Precision 32-bit: Terdiri dari 1 bit tanda, 8 bit eksponen (Bias = 127), dan 23 bit fraksi (dengan implicit leading 1). Special values: Infinity (e = 255, f = 0), NaN (e = 255, f ≠ 0), dan Denormalized (e = 0, f ≠ 0)."
+    ]
+  },
+  {
+    "title": "Modul 5: SRAM vs DRAM, Hirarki Memori & Kode Hamming",
+    "points": [
+      "SRAM (Static RAM): Dibangun dari sirkuit flip-flop gerbang logika (~6 transistor/bit), sangat cepat, tidak perlu penyegaran (refresh), harga mahal -> dipakai untuk Cache L1/L2/L3.",
+      "DRAM (Dynamic RAM): Dibangun dari kapasitor mikro dan 1 transistor/bit, muatan listrik bocor sehingga wajib di-refresh berkala, sangat padat dan murah -> dipakai untuk RAM utama (SDRAM, DDR2, DDR3, DDR4).",
+      "Prinsip Locality of Reference: Temporal Locality (data yang sama diakses berulang kali dalam waktu dekat) dan Spatial Locality (data di alamat sekitar memori yang baru diakses kemungkinan besar akan segera dibaca, seperti perulangan elemen array).",
+      "Tipe ROM: Mask ROM (pabrikasi permanen), PROM (write-once via fuse), EPROM (hapus sinar UV), EEPROM (hapus elektrik byte-level), dan Flash Memory (hapus elektrik block-level dengan 1 floating-gate transistor/bit untuk SSD).",
+      "Kode Hamming SEC-DED: Bit paritas diletakkan pada posisi indeks bilangan pangkat dua (posisi 1, 2, 4, 8, 16). Nilai desimal dari sindrom kesalahan (syndrome word) langsung menunjukkan lokasi nomor bit yang rusak untuk dibalikkan."
+    ]
+  },
+  {
+    "title": "Modul 6: Pemetaan Cache, Replacement Policy & Write Policy",
+    "points": [
+      "Direct Mapping: Blok memori j dipetakan ke baris cache i = j mod m. Format alamat: [ Tag | Line Index | Word Offset ]. Sangat cepat dan murah, namun rentan terjadi 'Thrashing' jika dua blok sering berebut line yang sama.",
+      "K-Way Set-Associative Mapping: Membagi cache menjadi v set, di mana tiap set menampung k baris cache (i = j mod v). Format alamat: [ Tag | Set Index | Word Offset ]. Solusi terbaik industri untuk menekan thrashing.",
+      "Replacement Algorithm: LRU (Least Recently Used - mengganti blok yang paling lama tidak diakses), FIFO (First In First Out), LFU (Least Frequently Used), dan Random.",
+      "Write Policy: Write-Through (tulis ke cache dan RAM secara bersamaan, konsisten tetapi lambat) vs Write-Back (tulis ke cache saja, tandai dengan Dirty Bit = 1, baru dituliskan ke RAM saat blok digusur)."
+    ]
+  },
+  {
+    "title": "Modul 7: Disk Magnetik, RAID 0-6 & Superscalar ILP",
+    "points": [
+      "Waktu Akses Hard Disk: T_akses = T_seek + T_rotational_latency + T_transfer. Seek Time (waktu mekanik aktuator menggerakkan head ke silinder/track tujuan) adalah komponen paling lambat (3-10 ms).",
+      "Arsitektur RAID: RAID 0 (striping, throughput tinggi, 0 fault tolerance), RAID 1 (mirroring 100%, kapasitas 50%), RAID 5 (block striping dengan distributed parity round-robin, toleran 1 disk rusak), RAID 6 (dual distributed parity P+Q, toleran 2 disk rusak sekaligus).",
+      "Instruction-Level Parallelism (ILP) & Hazards: RAW (Read-After-Write / True Data Dependency - ketergantungan sejati), WAW (Write-After-Write / Output Dependency), dan WAR (Write-After-Read / Antidependency).",
+      "Superscalar Execution: Menggunakan multiple execution units (IPC > 1). Ketergantungan semu WAR dan WAW dieliminasi total menggunakan teknik Register Renaming (memetakan register arsitektural ke register fisik hardware).",
+      "Reorder Buffer (ROB): Mengelola eksekusi instruksi secara Out-of-Order (di Reservation Station) namun memastikan instruksi di-commit/retire secara In-Order ke register tujuan demi menjaga konsistensi state program.",
+      "Studi Kasus: Intel Pentium 4 (20-stage NetBurst hyper-pipeline, Execution Trace Cache pengganti L1 Instruction Cache untuk menyimpan decoded micro-ops) vs ARM Cortex-A8 (Dual in-order 13-stage integer pipeline, 10-stage NEON SIMD unit)."
+    ]
+  },
+{
+    "title": "Modul 8: Sistem Input/Output (I/O), Interupsi & Direct Memory Access (DMA)",
+    "points": [
+      "Mengapa Butuh Modul I/O: Perangkat periferal tidak dihubungkan langsung ke bus CPU karena perbedaan laju transfer (kecepatan periferal jauh lebih lambat), variasi metode operasi antar periferal, serta perbedaan format dan panjang word.",
+      "5 Fungsi Esensial Modul I/O: Control & Timing (sinkronisasi transfer bus), Processor Communication (command decoding, pertukaran data, pelaporan status Busy/Ready/Error, address recognition), Device Communication, Data Buffering (menyeimbangkan disparitas kecepatan bus dan periferal), serta Deteksi Kesalahan (bit paritas, status offline/paper jam).",
+      "3 Teknik Operasi I/O: (1) Programmed I/O: CPU menunggu dalam loop polling/busy-waiting; terdiri dari Memory-Mapped I/O (ruang alamat tunggal untuk memori dan I/O, instruksi LOAD/STORE standar) vs Isolated I/O (ruang alamat terpisah, instruksi khusus IN/OUT). (2) Interrupt-Driven I/O: CPU melepaskan kendali ke proses lain, modul I/O mengirim interupsi saat data siap (diidentifikasi via Software Poll, Daisy Chain hardware poll, atau Bus Arbitration). (3) Direct Memory Access (DMA): CPU hanya terlibat di awal dan akhir transfer blok data; DMA melakukan Cycle-Stealing (meminjam 1 siklus bus) untuk memindahkan word langsung ke/dari RAM.",
+      "Klasifikasi Perangkat Eksternal: Human Readable (monitor, keyboard, mouse, printer), Machine Readable (sensor, transduser, aktuator), dan Communication (modem, Network Interface Card/NIC)."
+    ]
+  },
+  {
+    "title": "Modul 9: Dukungan Sistem Operasi, Penjadwalan & Memori Virtual",
+    "points": [
+      "Peranan OS sebagai Resource Manager: Mengelola CPU, memori, I/O, dan file. Tiga lapisan antarmuka sistem: ISA (Instruction Set Architecture - batas hardware/software bahasa mesin), ABI (Application Binary Interface - portabilitas biner dan system call), dan API (Application Programming Interface - pustaka fungsi tingkat tinggi).",
+      "Evolusi Sistem Operasi: Early Systems (waktu setup lama, jadwal manual) -> Resident Monitor (batch processing dasar, butuh proteksi memori, timer, privileged instructions, interupsi) -> Multiprogramming (memuat banyak job di RAM; saat Job A menunggu I/O, CPU mengeksekusi Job B, utilitas CPU naik dari ~3% ke >40%) -> Time-Sharing (pembagian quantum time-slice interaktif multi-user via terminal).",
+      "Model 5-State Proses & PCB: State terdiri atas New, Ready, Running, Waiting/Blocked, dan Halted/Exit. Setiap proses dikelola lewat Process Control Block (PCB) yang memuat Process ID, State, Priority, Program Counter (PC), Memory Pointers, Context Data register, dan I/O Status.",
+      "3 Tingkatan Penjadwalan: Long-Term Scheduling (menentukan job yang dimasukkan ke pool proses/mengontrol derajat multiprogramming), Medium-Term Scheduling (fungsi Swapping antara RAM dan disk), dan Short-Term Scheduling / Dispatcher (memutuskan proses Ready yang dialokasikan ke CPU dalam frekuensi milidetik).",
+      "Memori Virtual & Paging: Alamat logis dibagi menjadi [Page Number | Offset] dan diterjemahkan via Page Table ke [Frame Number | Offset] di memori fisik. Demand Paging hanya memuat halaman saat dibutuhkan; jika halaman belum ada di RAM, terjadi Page Fault (interupsi untuk membaca disk). Thrashing (Labrakan) terjadi jika prosesor menghabiskan hampir seluruh waktunya bertukar halaman ke disk daripada menjalankan instruksi.",
+      "Translation Lookaside Buffer (TLB): Cache asosiatif hardware berkecepatan tinggi di MMU untuk menyimpan entri tabel halaman terbaru, mencegah overhead 2x akses memori di setiap instruksi virtual. Manajemen Memori ARM mendukung 16 Domain dengan Access Permission (AP/APX) dan translasi 2-tingkat (Section 1MB, Supersection 16MB, Large Page 64KB, Small Page 4KB)."
+    ]
+  },
+  {
+    "title": "Modul 10: Instruction Set Architecture (ISA): Format Alamat, Operasi & Endian",
+    "points": [
+      "Elemen Instruksi Mesin: Operation Code (Opcode - jenis operasi biner), Source Operand Reference (input), Result Operand Reference (output), dan Next Instruction Reference (alamat instruksi berikutnya, biasanya implisit via PC).",
+      "Format Jumlah Alamat Instruksi: (1) 3-Alamat (OP Y, A, B): Program paling sedikit jumlah instruksinya tetapi format instruksi panjang. (2) 2-Alamat (OP Y, B): Hasil menimpa salah satu operan (Y = Y op B), standar prosesor kontemporer. (3) 1-Alamat (OP B): Menggunakan Akumulator implisit (AC = AC op B). (4) 0-Alamat (OP, misal ADD): Operan implisit di puncak Stack (TOS) via operasi PUSH dan POP.",
+      "Tipe Data & Representasi Operand: Numbers (Integer Two's Complement, Floating Point IEEE 754, Packed Decimal BCD 4-bit per digit), Characters (ASCII/IRA 7-bit + paritas, EBCDIC 8-bit mainframe), Logical Data (operasi bitwise AND untuk masking, OR untuk set bit, XOR untuk toggle, shift logis vs shift aritmatika bertanda).",
+      "Konsep Endianness: Big-Endian (Most Significant Byte / MSB disimpan di alamat memori paling rendah) vs Little-Endian (Least Significant Byte / LSB disimpan di alamat memori paling rendah, seperti arsitektur Intel x86). Arsitektur ARM bersifat Bi-Endian yang dapat diubah secara dinamis melalui status E-bit dengan instruksi SETEND.",
+      "Ekstensi SIMD & Aritmatika Saturasi: Intel MMX memperkenalkan tipe data packed (packed byte, packed word, packed doubleword) dalam register 64/128-bit untuk memproses banyak piksel secara paralel. Aritmatika Saturasi mengunci nilai pada batas maksimum (FFh) atau minimum (00h) saat terjadi overflow/underflow untuk mencegah artefak warna terbalik (wraparound).",
+      "Karakteristik Unik ISA ARM: Predikasi Eksekusi Kondisional (hampir semua instruksi memuat 4-bit condition field: EQ, NE, CS, MI, VS, HI, GE, LT, dll., menghilangkan branch penalty pendek), serta instruksi Branch with Link (BL) yang menyimpan return address langsung di Link Register (R14 / LR) tanpa overhead akses stack memori."
+    ]
+  }
+];
