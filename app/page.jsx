@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import gsap from "gsap";
 import { MATA_KULIAH } from "../data/allCourses";
+import { createOptionOrders, remapOptionReferences } from "../data/quizOptions";
 
 const COURSE_CODE_MAP = {
   pemdas: "PEMDAS",
@@ -31,6 +32,7 @@ export default function Home() {
   const [activeModuleKey, setActiveModuleKey] = useState("ukuran_pemusatan");
   const [currentIndex, setCurrentIndex] = useState(0);
   const [userAnswers, setUserAnswers] = useState({});
+  const [optionOrders, setOptionOrders] = useState(() => new Map());
 
   // GSAP animation refs
   const viewContainerRef = useRef(null);
@@ -47,6 +49,7 @@ export default function Home() {
   const currentModuleQuestions = currentCourse.bankSoal[activeModuleKey] || Object.values(currentCourse.bankSoal)[0] || [];
   const totalQuestions = currentModuleQuestions.length || 1;
   const currentQ = currentModuleQuestions[currentIndex] || currentModuleQuestions[0];
+  const currentOptionOrder = optionOrders.get(currentQ) || currentQ?.options.map((_, index) => index) || [];
 
   // Active module title
   const activeModuleTitle = currentCourse.moduleNames[activeModuleKey] || "Ukuran Pemusatan Data";
@@ -62,6 +65,10 @@ export default function Home() {
 
   // LocalStorage state restore
   useEffect(() => {
+    setOptionOrders(new Map(MATA_KULIAH.flatMap(course =>
+      Object.values(course.bankSoal).flatMap(questions => createOptionOrders(questions))
+    )));
+
     try {
       // Bersihkan seluruh legacy keys dari memori browser
       ["bank_soal_filkom_v3", "bank_soal_filkom_v2", "bank_soal_filkom_v1", "belajar_pemdas_answers"].forEach(k => {
@@ -250,7 +257,7 @@ export default function Home() {
 
   const isAnswered = currentQ ? userAnswers[currentQ.id] !== undefined : false;
   const isCorrect = currentQ ? userAnswers[currentQ.id] === currentQ.correct : false;
-  const parsedExp = currentQ ? parseExplanationSections(currentQ.explanation) : {};
+  const parsedExp = currentQ ? parseExplanationSections(remapOptionReferences(currentQ.explanation, currentOptionOrder)) : {};
 
   // Compute course overall progress
   const getCourseProgress = (course) => {
@@ -1409,7 +1416,7 @@ export default function Home() {
 
                   {/* Options (A, B, C, D, E) */}
                   <div style={{ display: "grid", gap: "0.65rem" }}>
-                    {currentQ?.options.map((opt, optIdx) => {
+                    {currentOptionOrder.map((optIdx, displayIndex) => {
                       let cardBg = "var(--surface-card)";
                       let borderCol = "var(--border)";
                       let textColor = "var(--text)";
@@ -1479,9 +1486,9 @@ export default function Home() {
                             justifyContent: "center",
                             flexShrink: 0
                           }}>
-                            {String.fromCharCode(65 + optIdx)}
+                            {String.fromCharCode(65 + displayIndex)}
                           </span>
-                          <span style={{ flex: 1, lineHeight: 1.45 }}>{opt}</span>
+                          <span style={{ flex: 1, lineHeight: 1.45 }}>{currentQ.options[optIdx]}</span>
                           {showCheck && <span style={{ color: "var(--success)", fontSize: "1.1rem", fontWeight: 800 }}>✓</span>}
                           {showCross && <span style={{ color: "var(--danger)", fontSize: "1.1rem", fontWeight: 800 }}>✕</span>}
                         </button>
@@ -1518,7 +1525,7 @@ export default function Home() {
                         }}>
                           {isCorrect
                             ? "✓ Jawabanmu tepat! Konsep terpahami dengan baik."
-                            : `Jawabanmu belum tepat. Jawaban yang benar adalah ${String.fromCharCode(65 + currentQ.correct)}.`}
+                            : `Jawabanmu belum tepat. Jawaban yang benar adalah ${String.fromCharCode(65 + currentOptionOrder.indexOf(currentQ.correct))}.`}
                         </p>
                       </div>
                     </div>
