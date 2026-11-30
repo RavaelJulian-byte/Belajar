@@ -1,758 +1,4 @@
 export const BANK_SOAL = {
-  "uas": [
-    {
-        "id": "uas_1",
-        "topic": "OOP: Constructor Overloading & Output",
-        "question": "Apa output kode berikut?",
-        "code": "class Mobil {\n  String warna;\n  Mobil() { System.out.println(\"konstruktor tanpa parameter\"); }\n  Mobil(String w) { this.warna = w; System.out.println(\"konstruktor mobil \" + w); }\n  Mobil(int kec) { System.out.println(\"konstruktor mobil berjalan dengan kecepatan \" + kec); }\n}\n// main:\nMobil m1 = new Mobil();\nMobil m2 = new Mobil(\"HIJAU\");\nMobil m3 = new Mobil(100);",
-        "options": [
-            "konstruktor tanpa parameter\nkonstruktor mobil HIJAU\nkonstruktor mobil berjalan dengan kecepatan 100",
-            "konstruktor mobil HIJAU\nkonstruktor mobil berjalan dengan kecepatan 100\nkonstruktor tanpa parameter",
-            "Compile error: constructor not found",
-            "konstruktor tanpa parameter\nkonstruktor mobil berjalan dengan kecepatan 100\nkonstruktor mobil HIJAU",
-            "null\nHIJAU\n100"
-        ],
-        "correct": 0,
-        "explanation": "📌 Constructor overloading: Java memilih konstruktor berdasarkan tipe argumen.\n• new Mobil() → konstruktor tanpa parameter\n• new Mobil(\"HIJAU\") → konstruktor 1 String → mencetak \"konstruktor mobil HIJAU\"\n• new Mobil(100) → konstruktor 1 int → mencetak \"konstruktor mobil berjalan dengan kecepatan 100\"\n\n🎯 Jawaban: Opsi A."
-    },
-    {
-        "id": "uas_2",
-        "topic": "OOP: Variable Shadowing & this keyword",
-        "question": "Apa output kode berikut?",
-        "code": "class Mobil {\n  String warna;\n  Mobil(String warna) {\n    warna = warna; // tanpa this!\n    System.out.println(\"konstruktor mobil \" + warna);\n  }\n  void berhenti() { System.out.println(\"mobil \" + warna + \" berhenti\"); }\n}\n// main:\nMobil m2 = new Mobil(\"HIJAU\");\nm2.berhenti();",
-        "options": [
-            "konstruktor mobil HIJAU\nmobil null berhenti",
-            "konstruktor mobil HIJAU\nmobil HIJAU berhenti",
-            "konstruktor mobil null\nmobil null berhenti",
-            "Compile error",
-            "konstruktor mobil null\nmobil HIJAU berhenti"
-        ],
-        "correct": 0,
-        "explanation": "📌 Variable Shadowing:\n• warna = warna; tanpa this → parameter menimpa dirinya sendiri, field instance warna TIDAK diisi → tetap null.\n• Saat konstruktor dipanggil, parameter warna masih \"HIJAU\" → println mencetak \"konstruktor mobil HIJAU\".\n• Saat berhenti() dipanggil, this.warna == null → \"mobil null berhenti\".\n\n🎯 Gunakan this.warna = warna; agar benar.\n🎯 Jawaban: Opsi A."
-    },
-    {
-        "id": "uas_3",
-        "topic": "OOP: Instance vs Static Variable (non-static)",
-        "question": "Apa output kode berikut?",
-        "code": "class Lingkaran {\n  private int jari2;\n  private int total = 0;\n  Lingkaran(int r) { jari2 = r; total++; }\n  void cetak() { System.out.print(jari2 + \" \"); System.out.print(total + \" \"); }\n}\n// main:\nLingkaran c1 = new Lingkaran(5);\nLingkaran c2 = new Lingkaran(10);\nc1.cetak();\nc2.cetak();",
-        "options": [
-            "5 1 10 1",
-            "5 2 10 2",
-            "10 2 10 2",
-            "5 1 10 2",
-            "5 0 10 0"
-        ],
-        "correct": 0,
-        "explanation": "📌 Instance variable: total dideklarasikan tanpa static.\n• c1 punya total sendiri: c1.total = 0 + 1 = 1\n• c2 punya total sendiri: c2.total = 0 + 1 = 1\n• c1.cetak() → \"5 1 \"\n• c2.cetak() → \"10 1 \"\n\n🎯 Jawaban: 5 1 10 1 (Opsi A)."
-    },
-    {
-        "id": "uas_4",
-        "topic": "OOP: Static Variable (shared counter)",
-        "question": "Apa output kode berikut?",
-        "code": "class Lingkaran {\n  private int jari2;\n  private static int total = 0;\n  Lingkaran(int r) { jari2 = r; total++; }\n  void cetak() { System.out.print(jari2 + \" \"); System.out.print(total + \" \"); }\n}\n// main:\nLingkaran c1 = new Lingkaran(5);\nLingkaran c2 = new Lingkaran(10);\nc1.cetak();\nc2.cetak();",
-        "options": [
-            "5 2 10 2",
-            "5 1 10 1",
-            "5 1 10 2",
-            "10 2 10 2",
-            "Compile error"
-        ],
-        "correct": 0,
-        "explanation": "📌 Static variable dibagi antar semua objek:\n• c1 dibuat → total naik dari 0 ke 1\n• c2 dibuat → total naik dari 1 ke 2\n• c1.cetak() → jari2=5, total=2 → \"5 2 \"\n• c2.cetak() → jari2=10, total=2 → \"10 2 \"\n\n🎯 Jawaban: 5 2 10 2 (Opsi A)."
-    },
-    {
-        "id": "uas_5",
-        "topic": "OOP: Static Field & Static Jari (all static)",
-        "question": "Apa output kode berikut?",
-        "code": "class Lingkaran {\n  private static int jari2;\n  private static int total = 0;\n  Lingkaran(int r) { jari2 = r; total++; }\n  void cetak() { System.out.print(jari2 + \" \"); System.out.print(total + \" \"); }\n}\n// main:\nLingkaran c1 = new Lingkaran(5);\nLingkaran c2 = new Lingkaran(10);\nc1.cetak();\nc2.cetak();",
-        "options": [
-            "10 2 10 2",
-            "5 1 10 1",
-            "5 2 10 2",
-            "5 1 10 2",
-            "10 1 10 2"
-        ],
-        "correct": 0,
-        "explanation": "📌 Jika jari2 juga static:\n• c1 dibuat(5): jari2=5, total=1\n• c2 dibuat(10): jari2=10 (menimpa 5!), total=2\n• c1.cetak() → jari2=10 (shared!), total=2 → \"10 2 \"\n• c2.cetak() → jari2=10, total=2 → \"10 2 \"\n\n🎯 Jawaban: 10 2 10 2 (Opsi A)."
-    },
-    {
-        "id": "uas_6",
-        "topic": "Constructor: Sintaks Instansiasi yang Benar",
-        "question": "Mana deklarasi yang benar untuk membuat objek dari kelas Kotak?",
-        "code": "// Kelas Kotak tidak memiliki konstruktor eksplisit\nclass Kotak {\n  double sisi;\n}",
-        "options": [
-            "Kotak obj = new Kotak();",
-            "Kotak obj = new Kotak;",
-            "new Kotak obj = Kotak();",
-            "Kotak obj;",
-            "Kotak obj = Kotak.new();"
-        ],
-        "correct": 0,
-        "explanation": "📌 Sintaks instansiasi:\nTipeKelas namaVar = new TipeKelas();\n• \"Kotak obj\" → mendeklarasikan variabel referensi bertipe Kotak\n• \"new Kotak()\" → mengalokasikan memori dan memanggil default constructor\nJika tidak ada konstruktor eksplisit, compiler otomatis membuat default constructor kosong.\n\n🎯 Jawaban: Kotak obj = new Kotak(); (Opsi A)."
-    },
-    {
-        "id": "uas_7",
-        "topic": "Constructor: Instansiasi dengan Parameter",
-        "question": "Mana pemanggilan konstruktor yang benar untuk PersegiPanjang(double panjang, double lebar)?",
-        "code": "class PersegiPanjang {\n  double p, l;\n  PersegiPanjang(double panjang, double lebar) {\n    this.p = panjang; this.l = lebar;\n  }\n}",
-        "options": [
-            "PersegiPanjang pp = new PersegiPanjang(10.5, 6);",
-            "PersegiPanjang pp = new PersegiPanjang();",
-            "PersegiPanjang pp = PersegiPanjang(10.5, 6);",
-            "PersegiPanjang pp = new PersegiPanjang(10.5);",
-            "PersegiPanjang(10.5, 6) pp = new PersegiPanjang();"
-        ],
-        "correct": 0,
-        "explanation": "📌 Konstruktor PersegiPanjang(double, double) butuh 2 argumen double:\n• new PersegiPanjang(10.5, 6) → valid: 10.5 (double) dan 6 (int widened ke double)\n• Opsi B: 0 argumen → compile error (no default constructor)\n• Opsi C: tanpa new → tidak valid\n• Opsi D: 1 argumen → compile error\n\n🎯 Jawaban: Opsi A."
-    },
-    {
-        "id": "uas_8",
-        "topic": "Constructor Overloading: Signature yang Tidak Valid",
-        "question": "Pasangan overloading konstruktor mana yang TIDAK VALID (menyebabkan compile error)?",
-        "code": "class Demo {\n  // Pilih pasangan yang salah:\n}",
-        "options": [
-            "public Demo(int a) {} dan public Demo(int b) {}",
-            "public Demo() {} dan public Demo(int a, int b) {}",
-            "public Demo(double a) {} dan public Demo(int b) {}",
-            "public Demo() {} dan public Demo(int a) {}",
-            "public Demo(double a) {} dan public Demo(float b) {}"
-        ],
-        "correct": 0,
-        "explanation": "📌 Overloading sah jika signature berbeda berdasarkan:\n1. Jumlah parameter\n2. Tipe data parameter\n3. Urutan tipe data parameter\n\n• Demo(int a) dan Demo(int b): nama parameter TIDAK mempengaruhi signature; keduanya sama-sama Demo(int) → COMPILE ERROR (duplicate method).\n• Opsi B, C, D, E: berbeda tipe atau jumlah → valid.\n\n🎯 Jawaban: Opsi A."
-    },
-    {
-        "id": "uas_9",
-        "topic": "Enkapsulasi: Access Modifier & Private",
-        "question": "Mana pernyataan yang BENAR tentang enkapsulasi?",
-        "code": "class Student {\n  public int id;\n  protected String name;\n  private double gpa;\n}",
-        "options": [
-            "Atribut id dan name harus diubah menjadi private untuk enkapsulasi penuh",
-            "Enkapsulasi mewajibkan semua method menjadi private",
-            "Field gpa sudah benar; id dan name tidak perlu diubah",
-            "Access modifier public pada id adalah praktek enkapsulasi yang baik",
-            "Enkapsulasi tidak berlaku untuk tipe data primitif"
-        ],
-        "correct": 0,
-        "explanation": "📌 Enkapsulasi = data hiding:\n• Semua atribut (field) sebaiknya private agar tidak dapat diakses langsung dari luar kelas.\n• Akses dikontrol melalui method public getter dan setter.\n• id (public) dan name (protected) melanggar prinsip enkapsulasi.\n• Method justru harus public (getter/setter) agar dapat diakses.\n\n🎯 Jawaban: Opsi A."
-    },
-    {
-        "id": "uas_10",
-        "topic": "Enkapsulasi: Getter & Setter yang Salah",
-        "question": "Pernyataan mana yang SALAH tentang getter dan setter?",
-        "code": "class Produk {\n  private String nama;\n  private int harga;\n  // getter & setter ...\n}",
-        "options": [
-            "Method set biasanya visibility modifier-nya private",
-            "Method set dapat memvalidasi data sebelum mengisi atribut",
-            "Method get biasanya mengembalikan nilai atribut (return value)",
-            "Method get biasanya menggunakan visibility public",
-            "Method set biasanya tidak memiliki nilai balik (void)"
-        ],
-        "correct": 0,
-        "explanation": "📌 Konvensi getter/setter:\n• setter HARUS public agar dapat dipanggil dari luar kelas → pernyataan \"set biasanya private\" adalah SALAH.\n• setter memang dapat memvalidasi data (benar).\n• getter mengembalikan nilai (benar).\n• getter public (benar).\n• setter void (benar).\n\n🎯 Jawaban: Opsi A."
-    },
-    {
-        "id": "uas_11",
-        "topic": "Static: Keyword untuk Shared Variable",
-        "question": "Keyword apa yang digunakan agar variabel memberikan nilai yang sama saat diakses oleh semua objek dari kelas tersebut?",
-        "code": "class Counter {\n  /*keyword*/ int hitungan = 0;\n  void tambah() { hitungan++; }\n}",
-        "options": [
-            "static",
-            "final",
-            "private",
-            "public",
-            "void"
-        ],
-        "correct": 0,
-        "explanation": "📌 Static variable:\n• Melekat pada kelas, bukan pada instance objek.\n• Semua objek berbagi satu salinan yang sama.\n• Contoh: Counter.hitungan atau c1.hitungan mengakses data yang sama.\n• final: nilai konstan (read-only), bukan shared.\n\n🎯 Jawaban: static (Opsi A)."
-    },
-    {
-        "id": "uas_12",
-        "topic": "Static: Keyword untuk Read-Only / Konstanta",
-        "question": "Keyword apa yang membuat variabel hanya dapat dibaca (read-only) oleh semua objek?",
-        "code": "class Lingkaran {\n  /*keyword*/ double PI = 3.14;\n}",
-        "options": [
-            "final",
-            "static",
-            "private",
-            "const",
-            "readonly"
-        ],
-        "correct": 0,
-        "explanation": "📌 final:\n• Nilai variabel final tidak bisa diubah setelah diinisialisasi.\n• const tidak ada di Java (itu keyword reserved tapi tidak digunakan).\n• static membuat variabel dibagi bersama, tapi nilainya bisa diubah.\n• Kombinasi static final umum untuk konstanta kelas: static final double PI = 3.14;\n\n🎯 Jawaban: final (Opsi A)."
-    },
-    {
-        "id": "uas_13",
-        "topic": "Static: Method Static vs Non-Static",
-        "question": "Apa output kode berikut?",
-        "code": "class MathUtil {\n  static int kuadrat(int x) { return x * x; }\n  int kubik(int x) { return x * x * x; }\n}\n// main:\nSystem.out.println(MathUtil.kuadrat(4));\nMathUtil m = new MathUtil();\nSystem.out.println(m.kubik(3));",
-        "options": [
-            "16\n27",
-            "16\n9",
-            "Compile error: cannot call static method on class",
-            "4\n27",
-            "Compile error: kubik is not static"
-        ],
-        "correct": 0,
-        "explanation": "📌 Static method:\n• Dipanggil via NamaKelas.method() TANPA perlu objek.\n• MathUtil.kuadrat(4) = 4*4 = 16\n• Non-static method: perlu objek → m.kubik(3) = 3*3*3 = 27\n\n🎯 Jawaban: 16\\n27 (Opsi A)."
-    },
-    {
-        "id": "uas_14",
-        "topic": "Static: Akses Non-Static dari Static Context",
-        "question": "Kode berikut menyebabkan error. Apa jenis error-nya?",
-        "code": "class Demo {\n  int nilai = 10;\n  static void tampilkan() {\n    System.out.println(nilai); // masalah?\n  }\n}",
-        "options": [
-            "Compile error: cannot make a static reference to the non-static field nilai",
-            "Runtime error: NullPointerException",
-            "Output: 10",
-            "Compile error: method tampilkan must be non-static",
-            "Compile error: nilai belum diinisialisasi"
-        ],
-        "correct": 0,
-        "explanation": "📌 Static context:\n• Method static tampilkan() dipanggil sebelum ada objek.\n• nilai adalah instance variable (non-static) → terkait dengan objek tertentu.\n• Mengakses nilai dari static method tanpa objek = COMPILE ERROR.\n• Solusi: buat objek dulu (Demo d = new Demo();) atau jadikan nilai static.\n\n🎯 Jawaban: Opsi A."
-    },
-    {
-        "id": "uas_15",
-        "topic": "Rekursi: Tracing Faktorial",
-        "question": "Berapa nilai yang dicetak?",
-        "code": "static int faktorial(int n) {\n  if (n == 0) return 1;\n  return n * faktorial(n - 1);\n}\n// main:\nSystem.out.println(faktorial(5));",
-        "options": [
-            "120",
-            "24",
-            "60",
-            "5",
-            "Stack overflow error"
-        ],
-        "correct": 0,
-        "explanation": "📌 Tracing faktorial(5):\n• faktorial(5) = 5 × faktorial(4)\n• faktorial(4) = 4 × faktorial(3)\n• faktorial(3) = 3 × faktorial(2)\n• faktorial(2) = 2 × faktorial(1)\n• faktorial(1) = 1 × faktorial(0)\n• faktorial(0) = 1 (base case)\nMengembalikan: 1×1×2×3×4×5 = 120\n\n🎯 Jawaban: 120 (Opsi A)."
-    },
-    {
-        "id": "uas_16",
-        "topic": "Rekursi: Tracing Fibonacci",
-        "question": "Berapa nilai yang dicetak?",
-        "code": "static int fib(int n) {\n  if (n == 0) return 0;\n  if (n == 1) return 1;\n  return fib(n - 1) + fib(n - 2);\n}\n// main:\nSystem.out.println(fib(6));",
-        "options": [
-            "8",
-            "13",
-            "5",
-            "21",
-            "6"
-        ],
-        "correct": 0,
-        "explanation": "📌 Deret Fibonacci: 0,1,1,2,3,5,8,13,...\n• fib(0)=0, fib(1)=1, fib(2)=1, fib(3)=2, fib(4)=3, fib(5)=5, fib(6)=8\n• Tracing: fib(6) = fib(5)+fib(4) = 5+3 = 8\n\n🎯 Jawaban: 8 (Opsi A)."
-    },
-    {
-        "id": "uas_17",
-        "topic": "Rekursi: Identifikasi Metode Rekursif",
-        "question": "Mana dari pilihan berikut yang paling tepat mendeskripsikan kode ini?",
-        "code": "static int hitung(int n) {\n  if (n <= 0) return 0;\n  return n + hitung(n - 1);\n}",
-        "options": [
-            "recursive method yang menghitung jumlah 1+2+...+n",
-            "iterative method dengan for loop",
-            "static method yang error karena tidak ada base case",
-            "method yang selalu return 0",
-            "method overloading"
-        ],
-        "correct": 0,
-        "explanation": "📌 Ciri rekursi:\n• Method hitung memanggil dirinya sendiri (hitung(n-1)) → recursive method.\n• Base case: n <= 0 → return 0 (mencegah infinite recursion).\n• Efek: hitung(3) = 3 + hitung(2) = 3 + 2 + hitung(1) = 3+2+1+hitung(0) = 6.\n• Menghitung jumlah 1+2+...+n.\n\n🎯 Jawaban: Opsi A."
-    },
-    {
-        "id": "uas_18",
-        "topic": "Rekursi: Stack Overflow",
-        "question": "Apa yang terjadi saat kode ini dieksekusi?",
-        "code": "static int tanpaBaseCase(int n) {\n  return n + tanpaBaseCase(n - 1);\n}\n// main:\nSystem.out.println(tanpaBaseCase(5));",
-        "options": [
-            "StackOverflowError saat runtime",
-            "Output: 15",
-            "Compile error: missing return statement",
-            "Output: 5",
-            "Output: 0"
-        ],
-        "correct": 0,
-        "explanation": "📌 Rekursi tanpa base case:\n• tanpaBaseCase(5) → tanpaBaseCase(4) → ... → tanpaBaseCase(-∞)\n• Tidak ada kondisi penghenti → terus memanggil diri sendiri.\n• Stack frame terus menumpuk hingga memori stack habis.\n• Runtime error: java.lang.StackOverflowError\n\n🎯 Jawaban: StackOverflowError (Opsi A)."
-    },
-    {
-        "id": "uas_19",
-        "topic": "Method: Pass-by-Value Primitif",
-        "question": "Apa output kode berikut?",
-        "code": "static void tambah(int x) {\n  x = x + 10;\n}\n// main:\nint a = 5;\ntambah(a);\nSystem.out.println(a);",
-        "options": [
-            "5",
-            "15",
-            "10",
-            "Compile error",
-            "0"
-        ],
-        "correct": 0,
-        "explanation": "📌 Pass-by-value untuk tipe primitif:\n• a = 5 dipass ke tambah(int x) → x adalah SALINAN dari a.\n• x = x + 10 → x menjadi 15, tapi SALINAN, bukan a asli.\n• Nilai a di pemanggil tetap 5.\n\n🎯 Jawaban: 5 (Opsi A)."
-    },
-    {
-        "id": "uas_20",
-        "topic": "Method: Pass-by-Reference Array",
-        "question": "Apa output kode berikut?",
-        "code": "static void ubah(int[] arr) {\n  arr[0] = 99;\n}\n// main:\nint[] data = {1, 2, 3};\nubah(data);\nSystem.out.println(data[0]);",
-        "options": [
-            "99",
-            "1",
-            "Compile error",
-            "0",
-            "3"
-        ],
-        "correct": 0,
-        "explanation": "📌 Array adalah referensi:\n• data adalah variabel referensi yang menunjuk ke array {1,2,3} di heap.\n• ubah(data) → arr dan data menunjuk ke array YANG SAMA di heap.\n• arr[0] = 99 → mengubah elemen pertama array yang sama.\n• data[0] setelah pemanggilan = 99.\n\n🎯 Jawaban: 99 (Opsi A)."
-    },
-    {
-        "id": "uas_21",
-        "topic": "Method: Method Overloading",
-        "question": "Apa output kode berikut?",
-        "code": "static void cetak(int x) { System.out.println(\"int: \" + x); }\nstatic void cetak(double x) { System.out.println(\"double: \" + x); }\nstatic void cetak(String x) { System.out.println(\"String: \" + x); }\n// main:\ncetak(5);\ncetak(3.14);\ncetak(\"halo\");",
-        "options": [
-            "int: 5\ndouble: 3.14\nString: halo",
-            "String: 5\nString: 3.14\nString: halo",
-            "Compile error: duplicate method",
-            "int: 5\nint: 3\nString: halo",
-            "double: 5.0\ndouble: 3.14\nString: halo"
-        ],
-        "correct": 0,
-        "explanation": "📌 Method Overloading:\n• Java memilih versi method berdasarkan tipe argumen saat kompilasi.\n• cetak(5) → cetak(int x) → \"int: 5\"\n• cetak(3.14) → cetak(double x) → \"double: 3.14\"\n• cetak(\"halo\") → cetak(String x) → \"String: halo\"\n\n🎯 Jawaban: Opsi A."
-    },
-    {
-        "id": "uas_22",
-        "topic": "OOP: Access Modifier Default",
-        "question": "Atribut dengan access modifier default (tanpa keyword) dapat diakses oleh...",
-        "code": "class Produk {\n  int harga; // default access modifier\n}",
-        "options": [
-            "kelas lain yang berada dalam package yang sama",
-            "hanya kelas Produk sendiri",
-            "semua kelas di manapun",
-            "kelas Produk dan semua subclass-nya",
-            "tidak bisa diakses sama sekali"
-        ],
-        "correct": 0,
-        "explanation": "📌 Access Modifier Default (package-private):\n• private: hanya kelas sendiri\n• default: kelas sendiri + kelas dalam package yang sama\n• protected: kelas sendiri + package + subclass\n• public: semua kelas\n\n🎯 Jawaban: Opsi A."
-    },
-    {
-        "id": "uas_23",
-        "topic": "OOP: NullPointerException",
-        "question": "Apa yang terjadi saat kode berikut dieksekusi?",
-        "code": "class Mahasiswa {\n  String nama;\n  void sapa() { System.out.println(\"Halo, \" + nama); }\n}\n// main:\nMahasiswa m = null;\nm.sapa();",
-        "options": [
-            "NullPointerException saat runtime",
-            "Output: Halo, null",
-            "Compile error: m belum diinisialisasi",
-            "Output: Halo,",
-            "StackOverflowError"
-        ],
-        "correct": 0,
-        "explanation": "📌 NullPointerException:\n• Mahasiswa m = null → m tidak menunjuk ke objek manapun.\n• m.sapa() → mencoba memanggil method pada referensi null.\n• Runtime error: java.lang.NullPointerException\n• Harus m = new Mahasiswa(); dulu sebelum memanggil method.\n\n🎯 Jawaban: Opsi A."
-    },
-    {
-        "id": "uas_24",
-        "topic": "OOP: Constructor Default & Eksplisit",
-        "question": "Apa yang terjadi pada kode berikut?",
-        "code": "class Kucing {\n  String nama;\n  Kucing(String n) { this.nama = n; }\n}\n// main:\nKucing k = new Kucing();",
-        "options": [
-            "Compile error: constructor Kucing() tidak ditemukan",
-            "Output: null",
-            "Runtime error: NullPointerException",
-            "Berhasil membuat objek dengan nama = null",
-            "Compile error: nama tidak diinisialisasi"
-        ],
-        "correct": 0,
-        "explanation": "📌 Default Constructor:\n• Jika programmer menulis setidaknya SATU konstruktor eksplisit, compiler TIDAK membuat default constructor.\n• Kucing(String n) sudah ditulis → Kucing() tidak ada.\n• new Kucing() → COMPILE ERROR: no suitable constructor found.\n\n🎯 Jawaban: Opsi A."
-    },
-    {
-        "id": "uas_25",
-        "topic": "OOP: this() Constructor Chaining",
-        "question": "Apa output kode berikut?",
-        "code": "class Box {\n  int w, h;\n  Box() { this(1, 1); System.out.println(\"default box\"); }\n  Box(int w, int h) { this.w = w; this.h = h; System.out.println(\"box \" + w + \"x\" + h); }\n}\n// main:\nBox b = new Box();",
-        "options": [
-            "box 1x1\ndefault box",
-            "default box\nbox 1x1",
-            "box 1x1",
-            "default box",
-            "Compile error: recursive constructor call"
-        ],
-        "correct": 0,
-        "explanation": "📌 Constructor Chaining dengan this(...):\n• new Box() → masuk Box()\n• this(1,1) HARUS jadi baris pertama → memanggil Box(int,int) dulu\n• Box(int,int) mencetak \"box 1x1\"\n• Kembali ke Box() → mencetak \"default box\"\n\n🎯 Jawaban: box 1x1 → default box (Opsi A)."
-    },
-    {
-        "id": "uas_26",
-        "topic": "Static: main Method",
-        "question": "Mengapa method main di Java harus dideklarasikan sebagai static?",
-        "code": "public class Program {\n  public static void main(String[] args) {\n    // titik masuk program\n  }\n}",
-        "options": [
-            "Karena main dipanggil oleh JVM sebelum ada objek yang dibuat",
-            "Karena main harus dapat mengembalikan nilai",
-            "Karena main hanya bisa diakses dalam package yang sama",
-            "Karena static mencegah override method main",
-            "Karena main tidak memiliki parameter"
-        ],
-        "correct": 0,
-        "explanation": "📌 Alasan main static:\n• JVM memulai eksekusi program dengan memanggil main() SEBELUM ada objek yang dibuat.\n• Tanpa instance, hanya method static yang bisa dipanggil langsung via kelas.\n• Jika main tidak static, JVM harus buat objek dulu → tapi siapa yang membuatnya?\n\n🎯 Jawaban: Opsi A."
-    },
-    {
-        "id": "uas_27",
-        "topic": "Enkapsulasi: Private Constructor",
-        "question": "Apa efek dari constructor yang dideklarasikan private?",
-        "code": "class Singleton {\n  private static Singleton instance = null;\n  private Singleton() { }\n  public static Singleton getInstance() {\n    if (instance == null) instance = new Singleton();\n    return instance;\n  }\n}",
-        "options": [
-            "Mencegah instansiasi objek dari kelas lain (hanya bisa dibuat dari dalam kelas)",
-            "Membuat kelas tidak dapat diwariskan",
-            "Menyebabkan compile error karena constructor tidak boleh private",
-            "Membuat constructor dapat diakses dari semua kelas",
-            "Membuat objek hanya bisa dibuat satu kali dari mana saja"
-        ],
-        "correct": 0,
-        "explanation": "📌 Private Constructor:\n• Mencegah kode luar kelas menginstansiasi objek dengan new Singleton().\n• Ini pola Singleton: hanya satu objek yang dapat dibuat, dikontrol lewat static method.\n• Tidak ada larangan teknis constructor private.\n\n🎯 Jawaban: Opsi A."
-    },
-    {
-        "id": "uas_28",
-        "topic": "OOP: instanceof Operator",
-        "question": "Apa output kode berikut?",
-        "code": "class Hewan { }\nclass Kucing extends Hewan { }\n// main:\nKucing k = new Kucing();\nSystem.out.println(k instanceof Kucing);\nSystem.out.println(k instanceof Hewan);",
-        "options": [
-            "true\ntrue",
-            "true\nfalse",
-            "false\ntrue",
-            "false\nfalse",
-            "Compile error"
-        ],
-        "correct": 0,
-        "explanation": "📌 instanceof:\n• k instanceof Kucing → k adalah objek Kucing → true\n• k instanceof Hewan → Kucing extends Hewan, jadi Kucing IS-A Hewan → true\n• instanceof memeriksa rantai pewarisan (inheritance hierarchy).\n\n🎯 Jawaban: true\\ntrue (Opsi A)."
-    },
-    {
-        "id": "uas_29",
-        "topic": "Rekursi: Jumlah Panggilan",
-        "question": "Berapa kali method pangkat dipanggil (termasuk pemanggilan pertama)?",
-        "code": "static int pangkat(int base, int exp) {\n  if (exp == 0) return 1;\n  return base * pangkat(base, exp - 1);\n}\n// main:\nSystem.out.println(pangkat(2, 4));",
-        "options": [
-            "5",
-            "4",
-            "16",
-            "2",
-            "8"
-        ],
-        "correct": 0,
-        "explanation": "📌 Tracing pangkat(2,4):\n1. pangkat(2,4) → 2 × pangkat(2,3)\n2. pangkat(2,3) → 2 × pangkat(2,2)\n3. pangkat(2,2) → 2 × pangkat(2,1)\n4. pangkat(2,1) → 2 × pangkat(2,0)\n5. pangkat(2,0) → return 1 (base case)\n\nTotal pemanggilan: 5 kali (exp+1 = 4+1 = 5)\nHasil: 2×2×2×2×1 = 16\n\n🎯 Jawaban: 5 (Opsi A)."
-    },
-    {
-        "id": "uas_30",
-        "topic": "Method: Return Value & Expression",
-        "question": "Apa output kode berikut?",
-        "code": "static int max(int a, int b) {\n  return (a > b) ? a : b;\n}\n// main:\nint hasil = max(3, 7) + max(10, 4);\nSystem.out.println(hasil);",
-        "options": [
-            "17",
-            "14",
-            "21",
-            "10",
-            "7"
-        ],
-        "correct": 0,
-        "explanation": "📌 Method sebagai ekspresi:\n• max(3, 7) → 3 > 7 false → return 7\n• max(10, 4) → 10 > 4 true → return 10\n• hasil = 7 + 10 = 17\n\n🎯 Jawaban: 17 (Opsi A)."
-    },
-    {
-        "id": "uas_31",
-        "topic": "OOP: Perbedaan Prosedural vs OOP",
-        "question": "Mana pernyataan yang PALING TEPAT membedakan paradigma prosedural dan OOP?",
-        "code": "// Prosedural:\nvoid tambahSaldo(double[] rekening, double jumlah) { rekening[0] += jumlah; }\n// OOP:\nclass Rekening { private double saldo; void tambah(double jml) { saldo += jml; } }",
-        "options": [
-            "OOP menyatukan data dan perilaku dalam satu unit (objek), prosedural memisahkannya",
-            "OOP lebih cepat dieksekusi daripada prosedural",
-            "Prosedural tidak dapat menggunakan array, OOP bisa",
-            "OOP tidak memiliki fungsi, hanya method",
-            "Prosedural lebih modern daripada OOP"
-        ],
-        "correct": 0,
-        "explanation": "📌 Prosedural vs OOP:\n• Prosedural: data (variabel) dan proses (fungsi) terpisah. Fungsi menerima data sebagai parameter.\n• OOP: data (atribut) dan perilaku (method) digabung dalam objek. Fokus pada \"apa saja objeknya?\"\n• Contoh: rekening.tambah(100) vs tambahSaldo(rekening, 100)\n\n🎯 Jawaban: Opsi A."
-    },
-    {
-        "id": "uas_32",
-        "topic": "Constructor: Initializer Block",
-        "question": "Apa output kode berikut?",
-        "code": "class Demo {\n  int x;\n  { x = 5; System.out.println(\"initializer: \" + x); }\n  Demo() { System.out.println(\"constructor: \" + x); }\n}\n// main:\nDemo d = new Demo();",
-        "options": [
-            "initializer: 5\nconstructor: 5",
-            "constructor: 5\ninitializer: 5",
-            "constructor: 0\ninitializer: 5",
-            "initializer: 0\nconstructor: 5",
-            "Compile error"
-        ],
-        "correct": 0,
-        "explanation": "📌 Initializer Block:\n• Blok { } tanpa nama di dalam kelas = instance initializer.\n• Dijalankan SEBELUM konstruktor setiap kali objek dibuat.\n• Urutan: initializer block → constructor\n• x = 5 di initializer → println \"initializer: 5\"\n• Lalu constructor → println \"constructor: 5\"\n\n🎯 Jawaban: Opsi A."
-    },
-    {
-        "id": "uas_33",
-        "topic": "Static: Akses Static dari Instance",
-        "question": "Apa output kode berikut?",
-        "code": "class Hitung {\n  static int total = 0;\n  Hitung() { total++; }\n}\n// main:\nHitung h1 = new Hitung();\nHitung h2 = new Hitung();\nHitung h3 = new Hitung();\nSystem.out.println(Hitung.total);",
-        "options": [
-            "3",
-            "1",
-            "0",
-            "2",
-            "Compile error: cannot access static via instance"
-        ],
-        "correct": 0,
-        "explanation": "📌 Static counter:\n• total adalah static → dibagi semua objek.\n• h1 dibuat → total++ → total = 1\n• h2 dibuat → total++ → total = 2\n• h3 dibuat → total++ → total = 3\n• Hitung.total → 3\n\n🎯 Jawaban: 3 (Opsi A)."
-    },
-    {
-        "id": "uas_34",
-        "topic": "Method: Multiple Return Statements",
-        "question": "Apa output kode berikut?",
-        "code": "static String grade(int nilai) {\n  if (nilai >= 90) return \"A\";\n  if (nilai >= 80) return \"B\";\n  if (nilai >= 70) return \"C\";\n  return \"D\";\n}\n// main:\nSystem.out.println(grade(85));\nSystem.out.println(grade(65));",
-        "options": [
-            "B\nD",
-            "B\nC",
-            "A\nD",
-            "C\nD",
-            "Compile error: multiple return statements"
-        ],
-        "correct": 0,
-        "explanation": "📌 Multiple return:\n• Java mengizinkan lebih dari satu return dalam satu method (legal).\n• grade(85): 85 >= 90? No. 85 >= 80? Yes → return \"B\"\n• grade(65): 65 >= 90? No. 65 >= 80? No. 65 >= 70? No → return \"D\"\n\n🎯 Jawaban: B\\nD (Opsi A)."
-    },
-    {
-        "id": "uas_35",
-        "topic": "Rekursi vs Iterasi: Perbandingan",
-        "question": "Mana pernyataan yang BENAR tentang perbedaan rekursi dan iterasi?",
-        "code": "// Rekursi:\nstatic int sumRec(int n) { return n<=0 ? 0 : n + sumRec(n-1); }\n// Iterasi:\nstatic int sumIter(int n) { int s=0; for(int i=1;i<=n;i++) s+=i; return s; }",
-        "options": [
-            "Rekursi menggunakan lebih banyak memori (stack frame) dibanding iterasi",
-            "Rekursi selalu lebih cepat dari iterasi",
-            "Iterasi tidak dapat menggantikan rekursi",
-            "Rekursi tidak membutuhkan base case",
-            "Iterasi menggunakan call stack yang lebih banyak"
-        ],
-        "correct": 0,
-        "explanation": "📌 Rekursi vs Iterasi:\n• Rekursi: tiap pemanggilan membuat stack frame baru → lebih boros memori.\n• Iterasi: menggunakan loop dengan variabel tunggal → hemat memori.\n• Rekursi digunakan saat logika lebih jelas atau masalah secara alami rekursif.\n• Tanpa base case → StackOverflowError.\n\n🎯 Jawaban: Opsi A."
-    },
-    {
-        "id": "uas_36",
-        "topic": "OOP: Tracing Objek & Atribut",
-        "question": "Apa output kode berikut?",
-        "code": "class Mahasiswa {\n  String nama;\n  int nilai;\n  Mahasiswa(String n, int v) { nama = n; nilai = v; }\n  void tampil() { System.out.println(nama + \": \" + nilai); }\n}\n// main:\nMahasiswa m1 = new Mahasiswa(\"Budi\", 80);\nMahasiswa m2 = new Mahasiswa(\"Sari\", 90);\nm1.nilai = m2.nilai;\nm1.tampil();",
-        "options": [
-            "Budi: 90",
-            "Budi: 80",
-            "Sari: 90",
-            "Budi: 0",
-            "Compile error"
-        ],
-        "correct": 0,
-        "explanation": "📌 Tracing atribut:\n• m1 = Mahasiswa(\"Budi\", 80) → m1.nama=\"Budi\", m1.nilai=80\n• m2 = Mahasiswa(\"Sari\", 90) → m2.nilai=90\n• m1.nilai = m2.nilai → m1.nilai = 90 (nilai m2 disalin ke m1)\n• m1.tampil() → \"Budi: 90\"\n\n🎯 Jawaban: Opsi A."
-    },
-    {
-        "id": "uas_37",
-        "topic": "Method: Void vs Return",
-        "question": "Mana pernyataan yang BENAR tentang kode berikut?",
-        "code": "static void prosedur(int x) { x *= 2; return; }\nstatic int fungsi(int x) { return x * 2; }\n// main:\nint a = 5;\nprosedur(a);\nSystem.out.println(a);\nSystem.out.println(fungsi(a));",
-        "options": [
-            "5\n10",
-            "10\n10",
-            "5\n5",
-            "10\n5",
-            "Compile error: return; not allowed in void method"
-        ],
-        "correct": 0,
-        "explanation": "📌 Void vs Return:\n• prosedur(a): x adalah salinan, x*=2 tidak mempengaruhi a. a tetap 5.\n• fungsi(a): mengembalikan nilai 5*2=10, tidak mengubah a.\n• return; dalam void method adalah LEGAL (keluar awal dari method).\n• Output: a=5, fungsi(5)=10 → \"5\\n10\"\n\n🎯 Jawaban: Opsi A."
-    },
-    {
-        "id": "uas_38",
-        "topic": "OOP: UML Class Diagram",
-        "question": "Mana deklarasi kelas Java yang sesuai dengan notasi UML: Mahasiswa | -npm: String | -ipk: double | +getNpm(): String |?",
-        "code": "// Pilih implementasi yang sesuai:",
-        "options": [
-            "class Mahasiswa { private String npm; private double ipk; public String getNpm() { return npm; } }",
-            "class Mahasiswa { public String npm; public double ipk; private String getNpm() { return npm; } }",
-            "class Mahasiswa { String npm; double ipk; String getNpm() { return npm; } }",
-            "class Mahasiswa { private String npm; public double ipk; private String getNpm() { return npm; } }",
-            "class mahasiswa { private String npm; private double ipk; public String getNpm() { return npm; } }"
-        ],
-        "correct": 0,
-        "explanation": "📌 Notasi UML:\n• \"-\" = private: npm dan ipk harus private.\n• \"+\" = public: getNpm() harus public.\n• Nama kelas dimulai kapital: Mahasiswa (bukan mahasiswa).\n• Opsi A memenuhi semua syarat.\n• Opsi E: \"mahasiswa\" lowercase → tidak konvensional (tapi sebenarnya compile; namun nama kelas harus sama dengan nama file).\n\n🎯 Jawaban: Opsi A."
-    },
-    {
-        "id": "uas_39",
-        "topic": "Static: Pemanggilan Method Static vs Non-Static",
-        "question": "Mana pemanggilan yang BENAR untuk method static dan non-static?",
-        "code": "class Kalkulator {\n  static int tambah(int a, int b) { return a + b; }\n  int kali(int a, int b) { return a * b; }\n}",
-        "options": [
-            "Kalkulator.tambah(3,4) dan new Kalkulator().kali(3,4)",
-            "new Kalkulator().tambah(3,4) dan Kalkulator.kali(3,4)",
-            "Kalkulator.tambah(3,4) dan Kalkulator.kali(3,4)",
-            "new Kalkulator().tambah(3,4) dan new Kalkulator().kali(3,4)",
-            "tambah(3,4) dan kali(3,4)"
-        ],
-        "correct": 0,
-        "explanation": "📌 Aturan pemanggilan:\n• Method static → NamaKelas.method() (tidak perlu objek)\n• Method non-static → objek.method() (butuh instance)\n• Kalkulator.tambah(3,4): static → benar\n• new Kalkulator().kali(3,4): non-static → butuh objek → benar\n• Opsi B: kali dipanggil static → compile error\n\n🎯 Jawaban: Opsi A."
-    },
-    {
-        "id": "uas_40",
-        "topic": "OOP: Enkapsulasi & Setter Validation",
-        "question": "Apa output kode berikut?",
-        "code": "class Produk {\n  private int stok;\n  void setStok(int s) { if (s >= 0) stok = s; }\n  int getStok() { return stok; }\n}\n// main:\nProduk p = new Produk();\np.setStok(-5);\nSystem.out.println(p.getStok());\np.setStok(100);\nSystem.out.println(p.getStok());",
-        "options": [
-            "0\n100",
-            "-5\n100",
-            "0\n0",
-            "Compile error: stok is private",
-            "-5\n-5"
-        ],
-        "correct": 0,
-        "explanation": "📌 Setter dengan validasi:\n• stok awal = 0 (default int)\n• setStok(-5): -5 >= 0? false → stok TIDAK diubah → tetap 0\n• getStok() → 0\n• setStok(100): 100 >= 0? true → stok = 100\n• getStok() → 100\n\n🎯 Jawaban: 0\\n100 (Opsi A)."
-    },
-    {
-        "id": "uas_41",
-        "topic": "Rekursi: Tracing Step-by-Step",
-        "question": "Apa output kode berikut?",
-        "code": "static void cetak(int n) {\n  if (n == 0) return;\n  System.out.print(n + \" \");\n  cetak(n - 1);\n}\n// main:\ncetak(4);",
-        "options": [
-            "4 3 2 1",
-            "1 2 3 4",
-            "4 3 2 1 0",
-            "0 1 2 3 4",
-            "Stack overflow error"
-        ],
-        "correct": 0,
-        "explanation": "📌 Tracing cetak(4):\n1. cetak(4): print \"4 \", lalu cetak(3)\n2. cetak(3): print \"3 \", lalu cetak(2)\n3. cetak(2): print \"2 \", lalu cetak(1)\n4. cetak(1): print \"1 \", lalu cetak(0)\n5. cetak(0): n==0 → return (tidak print)\n\nOutput: \"4 3 2 1\"\n\n🎯 Jawaban: Opsi A."
-    },
-    {
-        "id": "uas_42",
-        "topic": "OOP: Two Objects & Independence",
-        "question": "Apa output kode berikut?",
-        "code": "class Counter {\n  int count = 0;\n  void increment() { count++; }\n}\n// main:\nCounter a = new Counter();\nCounter b = new Counter();\na.increment(); a.increment();\nb.increment();\nSystem.out.println(a.count + \" \" + b.count);",
-        "options": [
-            "2 1",
-            "3 3",
-            "2 2",
-            "1 1",
-            "3 1"
-        ],
-        "correct": 0,
-        "explanation": "📌 Independence Objek:\n• a dan b adalah dua objek terpisah, masing-masing punya count sendiri.\n• a.increment() 2x → a.count = 2\n• b.increment() 1x → b.count = 1\n• Output: \"2 1\"\n\n🎯 Jawaban: Opsi A."
-    },
-    {
-        "id": "uas_43",
-        "topic": "Method: Stack Frame & Local Variable",
-        "question": "Apa output kode berikut?",
-        "code": "static int hitung(int n) {\n  int hasil = n * 2;\n  if (n > 1) hasil += hitung(n - 1);\n  return hasil;\n}\n// main:\nSystem.out.println(hitung(3));",
-        "options": [
-            "12",
-            "6",
-            "10",
-            "18",
-            "8"
-        ],
-        "correct": 0,
-        "explanation": "📌 Tracing dengan local variable:\n• hitung(1): hasil = 1*2 = 2, 1>1? No → return 2\n• hitung(2): hasil = 2*2 = 4, 2>1? Yes → hasil += hitung(1) = 4+2 = 6, return 6\n• hitung(3): hasil = 3*2 = 6, 3>1? Yes → hasil += hitung(2) = 6+6 = 12, return 12\n\n🎯 Jawaban: 12 (Opsi A)."
-    },
-    {
-        "id": "uas_44",
-        "topic": "OOP: Konstruktor & this() chaining output",
-        "question": "Apa output kode berikut?",
-        "code": "class Motor {\n  Motor() { this(\"Honda\"); System.out.println(\"Motor default\"); }\n  Motor(String merk) { System.out.println(\"Motor \" + merk); }\n}\n// main:\nnew Motor();",
-        "options": [
-            "Motor Honda\nMotor default",
-            "Motor default\nMotor Honda",
-            "Motor Honda",
-            "Motor default",
-            "Compile error"
-        ],
-        "correct": 0,
-        "explanation": "📌 Constructor Chaining:\n• new Motor() → masuk Motor()\n• this(\"Honda\") pada baris pertama → delegasi ke Motor(String) DULU\n• Motor(String): cetak \"Motor Honda\"\n• Balik ke Motor() → cetak \"Motor default\"\n\nUrutan: \"Motor Honda\" → \"Motor default\"\n\n🎯 Jawaban: Opsi A."
-    },
-    {
-        "id": "uas_45",
-        "topic": "Enkapsulasi: Protected Access",
-        "question": "Mana pernyataan yang BENAR tentang access modifier protected?",
-        "code": "// package A:\nclass Hewan { protected int nyawa = 3; }\n// package A:\nclass Kucing extends Hewan { void tampil() { System.out.println(nyawa); } }\n// package B:\nclass TestB { void uji(Hewan h) { System.out.println(h.nyawa); } }",
-        "options": [
-            "Kucing bisa akses nyawa (subclass), TestB tidak bisa akses nyawa (package berbeda & bukan subclass)",
-            "Semua kelas bisa akses nyawa karena protected lebih terbuka dari default",
-            "Hanya Hewan yang bisa akses nyawa",
-            "TestB bisa akses nyawa melalui instance Hewan dari package lain",
-            "Protected sama dengan public, semua bisa akses"
-        ],
-        "correct": 0,
-        "explanation": "📌 Protected Access:\n• Dapat diakses oleh: kelas yang sama, kelas dalam package yang sama, dan subclass (meskipun beda package).\n• Kucing extends Hewan → dapat akses protected nyawa ✓\n• TestB di package B, bukan subclass → TIDAK bisa akses h.nyawa dari luar ✗\n\n🎯 Jawaban: Opsi A."
-    },
-    {
-        "id": "uas_46",
-        "topic": "OOP: Array of Objects",
-        "question": "Apa output kode berikut?",
-        "code": "class Nilai {\n  int angka;\n  Nilai(int a) { angka = a; }\n}\n// main:\nNilai[] arr = new Nilai[3];\narr[0] = new Nilai(10);\narr[1] = new Nilai(20);\narr[2] = new Nilai(30);\nint total = 0;\nfor (Nilai n : arr) total += n.angka;\nSystem.out.println(total);",
-        "options": [
-            "60",
-            "30",
-            "NullPointerException",
-            "0",
-            "Compile error"
-        ],
-        "correct": 0,
-        "explanation": "📌 Array of Objects:\n• new Nilai[3] → array berisi 3 referensi null.\n• arr[0..2] diisi objek Nilai.\n• for-each loop menjumlahkan angka: 10 + 20 + 30 = 60.\n\n🎯 Jawaban: 60 (Opsi A)."
-    },
-    {
-        "id": "uas_47",
-        "topic": "Static: Static Method Restriction",
-        "question": "Kode berikut bermasalah. Baris mana yang menyebabkan compile error?",
-        "code": "class Demo {\n  int a = 10;             // baris 2\n  static int b = 20;     // baris 3\n  static void uji() {\n    System.out.println(b);     // baris 5\n    System.out.println(a);     // baris 6 - ?\n    Demo d = new Demo();\n    System.out.println(d.a);   // baris 8\n  }\n}",
-        "options": [
-            "Baris 6: cannot make a static reference to non-static field a",
-            "Baris 5: b bukan static",
-            "Baris 8: d.a tidak bisa diakses",
-            "Baris 2: a harus static",
-            "Tidak ada error"
-        ],
-        "correct": 0,
-        "explanation": "📌 Static restriction:\n• Baris 5: b static → dapat diakses langsung di static method ✓\n• Baris 6: a non-static (instance variable) → TIDAK bisa diakses langsung dalam static context → COMPILE ERROR\n• Baris 8: melalui objek d (instance) → akses d.a valid ✓\n\n🎯 Jawaban: Baris 6 (Opsi A)."
-    },
-    {
-        "id": "uas_48",
-        "topic": "Rekursi: Fibonacci Output Chain",
-        "question": "Apa output kode berikut?",
-        "code": "static int fib(int n) {\n  if (n <= 1) return n;\n  return fib(n-1) + fib(n-2);\n}\n// main:\nfor (int i = 0; i < 5; i++)\n  System.out.print(fib(i) + \" \");",
-        "options": [
-            "0 1 1 2 3",
-            "1 1 2 3 5",
-            "0 1 2 3 5",
-            "1 2 3 5 8",
-            "0 0 1 1 2"
-        ],
-        "correct": 0,
-        "explanation": "📌 Deret Fibonacci dimulai dari fib(0):\n• fib(0) = 0\n• fib(1) = 1\n• fib(2) = fib(1)+fib(0) = 1+0 = 1\n• fib(3) = fib(2)+fib(1) = 1+1 = 2\n• fib(4) = fib(3)+fib(2) = 2+1 = 3\n\nOutput: \"0 1 1 2 3 \"\n\n🎯 Jawaban: Opsi A."
-    },
-    {
-        "id": "uas_49",
-        "topic": "OOP: Object Equality (== vs equals)",
-        "question": "Apa output kode berikut?",
-        "code": "class Poin {\n  int x, y;\n  Poin(int x, int y) { this.x = x; this.y = y; }\n}\n// main:\nPoin p1 = new Poin(1, 2);\nPoin p2 = new Poin(1, 2);\nPoin p3 = p1;\nSystem.out.println(p1 == p2);\nSystem.out.println(p1 == p3);",
-        "options": [
-            "false\ntrue",
-            "true\ntrue",
-            "false\nfalse",
-            "true\nfalse",
-            "Compile error"
-        ],
-        "correct": 0,
-        "explanation": "📌 Operator == pada objek membandingkan REFERENSI (alamat memori), bukan isi:\n• p1 = new Poin(1,2) → objek baru di alamat A\n• p2 = new Poin(1,2) → objek baru di alamat B (berbeda!)\n• p3 = p1 → p3 menunjuk ke alamat A yang SAMA dengan p1\n• p1 == p2 → A == B → false\n• p1 == p3 → A == A → true\n\n🎯 Jawaban: false\\ntrue (Opsi A)."
-    },
-    {
-        "id": "uas_50",
-        "topic": "Rekursi & OOP Kombinasi: Tracing Final",
-        "question": "Apa output kode berikut?",
-        "code": "class Hitung {\n  static int pangkat(int b, int e) {\n    if (e == 0) return 1;\n    return b * pangkat(b, e - 1);\n  }\n  int kuadrat(int x) { return pangkat(x, 2); }\n}\n// main:\nHitung h = new Hitung();\nSystem.out.println(h.kuadrat(3));\nSystem.out.println(Hitung.pangkat(2, 5));",
-        "options": [
-            "9\n32",
-            "6\n32",
-            "9\n10",
-            "6\n10",
-            "Compile error: cannot call static from instance"
-        ],
-        "correct": 0,
-        "explanation": "📌 Kombinasi rekursi & OOP:\n• h.kuadrat(3) → pangkat(3, 2)\n  • pangkat(3,2) = 3 × pangkat(3,1) = 3 × 3 × pangkat(3,0) = 3 × 3 × 1 = 9\n• Hitung.pangkat(2, 5) → 2×2×2×2×2×1 = 32\n• Memanggil h.kuadrat (non-static dari instance) → valid\n• Hitung.pangkat (static dari kelas) → valid\n\n🎯 Jawaban: 9\\n32 (Opsi A)."
-    }
-],
-
-
   "kuis2": [
 
     {
@@ -2857,432 +2103,762 @@ export const BANK_SOAL = {
   ],
   "uas": [
     {
-      "id": "uas_1",
-      "topic": "Array Parameter Mutation (Pass-by-Value Reference)",
-      "question": "Perhatikan kode Java berikut. Berapakah nilai yang dicetak di konsol?",
-      "code": "public class TestUAS {\n    static void ubah(int[] arr, int x) {\n        arr[0] = 99;\n        x = 50;\n    }\n    public static void main(String[] args) {\n        int[] data = {10, 20};\n        int val = 10;\n        ubah(data, val);\n        System.out.println(data[0] + \" dan \" + val);\n    }\n}",
-      "options": [
-        "99 dan 50",
-        "10 dan 10",
-        "99 dan 10",
-        "10 dan 50"
-      ],
-      "correct": 2,
-      "explanation": "📌 Konsep Kilat:\nIngat prinsip emas Java: Java SELALU Pass-by-Value!\n• Primitif (int val): Yang disalin hanyalah fotokopi nilainya.\n• Objek/Array (int[] data): Yang disalin adalah fotokopi alamat penunjuknya ke memori Heap!\n\n🔍 Langkah Pengerjaan:\n• Di method main: variabel data menunjuk ke lemari array {10, 20} di Heap. Variabel val menyimpan angka 10 di Stack.\n• Saat memanggil ubah(data, val):\n  - Parameter arr mendapat kunci duplikat ke lemari yang sama. Perintah arr[0] = 99 langsung mengubah isi lemari asli!\n  - Parameter x mendapat salinan angka 10. Perintah x = 50 hanya mengubah dompet x di dalam method tersebut.\n• Kembali ke main: Elemen data[0] sudah berubah jadi 99, sedangkan val tetap 10.\n\n⚠️ Jebakan Ujian:\nJangan terkecoh mengira val ikut berubah jadi 50. Nilai primitif di Stack pemanggil tidak pernah tersentuh oleh method!\n\n🎯 Jawaban Akhir:\n99 dan 10."
+        "id": "uas_1",
+        "topic": "OOP: Constructor Overloading & Output",
+        "question": "Apa output kode berikut?",
+        "code": "class Mobil {\n  String warna;\n  Mobil() { System.out.println(\"konstruktor tanpa parameter\"); }\n  Mobil(String w) { this.warna = w; System.out.println(\"konstruktor mobil \" + w); }\n  Mobil(int kec) { System.out.println(\"konstruktor mobil berjalan dengan kecepatan \" + kec); }\n}\n// main:\nMobil m1 = new Mobil();\nMobil m2 = new Mobil(\"HIJAU\");\nMobil m3 = new Mobil(100);",
+        "options": [
+            "konstruktor mobil HIJAU\nkonstruktor mobil berjalan dengan kecepatan 100\nkonstruktor tanpa parameter",
+            "Compile error: constructor not found",
+            "konstruktor tanpa parameter\nkonstruktor mobil HIJAU\nkonstruktor mobil berjalan dengan kecepatan 100",
+            "konstruktor tanpa parameter\nkonstruktor mobil berjalan dengan kecepatan 100\nkonstruktor mobil HIJAU",
+            "null\nHIJAU\n100"
+        ],
+        "correct": 2,
+        "explanation": "📌 Constructor overloading: Java memilih konstruktor berdasarkan tipe argumen.\n• new Mobil() → konstruktor tanpa parameter\n• new Mobil(\"HIJAU\") → konstruktor 1 String → mencetak \"konstruktor mobil HIJAU\"\n• new Mobil(100) → konstruktor 1 int → mencetak \"konstruktor mobil berjalan dengan kecepatan 100\"\n\n🎯 Jawaban: Opsi C."
     },
     {
-      "id": "uas_2",
-      "topic": "Array length vs String length()",
-      "question": "Apa output dari baris kode berikut?",
-      "code": "int[] angka = new int[5];\nString nama = \"CODING\";\nSystem.out.println(angka.length + nama.length());",
-      "options": [
-        "11",
-        "Compile error karena salah penulisan length",
-        "12",
-        "5CODING"
-      ],
-      "correct": 0,
-      "explanation": "📌 Konsep Kilat:\n• Array: length adalah VARIABEL PROPERTI (tanpa tanda kurung ()).\n• String: length() adalah METHOD FUNGSI (wajib memakai tanda kurung ()).\n\n🔍 Langkah Pengerjaan:\n• angka.length mengambil kapasitas array yang dipesan: 5.\n• nama.length() menghitung jumlah karakter teks \"CODING\": 6 huruf.\n• Penjumlahan: 5 + 6 = 11.\n\n🎯 Jawaban Akhir:\n11."
+        "id": "uas_2",
+        "topic": "OOP: Variable Shadowing & this keyword",
+        "question": "Apa output kode berikut?",
+        "code": "class Mobil {\n  String warna;\n  Mobil(String warna) {\n    warna = warna; // tanpa this!\n    System.out.println(\"konstruktor mobil \" + warna);\n  }\n  void berhenti() { System.out.println(\"mobil \" + warna + \" berhenti\"); }\n}\n// main:\nMobil m2 = new Mobil(\"HIJAU\");\nm2.berhenti();",
+        "options": [
+            "konstruktor mobil HIJAU\nmobil null berhenti",
+            "konstruktor mobil HIJAU\nmobil HIJAU berhenti",
+            "konstruktor mobil null\nmobil null berhenti",
+            "Compile error",
+            "konstruktor mobil null\nmobil HIJAU berhenti"
+        ],
+        "correct": 0,
+        "explanation": "📌 Variable Shadowing:\n• warna = warna; tanpa this → parameter menimpa dirinya sendiri, field instance warna TIDAK diisi → tetap null.\n• Saat konstruktor dipanggil, parameter warna masih \"HIJAU\" → println mencetak \"konstruktor mobil HIJAU\".\n• Saat berhenti() dipanggil, this.warna == null → \"mobil null berhenti\".\n\n🎯 Gunakan this.warna = warna; agar benar.\n🎯 Jawaban: Opsi A."
     },
     {
-      "id": "uas_3",
-      "topic": "Batas Array & ArrayIndexOutOfBoundsException",
-      "question": "Apa yang terjadi ketika kode berikut dijalankan?",
-      "code": "int[] nilai = {80, 90, 100};\nfor (int i = 0; i <= nilai.length; i++) {\n    System.out.print(nilai[i] + \" \");\n}",
-      "options": [
-        "Mencetak: 80 90 100",
-        "Mencetak: 80 90 100 0",
-        "Mencetak 80 90 100 lalu melempar ArrayIndexOutOfBoundsException",
-        "Compile error pada klausa for"
-      ],
-      "correct": 2,
-      "explanation": "📌 Konsep Kilat:\nIndeks array di Java selalu dari 0 sampai (panjang - 1).\nArray berisi 3 elemen memiliki indeks: 0, 1, dan 2.\n\n🔍 Langkah Pengerjaan:\n• i = 0: cetak 80\n• i = 1: cetak 90\n• i = 2: cetak 100\n• i = 3: Karena syarat memakai <= (3 <= 3 BENAR), komputer memanggil nilai[3]. Kamar nomor 3 tidak ada!\nKomputer langsung melempar java.lang.ArrayIndexOutOfBoundsException saat runtime.\n\n⚠️ Jebakan Ujian:\nPerhatikan tanda <= (kurang dari sama dengan). Untuk array, seharusnya selalu memakai tanda < (kurang dari).\n\n🎯 Jawaban Akhir:\nMencetak 80 90 100 lalu melempar ArrayIndexOutOfBoundsException."
+        "id": "uas_3",
+        "topic": "OOP: Instance vs Static Variable (non-static)",
+        "question": "Apa output kode berikut?",
+        "code": "class Lingkaran {\n  private int jari2;\n  private int total = 0;\n  Lingkaran(int r) { jari2 = r; total++; }\n  void cetak() { System.out.print(jari2 + \" \"); System.out.print(total + \" \"); }\n}\n// main:\nLingkaran c1 = new Lingkaran(5);\nLingkaran c2 = new Lingkaran(10);\nc1.cetak();\nc2.cetak();",
+        "options": [
+            "5 2 10 2",
+            "5 1 10 1",
+            "10 2 10 2",
+            "5 1 10 2",
+            "5 0 10 0"
+        ],
+        "correct": 1,
+        "explanation": "📌 Instance variable: total dideklarasikan tanpa static.\n• c1 punya total sendiri: c1.total = 0 + 1 = 1\n• c2 punya total sendiri: c2.total = 0 + 1 = 1\n• c1.cetak() → \"5 1 \"\n• c2.cetak() → \"10 1 \"\n\n🎯 Jawaban: 5 1 10 1 (Opsi B)."
     },
     {
-      "id": "uas_4",
-      "topic": "Matriks 2D (Diagonal Utama)",
-      "question": "Perhatikan matriks 2D berikut. Berapakah nilai variabel sum yang dicetak?",
-      "code": "int[][] m = {\n    {1, 2, 3},\n    {4, 5, 6},\n    {7, 8, 9}\n};\nint sum = 0;\nfor (int i = 0; i < m.length; i++) {\n    sum += m[i][i];\n}\nSystem.out.println(sum);",
-      "options": [
-        "15",
-        "45",
-        "25",
-        "12"
-      ],
-      "correct": 0,
-      "explanation": "📌 Konsep Kilat:\nIndeks m[i][i] (baris dan kolom sama) adalah rumus baku elemen diagonal utama pada matriks persegi!\n\n🔍 Langkah Pengerjaan:\n• i = 0: m[0][0] = 1\n• i = 1: m[1][1] = 5\n• i = 2: m[2][2] = 9\n• sum = 1 + 5 + 9 = 15.\n\n🎯 Jawaban Akhir:\n15."
+        "id": "uas_4",
+        "topic": "OOP: Static Variable (shared counter)",
+        "question": "Apa output kode berikut?",
+        "code": "class Lingkaran {\n  private int jari2;\n  private static int total = 0;\n  Lingkaran(int r) { jari2 = r; total++; }\n  void cetak() { System.out.print(jari2 + \" \"); System.out.print(total + \" \"); }\n}\n// main:\nLingkaran c1 = new Lingkaran(5);\nLingkaran c2 = new Lingkaran(10);\nc1.cetak();\nc2.cetak();",
+        "options": [
+            "5 1 10 1",
+            "5 1 10 2",
+            "10 2 10 2",
+            "5 2 10 2",
+            "Compile error"
+        ],
+        "correct": 3,
+        "explanation": "📌 Static variable dibagi antar semua objek:\n• c1 dibuat → total naik dari 0 ke 1\n• c2 dibuat → total naik dari 1 ke 2\n• c1.cetak() → jari2=5, total=2 → \"5 2 \"\n• c2.cetak() → jari2=10, total=2 → \"10 2 \"\n\n🎯 Jawaban: 5 2 10 2 (Opsi D)."
     },
     {
-      "id": "uas_5",
-      "topic": "Array Tak Beraturan (Jagged Array)",
-      "question": "Apa output dari program alokasi array 2D berikut?",
-      "code": "int[][] arr = new int[3][];\narr[0] = new int[2];\narr[1] = new int[5];\narr[2] = new int[1];\nSystem.out.println(arr.length + \"-\" + arr[1].length);",
-      "options": [
-        "3-5",
-        "3-2",
-        "3-3",
-        "NullPointerException"
-      ],
-      "correct": 0,
-      "explanation": "📌 Konsep Kilat:\nJava mendukung Jagged Array di mana setiap baris boleh memiliki ukuran kolom yang berbeda-beda.\n• arr.length menghitung jumlah baris = 3.\n• arr[1].length menghitung panjang kolom khusus pada baris ke-1 = 5.\n\n🎯 Jawaban Akhir:\n3-5."
+        "id": "uas_5",
+        "topic": "OOP: Static Field & Static Jari (all static)",
+        "question": "Apa output kode berikut?",
+        "code": "class Lingkaran {\n  private static int jari2;\n  private static int total = 0;\n  Lingkaran(int r) { jari2 = r; total++; }\n  void cetak() { System.out.print(jari2 + \" \"); System.out.print(total + \" \"); }\n}\n// main:\nLingkaran c1 = new Lingkaran(5);\nLingkaran c2 = new Lingkaran(10);\nc1.cetak();\nc2.cetak();",
+        "options": [
+            "5 1 10 1",
+            "5 2 10 2",
+            "5 1 10 2",
+            "10 1 10 2",
+            "10 2 10 2"
+        ],
+        "correct": 4,
+        "explanation": "📌 Jika jari2 juga static:\n• c1 dibuat(5): jari2=5, total=1\n• c2 dibuat(10): jari2=10 (menimpa 5!), total=2\n• c1.cetak() → jari2=10 (shared!), total=2 → \"10 2 \"\n• c2.cetak() → jari2=10, total=2 → \"10 2 \"\n\n🎯 Jawaban: 10 2 10 2 (Opsi E)."
     },
     {
-      "id": "uas_6",
-      "topic": "Reference Alias vs Array Cloning",
-      "question": "Apa output kode berikut?",
-      "code": "int[] a = {1, 2, 3};\nint[] b = a;\nb[1] = 99;\nSystem.out.println(a[1]);",
-      "options": [
-        "2",
-        "99",
-        "1",
-        "Compile error"
-      ],
-      "correct": 1,
-      "explanation": "📌 Konsep Kilat:\nBaris b = a tidak membuat array baru, melainkan hanya menyalin pointer referensi ke array yang sama di Heap.\n\n🔍 Langkah Pengerjaan:\nSaat b[1] diubah menjadi 99, elemen array asli di Heap berubah. Menengok dari a[1] akan melihat nilai 99!\n\n🎯 Jawaban Akhir:\n99."
+        "id": "uas_6",
+        "topic": "Constructor: Sintaks Instansiasi yang Benar",
+        "question": "Mana deklarasi yang benar untuk membuat objek dari kelas Kotak?",
+        "code": "// Kelas Kotak tidak memiliki konstruktor eksplisit\nclass Kotak {\n  double sisi;\n}",
+        "options": [
+            "Kotak obj = new Kotak;",
+            "Kotak obj = new Kotak();",
+            "new Kotak obj = Kotak();",
+            "Kotak obj;",
+            "Kotak obj = Kotak.new();"
+        ],
+        "correct": 1,
+        "explanation": "📌 Sintaks instansiasi:\nTipeKelas namaVar = new TipeKelas();\n• \"Kotak obj\" → mendeklarasikan variabel referensi bertipe Kotak\n• \"new Kotak()\" → mengalokasikan memori dan memanggil default constructor\nJika tidak ada konstruktor eksplisit, compiler otomatis membuat default constructor kosong.\n\n🎯 Jawaban: Kotak obj = new Kotak(); (Opsi B)."
     },
     {
-      "id": "uas_7",
-      "topic": "Matriks Transpose / Pertukaran Indeks",
-      "question": "Berapa nilai yang dicetak oleh kode penelusuran matriks berikut?",
-      "code": "int[][] matriks = {\n    {10, 20},\n    {30, 40}\n};\nSystem.out.println(matriks[1][0] - matriks[0][1]);",
-      "options": [
-        "10",
-        "-10",
-        "0",
-        "20"
-      ],
-      "correct": 0,
-      "explanation": "📌 Konsep Kilat:\nIndeks matriks ditulis [baris][kolom]:\n• matriks[1][0] = baris ke-1 kolom ke-0 = 30.\n• matriks[0][1] = baris ke-0 kolom ke-1 = 20.\n• 30 - 20 = 10.\n\n🎯 Jawaban Akhir:\n10."
+        "id": "uas_7",
+        "topic": "Constructor: Instansiasi dengan Parameter",
+        "question": "Mana pemanggilan konstruktor yang benar untuk PersegiPanjang(double panjang, double lebar)?",
+        "code": "class PersegiPanjang {\n  double p, l;\n  PersegiPanjang(double panjang, double lebar) {\n    this.p = panjang; this.l = lebar;\n  }\n}",
+        "options": [
+            "PersegiPanjang pp = new PersegiPanjang();",
+            "PersegiPanjang pp = PersegiPanjang(10.5, 6);",
+            "PersegiPanjang pp = new PersegiPanjang(10.5);",
+            "PersegiPanjang(10.5, 6) pp = new PersegiPanjang();",
+            "PersegiPanjang pp = new PersegiPanjang(10.5, 6);"
+        ],
+        "correct": 4,
+        "explanation": "📌 Konstruktor PersegiPanjang(double, double) butuh 2 argumen double:\n• new PersegiPanjang(10.5, 6) → valid: 10.5 (double) dan 6 (int widened ke double)\n• Opsi E: 0 argumen → compile error (no default constructor)\n• Opsi E: tanpa new → tidak valid\n• Opsi E: 1 argumen → compile error\n\n🎯 Jawaban: Opsi E."
     },
     {
-      "id": "uas_8",
-      "topic": "Method Overloading & Widening Resolution",
-      "question": "Method manakah yang akan dipanggil oleh baris cetak('B')?",
-      "code": "public class OverloadTest {\n    static void cetak(byte x) { System.out.print(\"Byte \"); }\n    static void cetak(int x)  { System.out.print(\"Int \"); }\n    static void cetak(double x){ System.out.print(\"Double \"); }\n\n    public static void main(String[] args) {\n        cetak('B');\n    }\n}",
-      "options": [
-        "Byte",
-        "Int",
-        "Double",
-        "Compile error karena ambigu"
-      ],
-      "correct": 1,
-      "explanation": "📌 Konsep Kilat:\nLiteral karakter 'B' bertipe char (16-bit).\nPromosi tipe data di Java mencari wadah yang lebih besar dan terdekat yang aman tanpa kehilangan data:\nchar (16-bit) -> dipromosikan ke int (32-bit).\n\n🎯 Jawaban Akhir:\nInt."
+        "id": "uas_8",
+        "topic": "Constructor Overloading: Signature yang Tidak Valid",
+        "question": "Pasangan overloading konstruktor mana yang TIDAK VALID (menyebabkan compile error)?",
+        "code": "class Demo {\n  // Pilih pasangan yang salah:\n}",
+        "options": [
+            "public Demo() {} dan public Demo(int a, int b) {}",
+            "public Demo(double a) {} dan public Demo(int b) {}",
+            "public Demo(int a) {} dan public Demo(int b) {}",
+            "public Demo() {} dan public Demo(int a) {}",
+            "public Demo(double a) {} dan public Demo(float b) {}"
+        ],
+        "correct": 2,
+        "explanation": "📌 Overloading sah jika signature berbeda berdasarkan:\n1. Jumlah parameter\n2. Tipe data parameter\n3. Urutan tipe data parameter\n\n• Demo(int a) dan Demo(int b): nama parameter TIDAK mempengaruhi signature; keduanya sama-sama Demo(int) → COMPILE ERROR (duplicate method).\n• Opsi C, C, D, E: berbeda tipe atau jumlah → valid.\n\n🎯 Jawaban: Opsi C."
     },
     {
-      "id": "uas_9",
-      "topic": "Tracing Fungsi Rekursif (Pangkat / Power)",
-      "question": "Berapa nilai yang dikembalikan oleh pemanggilan hitung(2, 4)?",
-      "code": "static int hitung(int a, int b) {\n    if (b == 0) return 1;\n    return a * hitung(a, b - 1);\n}",
-      "options": [
-        "8",
-        "16",
-        "32",
-        "1"
-      ],
-      "correct": 1,
-      "explanation": "📌 Konsep Kilat:\nFungsi rekursif menghitung 2 pangkat 4:\n• hitung(2, 4) = 2 * hitung(2, 3)\n• hitung(2, 3) = 2 * hitung(2, 2)\n• hitung(2, 2) = 2 * hitung(2, 1)\n• hitung(2, 1) = 2 * hitung(2, 0)\n• hitung(2, 0) = 1 (Base case).\nHasil akumulasi: 2 * 2 * 2 * 2 = 16.\n\n🎯 Jawaban Akhir:\n16."
+        "id": "uas_9",
+        "topic": "Enkapsulasi: Access Modifier & Private",
+        "question": "Mana pernyataan yang BENAR tentang enkapsulasi?",
+        "code": "class Student {\n  public int id;\n  protected String name;\n  private double gpa;\n}",
+        "options": [
+            "Atribut id dan name harus diubah menjadi private untuk enkapsulasi penuh",
+            "Enkapsulasi mewajibkan semua method menjadi private",
+            "Field gpa sudah benar; id dan name tidak perlu diubah",
+            "Access modifier public pada id adalah praktek enkapsulasi yang baik",
+            "Enkapsulasi tidak berlaku untuk tipe data primitif"
+        ],
+        "correct": 0,
+        "explanation": "📌 Enkapsulasi = data hiding:\n• Semua atribut (field) sebaiknya private agar tidak dapat diakses langsung dari luar kelas.\n• Akses dikontrol melalui method public getter dan setter.\n• id (public) dan name (protected) melanggar prinsip enkapsulasi.\n• Method justru harus public (getter/setter) agar dapat diakses.\n\n🎯 Jawaban: Opsi A."
     },
     {
-      "id": "uas_10",
-      "topic": "Recursion Base Case Hilang (StackOverflowError)",
-      "question": "Apa yang terjadi saat method rekursif berikut dijalankan dengan foo(3)?",
-      "code": "static int foo(int n) {\n    return n + foo(n - 1);\n}",
-      "options": [
-        "Mencetak angka 6",
-        "Melempar java.lang.StackOverflowError",
-        "Compile error",
-        "Mencetak 0"
-      ],
-      "correct": 1,
-      "explanation": "📌 Konsep Kilat:\nFungsi rekursif tanpa kondisi henti (base case) akan memanggil dirinya sendiri tanpa akhir hingga memori Call Stack penuh dan melempar java.lang.StackOverflowError.\n\n🎯 Jawaban Akhir:\nMelempar java.lang.StackOverflowError."
+        "id": "uas_10",
+        "topic": "Enkapsulasi: Getter & Setter yang Salah",
+        "question": "Pernyataan mana yang SALAH tentang getter dan setter?",
+        "code": "class Produk {\n  private String nama;\n  private int harga;\n  // getter & setter ...\n}",
+        "options": [
+            "Method set dapat memvalidasi data sebelum mengisi atribut",
+            "Method get biasanya mengembalikan nilai atribut (return value)",
+            "Method get biasanya menggunakan visibility public",
+            "Method set biasanya visibility modifier-nya private",
+            "Method set biasanya tidak memiliki nilai balik (void)"
+        ],
+        "correct": 3,
+        "explanation": "📌 Konvensi getter/setter:\n• setter HARUS public agar dapat dipanggil dari luar kelas → pernyataan \"set biasanya private\" adalah SALAH.\n• setter memang dapat memvalidasi data (benar).\n• getter mengembalikan nilai (benar).\n• getter public (benar).\n• setter void (benar).\n\n🎯 Jawaban: Opsi D."
     },
     {
-      "id": "uas_11",
-      "topic": "Urutan Print Rekursi (Pre vs Post Recursive Call)",
-      "question": "Apa output kode rekursif berikut saat dipanggil tampil(3)?",
-      "code": "static void tampil(int n) {\n    if (n == 0) return;\n    tampil(n - 1);\n    System.out.print(n + \" \");\n}",
-      "options": [
-        "3 2 1 ",
-        "1 2 3 ",
-        "0 1 2 3 ",
-        "3 2 1 0 "
-      ],
-      "correct": 1,
-      "explanation": "📌 Konsep Kilat:\nPerintah print berada SETELAH pemanggilan rekursif.\nSaat tumpukan Call Stack dibuka kembali (unwind LIFO), angka dicetak dari yang paling dalam: 1, lalu 2, lalu 3.\n\n🎯 Jawaban Akhir:\n1 2 3 ."
+        "id": "uas_11",
+        "topic": "Static: Keyword untuk Shared Variable",
+        "question": "Keyword apa yang digunakan agar variabel memberikan nilai yang sama saat diakses oleh semua objek dari kelas tersebut?",
+        "code": "class Counter {\n  /*keyword*/ int hitungan = 0;\n  void tambah() { hitungan++; }\n}",
+        "options": [
+            "final",
+            "private",
+            "static",
+            "public",
+            "void"
+        ],
+        "correct": 2,
+        "explanation": "📌 Static variable:\n• Melekat pada kelas, bukan pada instance objek.\n• Semua objek berbagi satu salinan yang sama.\n• Contoh: Counter.hitungan atau c1.hitungan mengakses data yang sama.\n• final: nilai konstan (read-only), bukan shared.\n\n🎯 Jawaban: static (Opsi C)."
     },
     {
-      "id": "uas_12",
-      "topic": "Shadowing Parameter & Keyword this",
-      "question": "Berapa nilai sisi yang dicetak oleh program OOP sederhana berikut?",
-      "code": "class Persegi {\n    int sisi;\n    Persegi(int sisi) {\n        sisi = sisi;\n    }\n}\npublic class MainPersegi {\n    public static void main(String[] args) {\n        Persegi p = new Persegi(5);\n        System.out.println(p.sisi);\n    }\n}",
-      "options": [
-        "5",
-        "25",
-        "0",
-        "Compile error"
-      ],
-      "correct": 2,
-      "explanation": "📌 Konsep Kilat:\nBaris sisi = sisi; hanya menugaskan parameter lokal ke dirinya sendiri (shadowing). Variabel instance objek (this.sisi) tidak pernah diisi sehingga tetap bernilai default integer yaitu 0.\n\n🎯 Jawaban Akhir:\n0."
+        "id": "uas_12",
+        "topic": "Static: Keyword untuk Read-Only / Konstanta",
+        "question": "Keyword apa yang membuat variabel hanya dapat dibaca (read-only) oleh semua objek?",
+        "code": "class Lingkaran {\n  /*keyword*/ double PI = 3.14;\n}",
+        "options": [
+            "final",
+            "static",
+            "private",
+            "const",
+            "readonly"
+        ],
+        "correct": 0,
+        "explanation": "📌 final:\n• Nilai variabel final tidak bisa diubah setelah diinisialisasi.\n• const tidak ada di Java (itu keyword reserved tapi tidak digunakan).\n• static membuat variabel dibagi bersama, tapi nilainya bisa diubah.\n• Kombinasi static final umum untuk konstanta kelas: static final double PI = 3.14;\n\n🎯 Jawaban: final (Opsi A)."
     },
     {
-      "id": "uas_13",
-      "topic": "Aturan Varargs (Variable Arguments)",
-      "question": "Manakah deklarasi method dengan varargs (int...) yang VALID di Java?",
-      "code": "// Deklarasi varargs di Java",
-      "options": [
-        "void hitung(int... a, double... b) {}",
-        "void hitung(int... a, int b) {}",
-        "void hitung(String label, int... nilai) {}",
-        "void hitung(...int a) {}"
-      ],
-      "correct": 2,
-      "explanation": "📌 Konsep Kilat:\nAturan mutlak varargs di Java:\n1. Hanya boleh ada MAKSIMAL 1 varargs dalam method.\n2. Varargs WAJIB berada di POSISI PALING AKHIR.\n\n🎯 Jawaban Akhir:\nvoid hitung(String label, int... nilai) {}."
+        "id": "uas_13",
+        "topic": "Static: Method Static vs Non-Static",
+        "question": "Apa output kode berikut?",
+        "code": "class MathUtil {\n  static int kuadrat(int x) { return x * x; }\n  int kubik(int x) { return x * x * x; }\n}\n// main:\nSystem.out.println(MathUtil.kuadrat(4));\nMathUtil m = new MathUtil();\nSystem.out.println(m.kubik(3));",
+        "options": [
+            "16\n9",
+            "16\n27",
+            "Compile error: cannot call static method on class",
+            "4\n27",
+            "Compile error: kubik is not static"
+        ],
+        "correct": 1,
+        "explanation": "📌 Static method:\n• Dipanggil via NamaKelas.method() TANPA perlu objek.\n• MathUtil.kuadrat(4) = 4*4 = 16\n• Non-static method: perlu objek → m.kubik(3) = 3*3*3 = 27\n\n🎯 Jawaban: 16\\n27 (Opsi B)."
     },
     {
-      "id": "uas_14",
-      "topic": "Return di Dalam Loop & Alur Eksekusi",
-      "question": "Berapa nilai yang dikembalikan oleh pemanggilan cek([2, 4, 7, 8])?",
-      "code": "static int cek(int[] arr) {\n    for (int x : arr) {\n        if (x % 2 != 0) {\n            return x;\n        }\n    }\n    return -1;\n}",
-      "options": [
-        "-1",
-        "7",
-        "2",
-        "8"
-      ],
-      "correct": 1,
-      "explanation": "📌 Konsep Kilat:\nSaat x = 7, kondisi 7 % 2 != 0 bernilai BENAR. Perintah return 7 langsung mengakhiri seluruh method dan mengembalikan angka 7.\n\n🎯 Jawaban Akhir:\n7."
+        "id": "uas_14",
+        "topic": "Static: Akses Non-Static dari Static Context",
+        "question": "Kode berikut menyebabkan error. Apa jenis error-nya?",
+        "code": "class Demo {\n  int nilai = 10;\n  static void tampilkan() {\n    System.out.println(nilai); // masalah?\n  }\n}",
+        "options": [
+            "Runtime error: NullPointerException",
+            "Output: 10",
+            "Compile error: method tampilkan must be non-static",
+            "Compile error: cannot make a static reference to the non-static field nilai",
+            "Compile error: nilai belum diinisialisasi"
+        ],
+        "correct": 3,
+        "explanation": "📌 Static context:\n• Method static tampilkan() dipanggil sebelum ada objek.\n• nilai adalah instance variable (non-static) → terkait dengan objek tertentu.\n• Mengakses nilai dari static method tanpa objek = COMPILE ERROR.\n• Solusi: buat objek dulu (Demo d = new Demo();) atau jadikan nilai static.\n\n🎯 Jawaban: Opsi D."
     },
     {
-      "id": "uas_15",
-      "topic": "String Pool: == vs .equals()",
-      "question": "Apa output dari program pembanding String berikut?",
-      "code": "String s1 = \"JAVA\";\nString s2 = \"JAVA\";\nString s3 = new String(\"JAVA\");\nSystem.out.println((s1 == s2) + \" \" + (s1 == s3) + \" \" + s1.equals(s3));",
-      "options": [
-        "true true true",
-        "true false true",
-        "false false true",
-        "true false false"
-      ],
-      "correct": 1,
-      "explanation": "📌 Konsep Kilat:\n• (s1 == s2) -> true (keduanya menunjuk objek yang sama di String Pool).\n• (s1 == s3) -> false (new String membuat objek baru di luar Pool).\n• s1.equals(s3) -> true (isi teksnya sama-sama \"JAVA\").\n\n🎯 Jawaban Akhir:\ntrue false true."
+        "id": "uas_15",
+        "topic": "Rekursi: Tracing Faktorial",
+        "question": "Berapa nilai yang dicetak?",
+        "code": "static int faktorial(int n) {\n  if (n == 0) return 1;\n  return n * faktorial(n - 1);\n}\n// main:\nSystem.out.println(faktorial(5));",
+        "options": [
+            "24",
+            "60",
+            "5",
+            "Stack overflow error",
+            "120"
+        ],
+        "correct": 4,
+        "explanation": "📌 Tracing faktorial(5):\n• faktorial(5) = 5 × faktorial(4)\n• faktorial(4) = 4 × faktorial(3)\n• faktorial(3) = 3 × faktorial(2)\n• faktorial(2) = 2 × faktorial(1)\n• faktorial(1) = 1 × faktorial(0)\n• faktorial(0) = 1 (base case)\nMengembalikan: 1×1×2×3×4×5 = 120\n\n🎯 Jawaban: 120 (Opsi E)."
     },
     {
-      "id": "uas_16",
-      "topic": "String Immutability",
-      "question": "Apa yang dicetak oleh kode berikut?",
-      "code": "String s = \"belajar\";\ns.toUpperCase();\nSystem.out.println(s);",
-      "options": [
-        "BELAJAR",
-        "belajar",
-        "Belajar",
-        "Compile error"
-      ],
-      "correct": 1,
-      "explanation": "📌 Konsep Kilat:\nString di Java bersifat IMMUTABLE (kekal). Method toUpperCase() menghasilkan String baru, tetapi karena tidak ditampung kembali ke s (s = s.toUpperCase()), nilai s tetap \"belajar\".\n\n🎯 Jawaban Akhir:\nbelajar."
+        "id": "uas_16",
+        "topic": "Rekursi: Tracing Fibonacci",
+        "question": "Berapa nilai yang dicetak?",
+        "code": "static int fib(int n) {\n  if (n == 0) return 0;\n  if (n == 1) return 1;\n  return fib(n - 1) + fib(n - 2);\n}\n// main:\nSystem.out.println(fib(6));",
+        "options": [
+            "13",
+            "8",
+            "5",
+            "21",
+            "6"
+        ],
+        "correct": 1,
+        "explanation": "📌 Deret Fibonacci: 0,1,1,2,3,5,8,13,...\n• fib(0)=0, fib(1)=1, fib(2)=1, fib(3)=2, fib(4)=3, fib(5)=5, fib(6)=8\n• Tracing: fib(6) = fib(5)+fib(4) = 5+3 = 8\n\n🎯 Jawaban: 8 (Opsi B)."
     },
     {
-      "id": "uas_17",
-      "topic": "substring(begin, end) Exclusive Index",
-      "question": "Apa output dari pemotongan substring berikut?",
-      "code": "String str = \"INFORMATIKA\";\nSystem.out.println(str.substring(2, 7));",
-      "options": [
-        "FORMA",
-        "FORMAT",
-        "INFOR",
-        "ORMAT"
-      ],
-      "correct": 0,
-      "explanation": "📌 Konsep Kilat:\nsubstring(2, 7) mengambil karakter dari indeks 2 sampai sebelum 7 (indeks 2, 3, 4, 5, 6):\nF-O-R-M-A.\n\n🎯 Jawaban Akhir:\nFORMA."
+        "id": "uas_17",
+        "topic": "Rekursi: Identifikasi Metode Rekursif",
+        "question": "Mana dari pilihan berikut yang paling tepat mendeskripsikan kode ini?",
+        "code": "static int hitung(int n) {\n  if (n <= 0) return 0;\n  return n + hitung(n - 1);\n}",
+        "options": [
+            "iterative method dengan for loop",
+            "static method yang error karena tidak ada base case",
+            "method yang selalu return 0",
+            "method overloading",
+            "recursive method yang menghitung jumlah 1+2+...+n"
+        ],
+        "correct": 4,
+        "explanation": "📌 Ciri rekursi:\n• Method hitung memanggil dirinya sendiri (hitung(n-1)) → recursive method.\n• Base case: n <= 0 → return 0 (mencegah infinite recursion).\n• Efek: hitung(3) = 3 + hitung(2) = 3 + 2 + hitung(1) = 3+2+1+hitung(0) = 6.\n• Menghitung jumlah 1+2+...+n.\n\n🎯 Jawaban: Opsi E."
     },
     {
-      "id": "uas_18",
-      "topic": "Karakter char & Selisih Kode ASCII",
-      "question": "Berapa nilai integer yang dicetak oleh operasi karakter berikut?",
-      "code": "char x = 'F';\nchar y = 'A';\nSystem.out.println(x - y);",
-      "options": [
-        "5",
-        "6",
-        "FA",
-        "Compile error"
-      ],
-      "correct": 0,
-      "explanation": "📌 Konsep Kilat:\nDi balik layar, char adalah kode ASCII: 'F' bernilai 70, 'A' bernilai 65.\n70 - 65 = 5.\n\n🎯 Jawaban Akhir:\n5."
+        "id": "uas_18",
+        "topic": "Rekursi: Stack Overflow",
+        "question": "Apa yang terjadi saat kode ini dieksekusi?",
+        "code": "static int tanpaBaseCase(int n) {\n  return n + tanpaBaseCase(n - 1);\n}\n// main:\nSystem.out.println(tanpaBaseCase(5));",
+        "options": [
+            "Output: 15",
+            "Compile error: missing return statement",
+            "StackOverflowError saat runtime",
+            "Output: 5",
+            "Output: 0"
+        ],
+        "correct": 2,
+        "explanation": "📌 Rekursi tanpa base case:\n• tanpaBaseCase(5) → tanpaBaseCase(4) → ... → tanpaBaseCase(-∞)\n• Tidak ada kondisi penghenti → terus memanggil diri sendiri.\n• Stack frame terus menumpuk hingga memori stack habis.\n• Runtime error: java.lang.StackOverflowError\n\n🎯 Jawaban: StackOverflowError (Opsi C)."
     },
     {
-      "id": "uas_19",
-      "topic": "indexOf() Not Found",
-      "question": "Apa output dari pemanggilan indexOf berikut?",
-      "code": "String kata = \"Algoritma\";\nSystem.out.println(kata.indexOf(\"z\"));",
-      "options": [
-        "null",
-        "0",
-        "-1",
-        "IndexOutOfBoundsException"
-      ],
-      "correct": 2,
-      "explanation": "📌 Konsep Kilat:\nJika karakter atau teks tidak ditemukan di dalam string, indexOf selalu mengembalikan angka -1.\n\n🎯 Jawaban Akhir:\n-1."
+        "id": "uas_19",
+        "topic": "Method: Pass-by-Value Primitif",
+        "question": "Apa output kode berikut?",
+        "code": "static void tambah(int x) {\n  x = x + 10;\n}\n// main:\nint a = 5;\ntambah(a);\nSystem.out.println(a);",
+        "options": [
+            "5",
+            "15",
+            "10",
+            "Compile error",
+            "0"
+        ],
+        "correct": 0,
+        "explanation": "📌 Pass-by-value untuk tipe primitif:\n• a = 5 dipass ke tambah(int x) → x adalah SALINAN dari a.\n• x = x + 10 → x menjadi 15, tapi SALINAN, bukan a asli.\n• Nilai a di pemanggil tetap 5.\n\n🎯 Jawaban: 5 (Opsi A)."
     },
     {
-      "id": "uas_20",
-      "topic": "Algoritma Binary Search",
-      "question": "Pada array terurut {3, 9, 15, 20, 28, 35, 42}, berapa kali mid diperiksa untuk mencari angka 35 menggunakan Binary Search?",
-      "code": "// Binary Search target: 35",
-      "options": [
-        "1 kali",
-        "2 kali",
-        "3 kali",
-        "6 kali"
-      ],
-      "correct": 1,
-      "explanation": "📌 Konsep Kilat:\n• Langkah 1: mid = (0 + 6) / 2 = 3 (nilai 20). Karena 35 > 20, geser low = 4.\n• Langkah 2: mid = (4 + 6) / 2 = 5 (nilai 35). Ketemu!\nHanya butuh tepat 2 kali perbandingan.\n\n🎯 Jawaban Akhir:\n2 kali."
+        "id": "uas_20",
+        "topic": "Method: Pass-by-Reference Array",
+        "question": "Apa output kode berikut?",
+        "code": "static void ubah(int[] arr) {\n  arr[0] = 99;\n}\n// main:\nint[] data = {1, 2, 3};\nubah(data);\nSystem.out.println(data[0]);",
+        "options": [
+            "1",
+            "Compile error",
+            "0",
+            "99",
+            "3"
+        ],
+        "correct": 3,
+        "explanation": "📌 Array adalah referensi:\n• data adalah variabel referensi yang menunjuk ke array {1,2,3} di heap.\n• ubah(data) → arr dan data menunjuk ke array YANG SAMA di heap.\n• arr[0] = 99 → mengubah elemen pertama array yang sama.\n• data[0] setelah pemanggilan = 99.\n\n🎯 Jawaban: 99 (Opsi D)."
     },
     {
-      "id": "uas_21",
-      "topic": "Bubble Sort Pass 1",
-      "question": "Bagaimanakah susunan array {5, 1, 4, 2, 8} setelah Pass 1 Bubble Sort?",
-      "code": "// Array awal: {5, 1, 4, 2, 8}",
-      "options": [
-        "{1, 4, 2, 5, 8}",
-        "{1, 2, 4, 5, 8}",
-        "{5, 1, 2, 4, 8}",
-        "{1, 5, 4, 2, 8}"
-      ],
-      "correct": 0,
-      "explanation": "📌 Konsep Kilat:\nPada putaran 1 Bubble Sort:\n• Tukar (5, 1) -> {1, 5, 4, 2, 8}\n• Tukar (5, 4) -> {1, 4, 5, 2, 8}\n• Tukar (5, 2) -> {1, 4, 2, 5, 8}\n• (5, 8) tidak tukar.\nHasil Pass 1: {1, 4, 2, 5, 8}.\n\n🎯 Jawaban Akhir:\n{1, 4, 2, 5, 8}."
+        "id": "uas_21",
+        "topic": "Method: Method Overloading",
+        "question": "Apa output kode berikut?",
+        "code": "static void cetak(int x) { System.out.println(\"int: \" + x); }\nstatic void cetak(double x) { System.out.println(\"double: \" + x); }\nstatic void cetak(String x) { System.out.println(\"String: \" + x); }\n// main:\ncetak(5);\ncetak(3.14);\ncetak(\"halo\");",
+        "options": [
+            "String: 5\nString: 3.14\nString: halo",
+            "Compile error: duplicate method",
+            "int: 5\ndouble: 3.14\nString: halo",
+            "int: 5\nint: 3\nString: halo",
+            "double: 5.0\ndouble: 3.14\nString: halo"
+        ],
+        "correct": 2,
+        "explanation": "📌 Method Overloading:\n• Java memilih versi method berdasarkan tipe argumen saat kompilasi.\n• cetak(5) → cetak(int x) → \"int: 5\"\n• cetak(3.14) → cetak(double x) → \"double: 3.14\"\n• cetak(\"halo\") → cetak(String x) → \"String: halo\"\n\n🎯 Jawaban: Opsi C."
     },
     {
-      "id": "uas_22",
-      "topic": "Selection Sort Mechanism",
-      "question": "Manakah pernyataan yang paling tepat mengenai cara kerja Selection Sort?",
-      "code": "// Selection Sort",
-      "options": [
-        "Selalu menukar elemen bersebelahan secara berulang",
-        "Mencari elemen terkecil di bagian belum terurut, lalu menukarnya ke posisi paling depan yang tersedia",
-        "Memecah array menjadi dua bagian (Divide & Conquer)",
-        "Hanya bisa dipakai jika data sudah hampir terurut"
-      ],
-      "correct": 1,
-      "explanation": "📌 Konsep Kilat:\nSelection Sort mencari elemen terkecil (minimum) di sisa array, lalu menukarnya langsung ke posisi terdepan. Jumlah operasi tukar (swap) sangat minim.\n\n🎯 Jawaban Akhir:\nOpsi B."
+        "id": "uas_22",
+        "topic": "OOP: Access Modifier Default",
+        "question": "Atribut dengan access modifier default (tanpa keyword) dapat diakses oleh...",
+        "code": "class Produk {\n  int harga; // default access modifier\n}",
+        "options": [
+            "kelas lain yang berada dalam package yang sama",
+            "hanya kelas Produk sendiri",
+            "semua kelas di manapun",
+            "kelas Produk dan semua subclass-nya",
+            "tidak bisa diakses sama sekali"
+        ],
+        "correct": 0,
+        "explanation": "📌 Access Modifier Default (package-private):\n• private: hanya kelas sendiri\n• default: kelas sendiri + kelas dalam package yang sama\n• protected: kelas sendiri + package + subclass\n• public: semua kelas\n\n🎯 Jawaban: Opsi A."
     },
     {
-      "id": "uas_23",
-      "topic": "Linear Search Best Case",
-      "question": "Kapan Linear Search mencapai kondisi Terbaik (Best Case)?",
-      "code": "// Linear Search",
-      "options": [
-        "Ketika elemen berada di indeks paling akhir",
-        "Ketika elemen berada tepat di indeks ke-0 (posisi pertama)",
-        "Ketika seluruh elemen array sama",
-        "Ketika array sudah terurut"
-      ],
-      "correct": 1,
-      "explanation": "📌 Konsep Kilat:\nBest case Linear Search adalah O(1), yaitu saat elemen yang dicari langsung ditemukan pada tebakan pertama di indeks ke-0.\n\n🎯 Jawaban Akhir:\nKetika elemen berada tepat di indeks ke-0."
+        "id": "uas_23",
+        "topic": "OOP: NullPointerException",
+        "question": "Apa yang terjadi saat kode berikut dieksekusi?",
+        "code": "class Mahasiswa {\n  String nama;\n  void sapa() { System.out.println(\"Halo, \" + nama); }\n}\n// main:\nMahasiswa m = null;\nm.sapa();",
+        "options": [
+            "Output: Halo, null",
+            "NullPointerException saat runtime",
+            "Compile error: m belum diinisialisasi",
+            "Output: Halo,",
+            "StackOverflowError"
+        ],
+        "correct": 1,
+        "explanation": "📌 NullPointerException:\n• Mahasiswa m = null → m tidak menunjuk ke objek manapun.\n• m.sapa() → mencoba memanggil method pada referensi null.\n• Runtime error: java.lang.NullPointerException\n• Harus m = new Mahasiswa(); dulu sebelum memanggil method.\n\n🎯 Jawaban: Opsi B."
     },
     {
-      "id": "uas_24",
-      "topic": "Stable Sort Definition",
-      "question": "Apa arti istilah Stable Sort pada algoritma pengurutan?",
-      "code": "// Sorting Stability",
-      "options": [
-        "Algoritma tidak pernah mengalami eror memori",
-        "Algoritma mempertahankan urutan relatif dari elemen yang bernilai sama",
-        "Kecepatan eksekusi selalu konstan",
-        "Tidak butuh memori tambahan"
-      ],
-      "correct": 1,
-      "explanation": "📌 Konsep Kilat:\nStable Sort menjamin bahwa dua elemen dengan nilai kembar akan tetap mempertahankan urutan relatif aslinya setelah diurutkan.\n\n🎯 Jawaban Akhir:\nOpsi B."
+        "id": "uas_24",
+        "topic": "OOP: Constructor Default & Eksplisit",
+        "question": "Apa yang terjadi pada kode berikut?",
+        "code": "class Kucing {\n  String nama;\n  Kucing(String n) { this.nama = n; }\n}\n// main:\nKucing k = new Kucing();",
+        "options": [
+            "Output: null",
+            "Runtime error: NullPointerException",
+            "Berhasil membuat objek dengan nama = null",
+            "Compile error: constructor Kucing() tidak ditemukan",
+            "Compile error: nama tidak diinisialisasi"
+        ],
+        "correct": 3,
+        "explanation": "📌 Default Constructor:\n• Jika programmer menulis setidaknya SATU konstruktor eksplisit, compiler TIDAK membuat default constructor.\n• Kucing(String n) sudah ditulis → Kucing() tidak ada.\n• new Kucing() → COMPILE ERROR: no suitable constructor found.\n\n🎯 Jawaban: Opsi D."
     },
     {
-      "id": "uas_25",
-      "topic": "Variabel static",
-      "question": "Berapa nilai yang dicetak oleh program pelacak objek berikut?",
-      "code": "class Mobil {\n    static int total = 0;\n    Mobil() { total++; }\n}\npublic class Demo {\n    public static void main(String[] args) {\n        new Mobil(); new Mobil(); new Mobil();\n        System.out.println(Mobil.total);\n    }\n}",
-      "options": [
-        "1",
-        "3",
-        "0",
-        "Compile error"
-      ],
-      "correct": 1,
-      "explanation": "📌 Konsep Kilat:\nKeyword static mengikat variabel ke level Class. Hanya ada 1 kotak variabel total yang dibagi bersama oleh seluruh objek. Tiga kali instansiasi membuat total bernilai 3.\n\n🎯 Jawaban Akhir:\n3."
+        "id": "uas_25",
+        "topic": "OOP: this() Constructor Chaining",
+        "question": "Apa output kode berikut?",
+        "code": "class Box {\n  int w, h;\n  Box() { this(1, 1); System.out.println(\"default box\"); }\n  Box(int w, int h) { this.w = w; this.h = h; System.out.println(\"box \" + w + \"x\" + h); }\n}\n// main:\nBox b = new Box();",
+        "options": [
+            "default box\nbox 1x1",
+            "box 1x1",
+            "default box",
+            "Compile error: recursive constructor call",
+            "box 1x1\ndefault box"
+        ],
+        "correct": 4,
+        "explanation": "📌 Constructor Chaining dengan this(...):\n• new Box() → masuk Box()\n• this(1,1) HARUS jadi baris pertama → memanggil Box(int,int) dulu\n• Box(int,int) mencetak \"box 1x1\"\n• Kembali ke Box() → mencetak \"default box\"\n\n🎯 Jawaban: box 1x1 → default box (Opsi E)."
     },
     {
-      "id": "uas_26",
-      "topic": "Akses Method static ke Instance",
-      "question": "Mengapa baris kode pada method static berikut menyebabkan COMPILE ERROR?",
-      "code": "public class Mahasiswa {\n    String nama = \"Budi\";\n    public static void sapa() {\n        System.out.println(\"Halo \" + nama);\n    }\n}",
-      "options": [
-        "String tidak boleh digabung dengan 'Halo'",
-        "Method static tidak dapat mengakses variabel non-static tanpa objek",
-        "Nama method harus diawali huruf besar",
-        "Keyword static hanya boleh di main"
-      ],
-      "correct": 1,
-      "explanation": "📌 Konsep Kilat:\nMethod static hidup di level Class sejak awal sebelum objek dibuat, sehingga tidak boleh memanggil variabel instance non-static secara langsung tanpa instansiasi objek.\n\n🎯 Jawaban Akhir:\nOpsi B."
+        "id": "uas_26",
+        "topic": "Static: main Method",
+        "question": "Mengapa method main di Java harus dideklarasikan sebagai static?",
+        "code": "public class Program {\n  public static void main(String[] args) {\n    // titik masuk program\n  }\n}",
+        "options": [
+            "Karena main harus dapat mengembalikan nilai",
+            "Karena main dipanggil oleh JVM sebelum ada objek yang dibuat",
+            "Karena main hanya bisa diakses dalam package yang sama",
+            "Karena static mencegah override method main",
+            "Karena main tidak memiliki parameter"
+        ],
+        "correct": 1,
+        "explanation": "📌 Alasan main static:\n• JVM memulai eksekusi program dengan memanggil main() SEBELUM ada objek yang dibuat.\n• Tanpa instance, hanya method static yang bisa dipanggil langsung via kelas.\n• Jika main tidak static, JVM harus buat objek dulu → tapi siapa yang membuatnya?\n\n🎯 Jawaban: Opsi B."
     },
     {
-      "id": "uas_27",
-      "topic": "Nilai Default Field Instance",
-      "question": "Nilai default apakah yang tersimpan pada field berikut saat new Buku() dipanggil?",
-      "code": "class Buku {\n    String judul;\n    int halaman;\n    boolean dipinjam;\n}",
-      "options": [
-        "judul = \"\", halaman = 0, dipinjam = true",
-        "judul = null, halaman = 0, dipinjam = false",
-        "judul = null, halaman = null, dipinjam = null",
-        "Compile error"
-      ],
-      "correct": 1,
-      "explanation": "📌 Konsep Kilat:\nNilai default bawaan field di Java:\n• Objek referensi (String) = null\n• Angka integer = 0\n• Boolean = false.\n\n🎯 Jawaban Akhir:\njudul = null, halaman = 0, dipinjam = false."
+        "id": "uas_27",
+        "topic": "Enkapsulasi: Private Constructor",
+        "question": "Apa efek dari constructor yang dideklarasikan private?",
+        "code": "class Singleton {\n  private static Singleton instance = null;\n  private Singleton() { }\n  public static Singleton getInstance() {\n    if (instance == null) instance = new Singleton();\n    return instance;\n  }\n}",
+        "options": [
+            "Membuat kelas tidak dapat diwariskan",
+            "Menyebabkan compile error karena constructor tidak boleh private",
+            "Membuat constructor dapat diakses dari semua kelas",
+            "Membuat objek hanya bisa dibuat satu kali dari mana saja",
+            "Mencegah instansiasi objek dari kelas lain (hanya bisa dibuat dari dalam kelas)"
+        ],
+        "correct": 4,
+        "explanation": "📌 Private Constructor:\n• Mencegah kode luar kelas menginstansiasi objek dengan new Singleton().\n• Ini pola Singleton: hanya satu objek yang dapat dibuat, dikontrol lewat static method.\n• Tidak ada larangan teknis constructor private.\n\n🎯 Jawaban: Opsi E."
     },
     {
-      "id": "uas_28",
-      "topic": "NullPointerException",
-      "question": "Apa yang terjadi saat baris kedua kode berikut dijalankan?",
-      "code": "String[] daftar = new String[3];\nSystem.out.println(daftar[0].toUpperCase());",
-      "options": [
-        "Mencetak string kosong",
-        "Mencetak null",
-        "Melempar java.lang.NullPointerException saat runtime",
-        "Compile error"
-      ],
-      "correct": 2,
-      "explanation": "📌 Konsep Kilat:\ndaftar[0] bernilai null. Memanggil method apapun pada referensi null akan langsung memicu java.lang.NullPointerException saat runtime!\n\n🎯 Jawaban Akhir:\nMelempar java.lang.NullPointerException."
+        "id": "uas_28",
+        "topic": "OOP: instanceof Operator",
+        "question": "Apa output kode berikut?",
+        "code": "class Hewan { }\nclass Kucing extends Hewan { }\n// main:\nKucing k = new Kucing();\nSystem.out.println(k instanceof Kucing);\nSystem.out.println(k instanceof Hewan);",
+        "options": [
+            "true\nfalse",
+            "false\ntrue",
+            "true\ntrue",
+            "false\nfalse",
+            "Compile error"
+        ],
+        "correct": 2,
+        "explanation": "📌 instanceof:\n• k instanceof Kucing → k adalah objek Kucing → true\n• k instanceof Hewan → Kucing extends Hewan, jadi Kucing IS-A Hewan → true\n• instanceof memeriksa rantai pewarisan (inheritance hierarchy).\n\n🎯 Jawaban: true\\ntrue (Opsi C)."
     },
     {
-      "id": "uas_29",
-      "topic": "Enkapsulasi & Validasi Data",
-      "question": "Apa tujuan utama menyetel atribut class menjadi private dan menyediakan setter/getter?",
-      "code": "class AkunBank {\n    private double saldo;\n    public void setor(double jumlah) {\n        if (jumlah > 0) saldo += jumlah;\n    }\n}",
-      "options": [
-        "Agar program dua kali lebih cepat",
-        "Melindungi integritas data (Enkapsulasi) dari manipulasi langsung yang tidak sah",
-        "Syarat wajib kompilasi",
-        "Menghemat memori RAM"
-      ],
-      "correct": 1,
-      "explanation": "📌 Konsep Kilat:\nEnkapsulasi menyembunyikan data internal dengan modifier private agar mutasi data wajib melewati gerbang validasi (setter) yang sah.\n\n🎯 Jawaban Akhir:\nOpsi B."
+        "id": "uas_29",
+        "topic": "Rekursi: Jumlah Panggilan",
+        "question": "Berapa kali method pangkat dipanggil (termasuk pemanggilan pertama)?",
+        "code": "static int pangkat(int base, int exp) {\n  if (exp == 0) return 1;\n  return base * pangkat(base, exp - 1);\n}\n// main:\nSystem.out.println(pangkat(2, 4));",
+        "options": [
+            "5",
+            "4",
+            "16",
+            "2",
+            "8"
+        ],
+        "correct": 0,
+        "explanation": "📌 Tracing pangkat(2,4):\n1. pangkat(2,4) → 2 × pangkat(2,3)\n2. pangkat(2,3) → 2 × pangkat(2,2)\n3. pangkat(2,2) → 2 × pangkat(2,1)\n4. pangkat(2,1) → 2 × pangkat(2,0)\n5. pangkat(2,0) → return 1 (base case)\n\nTotal pemanggilan: 5 kali (exp+1 = 4+1 = 5)\nHasil: 2×2×2×2×1 = 16\n\n🎯 Jawaban: 5 (Opsi A)."
     },
     {
-      "id": "uas_30",
-      "topic": "Constructor Chaining this()",
-      "question": "Aturan manakah yang WAJIB dipatuhi saat memanggil konstruktor lain menggunakan this()?",
-      "code": "class Pegawai {\n    String nama;\n    int gaji;\n    Pegawai(String nama) {\n        this(nama, 5000000);\n    }\n    Pegawai(String nama, int gaji) {\n        this.nama = nama; this.gaji = gaji;\n    }\n}",
-      "options": [
-        "Panggilan this() wajib berada di BARIS PERTAMA badan konstruktor",
-        "Panggilan this() harus di baris paling akhir",
-        "Hanya boleh di method static",
-        "Tidak boleh ada parameter"
-      ],
-      "correct": 0,
-      "explanation": "📌 Konsep Kilat:\nPanggilan antar-konstruktor menggunakan this(...) di Java WAJIB menjadi perintah pertama (first statement) di dalam konstruktor.\n\n🎯 Jawaban Akhir:\nPanggilan this() wajib berada di BARIS PERTAMA badan konstruktor."
+        "id": "uas_30",
+        "topic": "Method: Return Value & Expression",
+        "question": "Apa output kode berikut?",
+        "code": "static int max(int a, int b) {\n  return (a > b) ? a : b;\n}\n// main:\nint hasil = max(3, 7) + max(10, 4);\nSystem.out.println(hasil);",
+        "options": [
+            "14",
+            "21",
+            "10",
+            "17",
+            "7"
+        ],
+        "correct": 3,
+        "explanation": "📌 Method sebagai ekspresi:\n• max(3, 7) → 3 > 7 false → return 7\n• max(10, 4) → 10 > 4 true → return 10\n• hasil = 7 + 10 = 17\n\n🎯 Jawaban: 17 (Opsi D)."
+    },
+    {
+        "id": "uas_31",
+        "topic": "OOP: Perbedaan Prosedural vs OOP",
+        "question": "Mana pernyataan yang PALING TEPAT membedakan paradigma prosedural dan OOP?",
+        "code": "// Prosedural:\nvoid tambahSaldo(double[] rekening, double jumlah) { rekening[0] += jumlah; }\n// OOP:\nclass Rekening { private double saldo; void tambah(double jml) { saldo += jml; } }",
+        "options": [
+            "OOP lebih cepat dieksekusi daripada prosedural",
+            "Prosedural tidak dapat menggunakan array, OOP bisa",
+            "OOP menyatukan data dan perilaku dalam satu unit (objek), prosedural memisahkannya",
+            "OOP tidak memiliki fungsi, hanya method",
+            "Prosedural lebih modern daripada OOP"
+        ],
+        "correct": 2,
+        "explanation": "📌 Prosedural vs OOP:\n• Prosedural: data (variabel) dan proses (fungsi) terpisah. Fungsi menerima data sebagai parameter.\n• OOP: data (atribut) dan perilaku (method) digabung dalam objek. Fokus pada \"apa saja objeknya?\"\n• Contoh: rekening.tambah(100) vs tambahSaldo(rekening, 100)\n\n🎯 Jawaban: Opsi C."
+    },
+    {
+        "id": "uas_32",
+        "topic": "Constructor: Initializer Block",
+        "question": "Apa output kode berikut?",
+        "code": "class Demo {\n  int x;\n  { x = 5; System.out.println(\"initializer: \" + x); }\n  Demo() { System.out.println(\"constructor: \" + x); }\n}\n// main:\nDemo d = new Demo();",
+        "options": [
+            "initializer: 5\nconstructor: 5",
+            "constructor: 5\ninitializer: 5",
+            "constructor: 0\ninitializer: 5",
+            "initializer: 0\nconstructor: 5",
+            "Compile error"
+        ],
+        "correct": 0,
+        "explanation": "📌 Initializer Block:\n• Blok { } tanpa nama di dalam kelas = instance initializer.\n• Dijalankan SEBELUM konstruktor setiap kali objek dibuat.\n• Urutan: initializer block → constructor\n• x = 5 di initializer → println \"initializer: 5\"\n• Lalu constructor → println \"constructor: 5\"\n\n🎯 Jawaban: Opsi A."
+    },
+    {
+        "id": "uas_33",
+        "topic": "Static: Akses Static dari Instance",
+        "question": "Apa output kode berikut?",
+        "code": "class Hitung {\n  static int total = 0;\n  Hitung() { total++; }\n}\n// main:\nHitung h1 = new Hitung();\nHitung h2 = new Hitung();\nHitung h3 = new Hitung();\nSystem.out.println(Hitung.total);",
+        "options": [
+            "1",
+            "3",
+            "0",
+            "2",
+            "Compile error: cannot access static via instance"
+        ],
+        "correct": 1,
+        "explanation": "📌 Static counter:\n• total adalah static → dibagi semua objek.\n• h1 dibuat → total++ → total = 1\n• h2 dibuat → total++ → total = 2\n• h3 dibuat → total++ → total = 3\n• Hitung.total → 3\n\n🎯 Jawaban: 3 (Opsi B)."
+    },
+    {
+        "id": "uas_34",
+        "topic": "Method: Multiple Return Statements",
+        "question": "Apa output kode berikut?",
+        "code": "static String grade(int nilai) {\n  if (nilai >= 90) return \"A\";\n  if (nilai >= 80) return \"B\";\n  if (nilai >= 70) return \"C\";\n  return \"D\";\n}\n// main:\nSystem.out.println(grade(85));\nSystem.out.println(grade(65));",
+        "options": [
+            "B\nC",
+            "A\nD",
+            "C\nD",
+            "B\nD",
+            "Compile error: multiple return statements"
+        ],
+        "correct": 3,
+        "explanation": "📌 Multiple return:\n• Java mengizinkan lebih dari satu return dalam satu method (legal).\n• grade(85): 85 >= 90? No. 85 >= 80? Yes → return \"B\"\n• grade(65): 65 >= 90? No. 65 >= 80? No. 65 >= 70? No → return \"D\"\n\n🎯 Jawaban: B\\nD (Opsi D)."
+    },
+    {
+        "id": "uas_35",
+        "topic": "Rekursi vs Iterasi: Perbandingan",
+        "question": "Mana pernyataan yang BENAR tentang perbedaan rekursi dan iterasi?",
+        "code": "// Rekursi:\nstatic int sumRec(int n) { return n<=0 ? 0 : n + sumRec(n-1); }\n// Iterasi:\nstatic int sumIter(int n) { int s=0; for(int i=1;i<=n;i++) s+=i; return s; }",
+        "options": [
+            "Rekursi selalu lebih cepat dari iterasi",
+            "Iterasi tidak dapat menggantikan rekursi",
+            "Rekursi tidak membutuhkan base case",
+            "Iterasi menggunakan call stack yang lebih banyak",
+            "Rekursi menggunakan lebih banyak memori (stack frame) dibanding iterasi"
+        ],
+        "correct": 4,
+        "explanation": "📌 Rekursi vs Iterasi:\n• Rekursi: tiap pemanggilan membuat stack frame baru → lebih boros memori.\n• Iterasi: menggunakan loop dengan variabel tunggal → hemat memori.\n• Rekursi digunakan saat logika lebih jelas atau masalah secara alami rekursif.\n• Tanpa base case → StackOverflowError.\n\n🎯 Jawaban: Opsi E."
+    },
+    {
+        "id": "uas_36",
+        "topic": "OOP: Tracing Objek & Atribut",
+        "question": "Apa output kode berikut?",
+        "code": "class Mahasiswa {\n  String nama;\n  int nilai;\n  Mahasiswa(String n, int v) { nama = n; nilai = v; }\n  void tampil() { System.out.println(nama + \": \" + nilai); }\n}\n// main:\nMahasiswa m1 = new Mahasiswa(\"Budi\", 80);\nMahasiswa m2 = new Mahasiswa(\"Sari\", 90);\nm1.nilai = m2.nilai;\nm1.tampil();",
+        "options": [
+            "Budi: 80",
+            "Budi: 90",
+            "Sari: 90",
+            "Budi: 0",
+            "Compile error"
+        ],
+        "correct": 1,
+        "explanation": "📌 Tracing atribut:\n• m1 = Mahasiswa(\"Budi\", 80) → m1.nama=\"Budi\", m1.nilai=80\n• m2 = Mahasiswa(\"Sari\", 90) → m2.nilai=90\n• m1.nilai = m2.nilai → m1.nilai = 90 (nilai m2 disalin ke m1)\n• m1.tampil() → \"Budi: 90\"\n\n🎯 Jawaban: Opsi B."
+    },
+    {
+        "id": "uas_37",
+        "topic": "Method: Void vs Return",
+        "question": "Mana pernyataan yang BENAR tentang kode berikut?",
+        "code": "static void prosedur(int x) { x *= 2; return; }\nstatic int fungsi(int x) { return x * 2; }\n// main:\nint a = 5;\nprosedur(a);\nSystem.out.println(a);\nSystem.out.println(fungsi(a));",
+        "options": [
+            "10\n10",
+            "5\n5",
+            "10\n5",
+            "Compile error: return; not allowed in void method",
+            "5\n10"
+        ],
+        "correct": 4,
+        "explanation": "📌 Void vs Return:\n• prosedur(a): x adalah salinan, x*=2 tidak mempengaruhi a. a tetap 5.\n• fungsi(a): mengembalikan nilai 5*2=10, tidak mengubah a.\n• return; dalam void method adalah LEGAL (keluar awal dari method).\n• Output: a=5, fungsi(5)=10 → \"5\\n10\"\n\n🎯 Jawaban: Opsi E."
+    },
+    {
+        "id": "uas_38",
+        "topic": "OOP: UML Class Diagram",
+        "question": "Mana deklarasi kelas Java yang sesuai dengan notasi UML: Mahasiswa | -npm: String | -ipk: double | +getNpm(): String |?",
+        "code": "// Pilih implementasi yang sesuai:",
+        "options": [
+            "class Mahasiswa { public String npm; public double ipk; private String getNpm() { return npm; } }",
+            "class Mahasiswa { String npm; double ipk; String getNpm() { return npm; } }",
+            "class Mahasiswa { private String npm; private double ipk; public String getNpm() { return npm; } }",
+            "class Mahasiswa { private String npm; public double ipk; private String getNpm() { return npm; } }",
+            "class mahasiswa { private String npm; private double ipk; public String getNpm() { return npm; } }"
+        ],
+        "correct": 2,
+        "explanation": "📌 Notasi UML:\n• \"-\" = private: npm dan ipk harus private.\n• \"+\" = public: getNpm() harus public.\n• Nama kelas dimulai kapital: Mahasiswa (bukan mahasiswa).\n• Opsi C memenuhi semua syarat.\n• Opsi C: \"mahasiswa\" lowercase → tidak konvensional (tapi sebenarnya compile; namun nama kelas harus sama dengan nama file).\n\n🎯 Jawaban: Opsi C."
+    },
+    {
+        "id": "uas_39",
+        "topic": "Static: Pemanggilan Method Static vs Non-Static",
+        "question": "Mana pemanggilan yang BENAR untuk method static dan non-static?",
+        "code": "class Kalkulator {\n  static int tambah(int a, int b) { return a + b; }\n  int kali(int a, int b) { return a * b; }\n}",
+        "options": [
+            "Kalkulator.tambah(3,4) dan new Kalkulator().kali(3,4)",
+            "new Kalkulator().tambah(3,4) dan Kalkulator.kali(3,4)",
+            "Kalkulator.tambah(3,4) dan Kalkulator.kali(3,4)",
+            "new Kalkulator().tambah(3,4) dan new Kalkulator().kali(3,4)",
+            "tambah(3,4) dan kali(3,4)"
+        ],
+        "correct": 0,
+        "explanation": "📌 Aturan pemanggilan:\n• Method static → NamaKelas.method() (tidak perlu objek)\n• Method non-static → objek.method() (butuh instance)\n• Kalkulator.tambah(3,4): static → benar\n• new Kalkulator().kali(3,4): non-static → butuh objek → benar\n• Opsi A: kali dipanggil static → compile error\n\n🎯 Jawaban: Opsi A."
+    },
+    {
+        "id": "uas_40",
+        "topic": "OOP: Enkapsulasi & Setter Validation",
+        "question": "Apa output kode berikut?",
+        "code": "class Produk {\n  private int stok;\n  void setStok(int s) { if (s >= 0) stok = s; }\n  int getStok() { return stok; }\n}\n// main:\nProduk p = new Produk();\np.setStok(-5);\nSystem.out.println(p.getStok());\np.setStok(100);\nSystem.out.println(p.getStok());",
+        "options": [
+            "-5\n100",
+            "0\n0",
+            "Compile error: stok is private",
+            "0\n100",
+            "-5\n-5"
+        ],
+        "correct": 3,
+        "explanation": "📌 Setter dengan validasi:\n• stok awal = 0 (default int)\n• setStok(-5): -5 >= 0? false → stok TIDAK diubah → tetap 0\n• getStok() → 0\n• setStok(100): 100 >= 0? true → stok = 100\n• getStok() → 100\n\n🎯 Jawaban: 0\\n100 (Opsi D)."
+    },
+    {
+        "id": "uas_41",
+        "topic": "Rekursi: Tracing Step-by-Step",
+        "question": "Apa output kode berikut?",
+        "code": "static void cetak(int n) {\n  if (n == 0) return;\n  System.out.print(n + \" \");\n  cetak(n - 1);\n}\n// main:\ncetak(4);",
+        "options": [
+            "1 2 3 4",
+            "4 3 2 1 0",
+            "4 3 2 1",
+            "0 1 2 3 4",
+            "Stack overflow error"
+        ],
+        "correct": 2,
+        "explanation": "📌 Tracing cetak(4):\n1. cetak(4): print \"4 \", lalu cetak(3)\n2. cetak(3): print \"3 \", lalu cetak(2)\n3. cetak(2): print \"2 \", lalu cetak(1)\n4. cetak(1): print \"1 \", lalu cetak(0)\n5. cetak(0): n==0 → return (tidak print)\n\nOutput: \"4 3 2 1\"\n\n🎯 Jawaban: Opsi C."
+    },
+    {
+        "id": "uas_42",
+        "topic": "OOP: Two Objects & Independence",
+        "question": "Apa output kode berikut?",
+        "code": "class Counter {\n  int count = 0;\n  void increment() { count++; }\n}\n// main:\nCounter a = new Counter();\nCounter b = new Counter();\na.increment(); a.increment();\nb.increment();\nSystem.out.println(a.count + \" \" + b.count);",
+        "options": [
+            "2 1",
+            "3 3",
+            "2 2",
+            "1 1",
+            "3 1"
+        ],
+        "correct": 0,
+        "explanation": "📌 Independence Objek:\n• a dan b adalah dua objek terpisah, masing-masing punya count sendiri.\n• a.increment() 2x → a.count = 2\n• b.increment() 1x → b.count = 1\n• Output: \"2 1\"\n\n🎯 Jawaban: Opsi A."
+    },
+    {
+        "id": "uas_43",
+        "topic": "Method: Stack Frame & Local Variable",
+        "question": "Apa output kode berikut?",
+        "code": "static int hitung(int n) {\n  int hasil = n * 2;\n  if (n > 1) hasil += hitung(n - 1);\n  return hasil;\n}\n// main:\nSystem.out.println(hitung(3));",
+        "options": [
+            "6",
+            "12",
+            "10",
+            "18",
+            "8"
+        ],
+        "correct": 1,
+        "explanation": "📌 Tracing dengan local variable:\n• hitung(1): hasil = 1*2 = 2, 1>1? No → return 2\n• hitung(2): hasil = 2*2 = 4, 2>1? Yes → hasil += hitung(1) = 4+2 = 6, return 6\n• hitung(3): hasil = 3*2 = 6, 3>1? Yes → hasil += hitung(2) = 6+6 = 12, return 12\n\n🎯 Jawaban: 12 (Opsi B)."
+    },
+    {
+        "id": "uas_44",
+        "topic": "OOP: Konstruktor & this() chaining output",
+        "question": "Apa output kode berikut?",
+        "code": "class Motor {\n  Motor() { this(\"Honda\"); System.out.println(\"Motor default\"); }\n  Motor(String merk) { System.out.println(\"Motor \" + merk); }\n}\n// main:\nnew Motor();",
+        "options": [
+            "Motor default\nMotor Honda",
+            "Motor Honda",
+            "Motor default",
+            "Motor Honda\nMotor default",
+            "Compile error"
+        ],
+        "correct": 3,
+        "explanation": "📌 Constructor Chaining:\n• new Motor() → masuk Motor()\n• this(\"Honda\") pada baris pertama → delegasi ke Motor(String) DULU\n• Motor(String): cetak \"Motor Honda\"\n• Balik ke Motor() → cetak \"Motor default\"\n\nUrutan: \"Motor Honda\" → \"Motor default\"\n\n🎯 Jawaban: Opsi D."
+    },
+    {
+        "id": "uas_45",
+        "topic": "Enkapsulasi: Protected Access",
+        "question": "Mana pernyataan yang BENAR tentang access modifier protected?",
+        "code": "// package A:\nclass Hewan { protected int nyawa = 3; }\n// package A:\nclass Kucing extends Hewan { void tampil() { System.out.println(nyawa); } }\n// package B:\nclass TestB { void uji(Hewan h) { System.out.println(h.nyawa); } }",
+        "options": [
+            "Semua kelas bisa akses nyawa karena protected lebih terbuka dari default",
+            "Hanya Hewan yang bisa akses nyawa",
+            "TestB bisa akses nyawa melalui instance Hewan dari package lain",
+            "Protected sama dengan public, semua bisa akses",
+            "Kucing bisa akses nyawa (subclass), TestB tidak bisa akses nyawa (package berbeda & bukan subclass)"
+        ],
+        "correct": 4,
+        "explanation": "📌 Protected Access:\n• Dapat diakses oleh: kelas yang sama, kelas dalam package yang sama, dan subclass (meskipun beda package).\n• Kucing extends Hewan → dapat akses protected nyawa ✓\n• TestB di package B, bukan subclass → TIDAK bisa akses h.nyawa dari luar ✗\n\n🎯 Jawaban: Opsi E."
+    },
+    {
+        "id": "uas_46",
+        "topic": "OOP: Array of Objects",
+        "question": "Apa output kode berikut?",
+        "code": "class Nilai {\n  int angka;\n  Nilai(int a) { angka = a; }\n}\n// main:\nNilai[] arr = new Nilai[3];\narr[0] = new Nilai(10);\narr[1] = new Nilai(20);\narr[2] = new Nilai(30);\nint total = 0;\nfor (Nilai n : arr) total += n.angka;\nSystem.out.println(total);",
+        "options": [
+            "30",
+            "60",
+            "NullPointerException",
+            "0",
+            "Compile error"
+        ],
+        "correct": 1,
+        "explanation": "📌 Array of Objects:\n• new Nilai[3] → array berisi 3 referensi null.\n• arr[0..2] diisi objek Nilai.\n• for-each loop menjumlahkan angka: 10 + 20 + 30 = 60.\n\n🎯 Jawaban: 60 (Opsi B)."
+    },
+    {
+        "id": "uas_47",
+        "topic": "Static: Static Method Restriction",
+        "question": "Kode berikut bermasalah. Baris mana yang menyebabkan compile error?",
+        "code": "class Demo {\n  int a = 10;             // baris 2\n  static int b = 20;     // baris 3\n  static void uji() {\n    System.out.println(b);     // baris 5\n    System.out.println(a);     // baris 6 - ?\n    Demo d = new Demo();\n    System.out.println(d.a);   // baris 8\n  }\n}",
+        "options": [
+            "Baris 5: b bukan static",
+            "Baris 8: d.a tidak bisa diakses",
+            "Baris 2: a harus static",
+            "Tidak ada error",
+            "Baris 6: cannot make a static reference to non-static field a"
+        ],
+        "correct": 4,
+        "explanation": "📌 Static restriction:\n• Baris 5: b static → dapat diakses langsung di static method ✓\n• Baris 6: a non-static (instance variable) → TIDAK bisa diakses langsung dalam static context → COMPILE ERROR\n• Baris 8: melalui objek d (instance) → akses d.a valid ✓\n\n🎯 Jawaban: Baris 6 (Opsi E)."
+    },
+    {
+        "id": "uas_48",
+        "topic": "Rekursi: Fibonacci Output Chain",
+        "question": "Apa output kode berikut?",
+        "code": "static int fib(int n) {\n  if (n <= 1) return n;\n  return fib(n-1) + fib(n-2);\n}\n// main:\nfor (int i = 0; i < 5; i++)\n  System.out.print(fib(i) + \" \");",
+        "options": [
+            "1 1 2 3 5",
+            "0 1 2 3 5",
+            "0 1 1 2 3",
+            "1 2 3 5 8",
+            "0 0 1 1 2"
+        ],
+        "correct": 2,
+        "explanation": "📌 Deret Fibonacci dimulai dari fib(0):\n• fib(0) = 0\n• fib(1) = 1\n• fib(2) = fib(1)+fib(0) = 1+0 = 1\n• fib(3) = fib(2)+fib(1) = 1+1 = 2\n• fib(4) = fib(3)+fib(2) = 2+1 = 3\n\nOutput: \"0 1 1 2 3 \"\n\n🎯 Jawaban: Opsi C."
+    },
+    {
+        "id": "uas_49",
+        "topic": "OOP: Object Equality (== vs equals)",
+        "question": "Apa output kode berikut?",
+        "code": "class Poin {\n  int x, y;\n  Poin(int x, int y) { this.x = x; this.y = y; }\n}\n// main:\nPoin p1 = new Poin(1, 2);\nPoin p2 = new Poin(1, 2);\nPoin p3 = p1;\nSystem.out.println(p1 == p2);\nSystem.out.println(p1 == p3);",
+        "options": [
+            "false\ntrue",
+            "true\ntrue",
+            "false\nfalse",
+            "true\nfalse",
+            "Compile error"
+        ],
+        "correct": 0,
+        "explanation": "📌 Operator == pada objek membandingkan REFERENSI (alamat memori), bukan isi:\n• p1 = new Poin(1,2) → objek baru di alamat A\n• p2 = new Poin(1,2) → objek baru di alamat B (berbeda!)\n• p3 = p1 → p3 menunjuk ke alamat A yang SAMA dengan p1\n• p1 == p2 → A == B → false\n• p1 == p3 → A == A → true\n\n🎯 Jawaban: false\\ntrue (Opsi A)."
+    },
+    {
+        "id": "uas_50",
+        "topic": "Rekursi & OOP Kombinasi: Tracing Final",
+        "question": "Apa output kode berikut?",
+        "code": "class Hitung {\n  static int pangkat(int b, int e) {\n    if (e == 0) return 1;\n    return b * pangkat(b, e - 1);\n  }\n  int kuadrat(int x) { return pangkat(x, 2); }\n}\n// main:\nHitung h = new Hitung();\nSystem.out.println(h.kuadrat(3));\nSystem.out.println(Hitung.pangkat(2, 5));",
+        "options": [
+            "6\n32",
+            "9\n10",
+            "6\n10",
+            "9\n32",
+            "Compile error: cannot call static from instance"
+        ],
+        "correct": 3,
+        "explanation": "📌 Kombinasi rekursi & OOP:\n• h.kuadrat(3) → pangkat(3, 2)\n  • pangkat(3,2) = 3 × pangkat(3,1) = 3 × 3 × pangkat(3,0) = 3 × 3 × 1 = 9\n• Hitung.pangkat(2, 5) → 2×2×2×2×2×1 = 32\n• Memanggil h.kuadrat (non-static dari instance) → valid\n• Hitung.pangkat (static dari kelas) → valid\n\n🎯 Jawaban: 9\\n32 (Opsi D)."
     }
-  ]
+]
 };
 export const MODULE_NAMES = {
   "kuis2": "🎯 SIMULASI & PREDIKSI KUIS 2 (Method, Rekursi, Array 2D & OOP)",
   "kuis1": "🎯 Kuis 1 (25 Soal Asli)",
   "uts": "🏆 UTS Kampus (40 Soal Asli)",
-  "uas": "🎓 Simulasi UAS (30 Soal)",
+  "uas": "🎓 PREDIKSI BOCORAN UAS (50 Soal - OOP, Method, Rekursi & Static)",
   "modul1": "1. Variabel & Tipe Data",
   "modul2": "2. Operator & Logika",
   "modul3": "3. Struktur Seleksi",
@@ -3291,3 +2867,70 @@ export const MODULE_NAMES = {
   "modul6": "6. Method & Call Stack",
   "modul7": "7. Paradigma OOP"
 };
+
+
+export const DIKTAT = [
+  {
+    "title": "1. Paradigma OOP vs Prosedural & Konsep Dasar Class/Objek",
+    "points": [
+      "Perbedaan Paradigma: Prosedural memisahkan data (variabel) dan proses (fungsi/prosedur) dengan fokus 'Apa saja langkah prosesnya?'. OOP menyatukan state/data (atribut) dan behavior/proses (method) dalam satu kesatuan bernama Objek, dengan fokus 'Apa saja entitas objeknya?'.",
+      "Class vs Objek: Class adalah cetakan/blueprint logis (disimpan dalam berkas .java sesuai nama kelas). Objek adalah wujud instance konkret di memori Heap yang dialokasikan menggunakan operator 'new'.",
+      "Pemeriksaan Tipe dengan 'instanceof': Operator 'obj instanceof NamaKelas' mengecek apakah objek merupakan instance dari kelas tersebut atau kelas turunannya (inheritance).",
+      "Perbandingan Kesamaan Objek (== vs .equals()): Operator == membandingkan alamat referensi memori (pointer Heap). Dua objek hasil 'new' terpisah (p1 == p2) SELALU bernilai false meskipun isi atributnya identik. Gunakan .equals() untuk membandingkan kesamaan nilai/state internal objek.",
+      "Notasi Standar UML Class Diagram: Baris 1: Nama Kelas. Baris 2: Atribut dengan visibilitas (- private, # protected, ~ default, + public, format: 'nama: Tipe'). Baris 3: Method (format: 'nama(param: Tipe): TipeKembalian')."
+    ]
+  },
+  {
+    "title": "2. Konstruktor, Overloading, Variable Shadowing & 'this'",
+    "points": [
+      "Aturan Dasar Konstruktor: Bernama PERSIS sama dengan nama kelas, TIDAK memiliki return type (bahkan bukan void), dan dieksekusi secara otomatis saat instansiasi 'new'. Digunakan untuk menginisialisasi state objek dan atribut final.",
+      "Default Constructor vs Eksplisit: Jika programmer tidak menulis konstruktor sama sekali, Java compiler menyisipkan default constructor kosong tanpa parameter secara otomatis. Namun, jika programmer menulis SATU saja konstruktor berparameter, default constructor TIDAK dibuat otomatis.",
+      "Constructor Overloading: Mendukung lebih dari satu konstruktor dalam satu kelas. Syarat keabsahan overloading: JUMLAH, TIPE DATA, atau URUTAN tipe data parameter harus berbeda. Mengganti nama parameter saja (misal: 'public Demo(int a)' vs 'public Demo(int b)') TIDAK sah dan menyebabkan COMPILE ERROR (duplicate method).",
+      "Variable Shadowing & Keyword 'this': Jika nama parameter sama dengan nama atribut kelas, parameter lokal akan membayangi (shadowing) atribut kelas. Penulisan 'warna = warna;' menyebabkan parameter menimpa dirinya sendiri, sehingga atribut objek tetap bernilai default (null/0). Gunakan 'this.warna = warna;' untuk merujuk langsung ke field instance.",
+      "Constructor Chaining dengan 'this(...)': Memanggil konstruktor lain dalam kelas yang sama untuk menghindari duplikasi kode. Syarat mutlak: pernyataan this(...) WAJIB berada di baris pertama badan konstruktor.",
+      "Instance Initializer Block ({ ... }): Blok instruksi tanpa nama di dalam tubuh kelas yang selalu dieksekusi SEBELUM konstruktor setiap kali objek baru dibuat."
+    ]
+  },
+  {
+    "title": "3. Access Modifiers, Enkapsulasi, Getter/Setter & Keyword 'final'",
+    "points": [
+      "Prinsip Enkapsulasi (Data Hiding): Menyembunyikan atribut internal objek (diberi modifier private) dan hanya memperbolehkan akses melalui method perantara (public getter dan setter). Tujuannya adalah menjamin konsistensi data, keamanan, dan modularitas.",
+      "4 Tingkat Hak Akses (Access Modifiers):\n  • private: Hanya dapat diakses oleh kode di dalam kelas yang sama.\n  • default (package-private, tanpa keyword): Dapat diakses oleh semua kelas yang berada dalam package yang sama.\n  • protected: Dapat diakses oleh kelas dalam package yang sama DAN seluruh subclass (kelas turunan) meskipun berada di package berbeda.\n  • public: Dapat diakses oleh semua kelas dari package manapun secara terbuka.",
+      "Aturan Kelas Tingkat Atas (Top-level Class): File Java luar hanya boleh bertipe public atau default (tidak boleh private/protected). Konstruktor private dapat digunakan untuk mencegah instansiasi dari luar (pola Singleton).",
+      "Getter & Setter: Method setter bertipe 'void' dan bertindak memvalidasi data masukan (misal menolak nilai negatif sebelum mengisi atribut). Method setter umumnya 'public', BUKAN 'private'. Method getter bertipe return sesuai atribut (diawali 'is' untuk tipe boolean).",
+      "Keyword 'final': Variabel yang dideklarasikan 'final' bersifat konstan (read-only) dan hanya dapat diisi satu kali saat deklarasi atau di dalam konstruktor."
+    ]
+  },
+  {
+    "title": "4. Method, Modularitas, Call Stack & Strictly Pass-by-Value",
+    "points": [
+      "Dekomposisi & Modularitas: Memecah kode menjadi method-method spesifik yang mandiri (fan-in tinggi, fan-out rendah) guna mempermudah pemeliharaan, debugging, dan reusability.",
+      "Fungsi vs Prosedur: Method bernilai balik (memiliki tipe return dan instruksi 'return ekspresi;') berperan sebagai fungsi dan dapat langsung dipakai dalam ekspresi matematika. Method bertipe 'void' berperan sebagai prosedur; instruksi 'return;' kosong diperbolehkan untuk keluar awal dari prosedur.",
+      "Mekanisme Call Stack Frame: Pemanggilan method mendorong stack frame baru ke Stack memori (menyimpan parameter dan variabel lokal). Setelah 'return', stack frame dilepas seketika (LIFO).",
+      "Strictly Pass-by-Value (Primitif vs Objek/Array):\n  • Variabel Primitif: Nilai numerik disalin ke parameter. Perubahan nilai di dalam method TIDAK mempengaruhi variabel asli di pemanggil.\n  • Variabel Referensi (Array & Objek): Nilai alamat memori (pointer) disalin. Melalui alamat salinan tersebut, mutasi elemen array atau atribut objek di memori Heap bersifat PERMANEN terhadap objek pemanggil. Namun, menugaskan objek baru (arr = new int[] atau obj = new Objek()) hanya mengubah pointer lokal parameter dan tidak mengubah objek pemanggil.",
+      "Strategi Algoritmik: Perbandingan Brute-Force dengan Algoritma Euclid untuk FPB: FPB(x, y) = FPB(y, x % y) dengan base case y == 0 menghasilkan solusi eksponensial lebih cepat."
+    ]
+  },
+  {
+    "title": "5. Metode Rekursif & Anggota Static vs Non-Static",
+    "points": [
+      "Konsep Rekursi: Method yang memanggil dirinya sendiri untuk menyelesaikan submasalah yang lebih kecil. Harus memiliki dua elemen: Base Case (kondisi berhenti) dan Recursive Case (langkah pemanggilan diri sendiri).",
+      "Bahaya StackOverflowError: Rekursi tanpa base case atau kondisi penghenti yang salah akan memanggil diri sendiri tanpa henti hingga memori call stack habis, menghasilkan runtime error java.lang.StackOverflowError.",
+      "Rekursi vs Iterasi: Rekursi mengalokasikan stack frame baru untuk setiap pemanggilan (lebih boros memori dibanding perulangan for/while), namun memberikan solusi yang sangat elegan dan ringkas untuk masalah hierarkis seperti Faktorial (n! = n * (n-1)!) dan Fibonacci (fib(n) = fib(n-1) + fib(n-2)).",
+      "Static Variable (Class Field): Dideklarasikan dengan keyword 'static', hanya ada SATU salinan di memori untuk seluruh kelas, dan dibagi bersama (shared) oleh seluruh objek yang diinstansiasi.",
+      "Static Method: Melekat pada kelas dan dipanggil melalui 'NamaKelas.namaMethod()'.",
+      "Larangan Akses Non-Static dari Static Context: Method static TIDAK DAPAT mengakses variabel instance atau memanggil method non-static secara langsung tanpa membuat objek terlebih dahulu (Compile Error: 'cannot make a static reference to the non-static field').",
+      "Alasan Method 'main' Bertipe Static: JVM harus dapat mengeksekusi method main sebelum ada objek apapun yang diinstansiasi di memori."
+    ]
+  },
+  {
+    "title": "6. Pembahasan Trik & Jebakan Kuis/UAS Pemdas (Bocoran Soal)",
+    "points": [
+      "Jebakan Mobil warna = warna: Parameter 'warna' menimpa dirinya sendiri (variable shadowing). Atribut 'this.warna' tetap null. Saat method berhenti() dipanggil, output mencetak 'mobil null berhenti'.",
+      "Jebakan Lingkaran Counter Non-Static vs Static: Jika atribut total bertipe non-static, setiap objek memiliki total sendiri yang bernilai 1 (output: 5 1 10 1). Jika total bertipe static, total terakumulasi (output: 5 2 10 2). Jika jari-jari juga static, objek kedua menimpa jari-jari objek pertama (output: 10 2 10 2).",
+      "Jebakan NullPointerException: Mendeklarasikan variabel objek tanpa instansiasi (misal 'Mahasiswa m = null; m.sapa();') menyebabkan java.lang.NullPointerException saat runtime.",
+      "Jebakan Constructor Chaining this(): Panggilan this(...) HARUS menjadi baris pertama dalam konstruktor. Jika diletakkan di baris kedua, kode akan gagal kompilasi.",
+      "Jebakan Overloading Constructor: 'public uts(int a)' dan 'public uts(int b)' adalah duplikat karena tipe datanya sama persis (keduanya menerima 1 parameter integer)."
+    ]
+  }
+];

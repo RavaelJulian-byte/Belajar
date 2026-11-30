@@ -16,7 +16,7 @@ const COURSE_CODE_MAP = {
 };
 
 const COURSE_MODULE_COUNT = {
-  pemdas: "11 modul · 171 soal",
+  pemdas: "11 modul · 191 soal",
   aok: "11 modul · 240 soal",
   kalkulus: "10 modul · 200 soal",
   pkk: "5 modul · 100 soal",
@@ -390,6 +390,31 @@ export default function Home() {
                   <span>Kuis 2 Pemdas</span>
                 </button>
                 <button
+                  onClick={() => {
+                    setActiveCourseId("pemdas");
+                    setActiveModuleKey("uas");
+                    setCurrentIndex(0);
+                    setCurrentView("quiz");
+                    saveAppState(userAnswers, "pemdas", "uas", 0, "quiz");
+                  }}
+                  style={{
+                    background: "rgba(139, 92, 246, 0.12)",
+                    border: "1px solid rgba(139, 92, 246, 0.35)",
+                    color: "#a78bfa",
+                    fontSize: "0.82rem",
+                    fontWeight: 700,
+                    padding: "0.35rem 0.85rem",
+                    borderRadius: "9999px",
+                    cursor: "pointer",
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "0.4rem"
+                  }}
+                >
+                  <span>🎓</span>
+                  <span>UAS Pemdas (50 Soal)</span>
+                </button>
+                <button
                   onClick={() => { setCurrentView("home"); saveAppState(userAnswers, activeCourseId, activeModuleKey, currentIndex, "home"); }}
                   style={{
                     background: "transparent",
@@ -571,10 +596,7 @@ export default function Home() {
             </div>
 
             {/* ==============================================================
-                SPECIAL DEDICATED SECTION: SIMULASI & PREDIKSI KUIS 2 AOK
-               ============================================================== */}
-            {/* ==============================================================
-                SPECIAL DEDICATED SECTION: SIMULASI & PREDIKSI KUIS 2 (AOK & PEMDAS)
+                SPECIAL DEDICATED SECTION: SIMULASI & PREDIKSI UJIAN (KUIS 2 & UAS)
                ============================================================== */}
             <div style={{ marginBottom: "3.5rem" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "0.75rem", marginBottom: "1.25rem" }}>
@@ -589,14 +611,14 @@ export default function Home() {
                     padding: "0.25rem 0.65rem",
                     borderRadius: "9999px"
                   }}>
-                    ⚡ PERSIAPAN INTENSIF KUIS 2 BESOK
+                    ⚡ PERSIAPAN INTENSIF KUIS 2 & BOCORAN UAS
                   </span>
                   <span style={{ color: "var(--text-muted)", fontSize: "0.85rem" }}>
-                    Dua Paket Drill Prediksi Ujian
+                    Paket Drill Prediksi & Simulasi Ujian
                   </span>
                 </div>
                 <span style={{ fontSize: "0.8rem", color: "var(--text-subtle)", fontFamily: "var(--font-mono)" }}>
-                  Total 80 Soal Prediksi (40 Soal / Matkul) · Pembahasan Instan Per Langkah
+                  Total 130 Soal Prediksi · 40 Kuis 2 AOK · 40 Kuis 2 Pemdas · 50 Bocoran UAS Pemdas
                 </span>
               </div>
 
@@ -774,6 +796,96 @@ export default function Home() {
                     >
                       <span>📖</span>
                       <span>Cheat Sheet OOP</span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* CARD 3: PREDIKSI BOCORAN UAS PEMDAS (50 SOAL) */}
+                <div className="kuis2-card" style={{
+                  background: "linear-gradient(135deg, rgba(139, 92, 246, 0.08) 0%, rgba(20, 18, 28, 0.98) 100%)",
+                  border: "1.5px solid rgba(139, 92, 246, 0.35)",
+                  borderRadius: "var(--radius-xl)",
+                  padding: "1.75rem",
+                  boxShadow: "0 10px 35px rgba(0,0,0,0.3)",
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "space-between"
+                }}>
+                  <div>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1rem" }}>
+                      <span style={{
+                        color: "#a78bfa",
+                        fontFamily: "var(--font-mono)",
+                        fontSize: "0.78rem",
+                        fontWeight: 700,
+                        textTransform: "uppercase",
+                        letterSpacing: "0.06em"
+                      }}>
+                        🎓 BOCORAN RESMI · UAS PEMDAS
+                      </span>
+                      <span style={{ fontSize: "0.78rem", color: "var(--text-subtle)", fontFamily: "var(--font-mono)" }}>
+                        50 Soal Analisis Java
+                      </span>
+                    </div>
+
+                    <h3 style={{ fontSize: "1.65rem", fontWeight: 600, color: "var(--text)", marginBottom: "0.75rem", lineHeight: 1.3 }}>
+                      Prediksi Bocoran UAS Pemdas
+                    </h3>
+
+                    <p style={{ fontSize: "0.9rem", lineHeight: 1.6, color: "var(--text-muted)", marginBottom: "1.5rem" }}>
+                      Disusun dari kompilasi bocoran soal UAS dan rangkuman materi final: <strong>Variable Shadowing (warna = warna)</strong>, <strong>Counter Static vs Non-Static Lingkaran</strong>, <strong>Constructor Chaining this()</strong>, <strong>Recursive Call Stack & Base Case</strong>, <strong>Strictly Pass-by-Value Array vs Primitif</strong>, <strong>Enkapsulasi & Access Modifiers</strong>, serta <strong>UML Class Diagram</strong>.
+                    </p>
+                  </div>
+
+                  <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", alignItems: "center" }}>
+                    <button
+                      onClick={() => {
+                        setActiveCourseId("pemdas");
+                        setActiveModuleKey("uas");
+                        setCurrentIndex(0);
+                        setCurrentView("quiz");
+                        saveAppState(userAnswers, "pemdas", "uas", 0, "quiz");
+                      }}
+                      style={{
+                        background: "#8B5CF6",
+                        color: "#ffffff",
+                        border: "none",
+                        padding: "0.75rem 1.4rem",
+                        borderRadius: "var(--radius-md)",
+                        fontSize: "0.88rem",
+                        fontWeight: 700,
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "0.45rem",
+                        cursor: "pointer",
+                        transition: "all 0.2s"
+                      }}
+                    >
+                      <span>🚀</span>
+                      <span>Mulai Simulasi UAS (50 Soal) →</span>
+                    </button>
+
+                    <button
+                      onClick={() => {
+                        setActiveCourseId("pemdas");
+                        setActiveModuleKey("uas");
+                        setCurrentIndex(0);
+                        setCurrentView("diktat");
+                        saveAppState(userAnswers, "pemdas", "uas", 0, "diktat");
+                      }}
+                      className="btn-ghost"
+                      style={{
+                        padding: "0.75rem 1.15rem",
+                        borderRadius: "var(--radius-md)",
+                        fontSize: "0.85rem",
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "0.4rem",
+                        cursor: "pointer"
+                      }}
+                    >
+                      <span>📖</span>
+                      <span>Diktat Materi UAS</span>
                     </button>
                   </div>
                 </div>
