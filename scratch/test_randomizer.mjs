@@ -1,69 +1,54 @@
-import { MATA_KULIAH } from '../data/allCourses.js';
+import assert from "node:assert/strict";
+import test from "node:test";
+import { MATA_KULIAH } from "../data/allCourses.js";
+import { createOptionOrders, remapOptionReferences } from "../data/quizOptions.js";
 
-function shuffle(arr) {
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
+test("every question keeps its original choices and saved answer indexes", () => {
+  for (const course of MATA_KULIAH) {
+    for (const questions of Object.values(course.bankSoal)) {
+      for (const [question, order] of createOptionOrders(questions)) {
+        const originalIndexes = question.options.map((_, index) => index);
+        assert.deepEqual([...order].sort((left, right) => left - right), originalIndexes, question.id);
+        assert.ok(order.includes(question.correct), question.id);
+      }
+    }
   }
-  return a;
-}
-
-let verificationFailed = 0;
-const overallCounts = { 0: 0, 1: 0, 2: 0, 3: 0, 4: 0, total: 0 };
-const perCourseCounts = {};
-
-MATA_KULIAH.forEach(c => {
-  perCourseCounts[c.id] = { 0: 0, 1: 0, 2: 0, 3: 0, 4: 0, total: 0 };
-
-  Object.entries(c.bankSoal).forEach(([mKey, questions]) => {
-    let pool = [];
-    let prev = -1;
-
-    questions.forEach((q, qIdx) => {
-      const L = q.options.length;
-      if (pool.length === 0) {
-        pool = shuffle([...Array(L).keys()]);
-        if (pool[pool.length - 1] === prev && pool.length > 1) {
-          [pool[0], pool[pool.length - 1]] = [pool[pool.length - 1], pool[0]];
-        }
-      }
-
-      let targetIdx = pool.pop();
-      if (targetIdx >= L) targetIdx = targetIdx % L;
-      prev = targetIdx;
-
-      const oldCorrect = q.correct;
-      const correctOption = q.options[oldCorrect].replace(/^[a-eA-E][.)]\s+/, '');
-      const distractors = shuffle(
-        q.options
-          .filter((_, i) => i !== oldCorrect)
-          .map(opt => opt.replace(/^[a-eA-E][.)]\s+/, ''))
-      );
-
-      const newOptions = new Array(L);
-      newOptions[targetIdx] = correctOption;
-      let dIdx = 0;
-      for (let i = 0; i < L; i++) {
-        if (i !== targetIdx) {
-          newOptions[i] = distractors[dIdx++];
-        }
-      }
-
-      // Verification
-      if (newOptions[targetIdx] !== correctOption) {
-        console.error('MISMATCH on ' + q.id);
-        verificationFailed++;
-      }
-
-      overallCounts[targetIdx] = (overallCounts[targetIdx] || 0) + 1;
-      overallCounts.total++;
-      perCourseCounts[c.id][targetIdx] = (perCourseCounts[c.id][targetIdx] || 0) + 1;
-      perCourseCounts[c.id].total++;
-    });
-  });
 });
 
-console.log('Verification failed:', verificationFailed);
-console.log('NEW OVERALL DISTRIBUTION:', overallCounts);
-console.log('NEW PER COURSE DISTRIBUTION:', JSON.stringify(perCourseCounts, null, 2));
+for (const [courseId, moduleKey] of [["pemdas", "kuis2"], ["aok", "prediksi_kuis_2"]]) {
+  test(`${courseId}/${moduleKey} spreads correct answers across every available letter`, () => {
+    const questions = MATA_KULIAH.find(course => course.id === courseId).bankSoal[moduleKey];
+    const optionCount = questions[0].options.length;
+    const correctPositions = createOptionOrders(questions, () => 0).map(([question, order]) =>
+      order.indexOf(question.correct)
+    );
+
+    for (let index = 0; index < correctPositions.length; index += optionCount) {
+      const cycle = correctPositions.slice(index, index + optionCount);
+      assert.equal(new Set(cycle).size, cycle.length);
+      if (index > 0) assert.notEqual(cycle[0], correctPositions[index - 1]);
+    }
+
+    const alternateOrders = createOptionOrders(questions, () => 0.99);
+    assert.notDeepEqual(alternateOrders.map(([question, order]) => order.indexOf(question.correct)), correctPositions);
+  });
+}
+
+test("feedback names the displayed letters without changing other text", () => {
+  assert.equal(
+    remapOptionReferences("Opsi A benar; opsi b dan Jawaban C salah. A = B.", [1, 2, 0, 3]),
+    "Opsi C benar; opsi a dan Jawaban B salah. A = B."
+  );
+});
+
+test("questions with letters embedded in their content keep those positions", () => {
+  const pemdas = MATA_KULIAH.find(course => course.id === "pemdas");
+  const questions = Object.values(pemdas.bankSoal).flat();
+  const orders = new Map(createOptionOrders(questions, () => 0));
+  for (const id of ["m4_4", "k1_8", "uts_11", "uts_37"]) {
+    const question = questions.find(item => item.id === id);
+    const order = orders.get(question);
+    assert.deepEqual(order, question.options.map((_, index) => index));
+    assert.equal(remapOptionReferences(question.explanation, order), question.explanation);
+  }
+});
