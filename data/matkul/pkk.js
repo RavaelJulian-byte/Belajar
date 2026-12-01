@@ -1,62 +1,4 @@
 export const BANK_SOAL = {
-  "sejarah_jaringan": [
-    {
-      "id": "pkk_1",
-      "topic": "Generasi Komputer & Komponen Utama",
-      "question": "Komponen elektronik utama yang membedakan komputer Generasi Kedua dengan Generasi Pertama adalah...",
-      "code": "// Generasi Komputer",
-      "options": [
-        "Tabung Hampa Udara (Vacuum Tube)",
-        "Transistor",
-        "Integrated Circuit (IC)",
-        "Microprocessor (VLSI)"
-      ],
-      "correct": 1,
-      "explanation": "📌 Konsep Kilat:\n• Generasi 1 (1940-an): Tabung Hampa Udara (panas, besar, boros listrik).\n• Generasi 2 (1950-an): TRANSISTOR (lebih kecil, dingin, hemat energi).\n• Generasi 3 (1960-an): Integrated Circuit (IC / chip silikon).\n• Generasi 4 (1970-an - sekarang): Mikroprosesor (VLSI/ULSI).\n\n🎯 Jawaban Akhir:\nTransistor."
-    },
-    {
-      "id": "pkk_2",
-      "topic": "Model Jaringan OSI 7 Layer",
-      "question": "Lapisan (layer) dalam model OSI yang bertugas menentukan rute pengiriman data antar-jaringan yang berbeda menggunakan alamat IP adalah...",
-      "code": "// OSI Reference Model",
-      "options": [
-        "Data Link Layer",
-        "Network Layer",
-        "Transport Layer",
-        "Application Layer"
-      ],
-      "correct": 1,
-      "explanation": "📌 Konsep Kilat:\n• Network Layer (Layer 3): Menangani pengalamatan logika (IP Address) dan penentuan rute (Routing).\n• Data Link Layer (Layer 2): Menangani alamat fisik (MAC Address) dan framing switch lokal.\n• Transport Layer (Layer 4): Menangani keandalan transmisi end-to-end (TCP/UDP, port).\n\n🎯 Jawaban Akhir:\nNetwork Layer."
-    },
-    {
-      "id": "pkk_3",
-      "topic": "Kriptografi & Keamanan",
-      "question": "Apa perbedaan mendasar antara Kriptografi Simetris dan Asimetris?",
-      "code": "// Cryptography Concept",
-      "options": [
-        "Kriptografi simetris memakai 1 kunci rahasia yang sama untuk enkripsi dan dekripsi, sedangkan asimetris memakai sepasang kunci (Public Key dan Private Key)",
-        "Kriptografi simetris tidak bisa dipecahkan sama sekali",
-        "Kriptografi asimetris hanya bisa dipakai untuk teks berbahasa Inggris",
-        "Kriptografi simetris tidak membutuhkan komputer"
-      ],
-      "correct": 0,
-      "explanation": "📌 Konsep Kilat:\n• Simetris (Symmetric): Memakai 1 kunci bersama (Private Key). Cepat, tapi sulit mendistribusikan kunci dengan aman (contoh: AES, DES).\n• Asimetris (Asymmetric): Memakai sepasang kunci (Public Key untuk mengunci, Private Key untuk membuka). Lebih aman untuk pertukaran kunci di internet (contoh: RSA, ECC).\n\n🎯 Jawaban Akhir:\nOpsi A."
-    },
-    {
-      "id": "pkk_4",
-      "topic": "Layanan Cloud Computing",
-      "question": "Model layanan cloud computing yang menyediakan infrastruktur perangkat keras virtual (seperti server virtual, CPU, RAM, dan storage) di mana pengguna bebas menginstal sistem operasi dan software sendiri disebut...",
-      "code": "// Cloud Service Models: IaaS vs PaaS vs SaaS",
-      "options": [
-        "Software as a Service (SaaS)",
-        "Platform as a Service (PaaS)",
-        "Infrastructure as a Service (IaaS)",
-        "Function as a Service (FaaS)"
-      ],
-      "correct": 2,
-      "explanation": "📌 Konsep Kilat (Tiga Tingkatan Cloud):\n1. IaaS (Infrastructure as a Service): Menyewa server mentah/virtual machine (contoh: AWS EC2, Google Compute Engine).\n2. PaaS (Platform as a Service): Menyewa lingkungan siap pakai tanpa pusing kelola OS/server (contoh: Vercel, Heroku).\n3. SaaS (Software as a Service): Langsung memakai aplikasi siap pakai via web (contoh: Gmail, Google Docs).\n\n🎯 Jawaban Akhir:\nInfrastructure as a Service (IaaS)."
-    }
-  ],
   "uas_pkk": [
     {
       "id": "uas_pkk_1",
@@ -711,43 +653,59 @@ export const BANK_SOAL = {
   ]
 };
 export const MODULE_NAMES = {
-  "sejarah_jaringan": "1. Fondasi Komputer, Jaringan & Keamanan",
   "uas_pkk": "🎓 Prediksi UAS PKK (50 Soal - Sesuai Kisi-Kisi)"
 };
 export const DIKTAT = [
   {
-    "title": "Ringkasan Pengantar Keilmuan Komputer",
+    "title": "Modul 1 (PKK-00): Etika Akademik, Presensi & Strategi Belajar PFR",
     "points": [
-      "Evolusi: Tabung Hampa (Gen 1) -> Transistor (Gen 2) -> IC (Gen 3) -> Mikroprosesor VLSI (Gen 4).",
-      "OSI 7 Layer: Physical -> Data Link -> Network (IP) -> Transport (TCP/UDP) -> Session -> Presentation -> Application.",
-      "Keamanan Informasi: Kerahasiaan (Confidentiality), Integritas (Integrity), Ketersediaan (Availability) - CIA Triad.",
-      "Model Cloud: IaaS (Infrastruktur Server) -> PaaS (Platform Deployment) -> SaaS (Aplikasi Siap Pakai)."
+      "Bobot Penilaian COM60016: Studi Kasus (40%), Tugas Individu (20%), Aktivitas Partisipatif (15%), UAS (15%), UTS (10%).",
+      "Presensi minimal 80% (maks. absen 2x untuk MK 2–3 SKS); kurang dari 80% otomatis nilai E.",
+      "Prinsip PFR (1 SKS = 170 menit/minggu): 60 menit Preview (belajar mandiri), 50 menit Focus (di kelas), 60 menit Review (penugasan).",
+      "Kecurangan Akademik: menyontek, copy-paste tanpa kutipan, self-plagiarism (daur ulang tugas lama), ghostwriting (joki), patchwork, manipulasi referensi."
     ]
   },
   {
-    "title": "Modul 1–3: Etika Akademik, Evolusi Komputasi & BoK",
+    "title": "Modul 2 (PKK-01-26): Evolusi Komputasi, Disiplin & KKNI",
     "points": [
-      "Presensi minimal 80% (maks. absen 2x untuk 2–3 SKS); kurang dari 80% otomatis nilai E.",
-      "Prinsip PFR (1 SKS = 170 menit/minggu): 60m Preview, 50m Focus di kelas, 60m Review.",
-      "KKNI Level 6 untuk Sarjana (S1): menguasai teori mendalam, merancang solusi, memimpin proyek.",
-      "Disiplin Ilmu (filosofis/epistemologi) vs BoK (standar praktik operasional seperti SWEBOK, CS BoK, CyBOK)."
+      "Siklus Komputasi: Data/Input → Algoritma/Proses → Program/Output.",
+      "5 Generasi Komputer: Gen 1 (Vacuum Tube: ENIAC, EDVAC), Gen 2 (Transistor), Gen 3 (IC), Gen 4 (Mikroprosesor), Gen 5 (AI & Kuantum).",
+      "Post-1990s: pemisahan CS (teoretis) vs SE (rekayasa perangkat lunak sistematis), serta IS (demand/organisasi) vs IT (supply/infrastruktur).",
+      "KKNI (Perpres No. 8 Tahun 2012): kepanjangan Kerangka Kualifikasi Nasional Indonesia, terdiri dari 9 jenjang; lulusan S1 berada di Level 6."
     ]
   },
   {
-    "title": "Modul 4–6: Softskill, Thinking Systems & Literasi GenAI",
+    "title": "Modul 3 (PKK-03): Hardskill, BoK & Profesi Bidang IT",
     "points": [
-      "4 Pola Pikir: Analytical (data/logika), Systems (keterhubungan sistem & Iceberg Model), Critical (uji CRAAP & bias kognitif), Computational (Decomposition, Pattern, Abstraction, Algorithm).",
-      "GenAI memprediksi token paling mungkin sehingga rawan Hallucination; gunakan prompt TASK & verifikasi SIFT.",
-      "Etika GenAI (Kemendikbudristek 2024): AI Assistance (tutor, brainstorming, disclosure) vs AI Dependency (plagiat/joki)."
+      "Disiplin Keilmuan (objek kajian & epistemologi) vs Body of Knowledge / BoK (kumpulan standar area pengetahuan & praktik komputasi seperti SWEBOK, CS BoK, CyBOK).",
+      "Area Pengetahuan Computing: Algoritma, Struktur Data (Stack LIFO, Queue FIFO), Sistem Operasi, Jaringan Komputer, Basis Data, Kecerdasan Buatan.",
+      "Profesi IT: Database Administrator (mengelola, mengamankan, optimasi & backup basis data) & System Analyst (menganalisis kebutuhan pengguna menjadi spesifikasi sistem)."
     ]
   },
   {
-    "title": "Modul 7–9: Regulasi Siber 2026, Emerging Tech & Lifelong Learning",
+    "title": "Modul 4 & 5 (PKK-05 s.d. 07): Softskill & Thinking Systems",
     "points": [
-      "UU No. 1/2024 (UU ITE) & Putusan MK 2025: Ps. 27A hanya untuk individu; Ps. 35 jo 51(1) manipulasi data/deepfake (maks 12 th).",
-      "UU PDP (UU 27/2022): Data Umum vs Spesifik (biometrik, kesehatan, keuangan); wajib lapor kebocoran maks 3×24 jam.",
-      "Emerging Tech: RAG, Digital Twin, Blockchain (immutable), Quantum (Superposition, Entanglement, Interference).",
-      "Lifelong Learning: Learn → Practice → Build → Document → Showcase; Certificate (kursus) vs Certification (ujian standar industri)."
+      "4C Learning Skills: Critical Thinking, Creativity, Collaboration, Communication. Life Skills (FLIPS): Flexibility, Leadership, Initiative, Productivity, Social Skills.",
+      "Computational Thinking (4 Pilar): Decomposition (memecah masalah), Pattern Recognition (mengenali pola), Abstraction (menyaring detail relevan), Algorithm Design (langkah logis).",
+      "System Thinking: melihat elemen yang saling berinteraksi menuju tujuan, hubungan antarkomponen, dan Feedback Loop sebab-akibat.",
+      "Critical Thinking: menganalisis akar masalah sebelum merancang solusi, serta mengevaluasi alternatif berdasarkan manfaat, biaya total, risiko, dan keberlanjutan."
+    ]
+  },
+  {
+    "title": "Modul 6 & 7 (PKK26-09 & 10): Literasi Digital, Privasi & Social Engineering",
+    "points": [
+      "Digital Literacy (mengakses, mengevaluasi, membuat, mengomunikasikan informasi), Information Literacy, dan Digital Citizenship.",
+      "Social Engineering: manipulasi psikologis agar korban membocorkan informasi/tindakan; Pretexting (identitas/skenario palsu, misal mengaku petugas meminta OTP).",
+      "Phishing: selalu abaikan tautan mencurigakan dan verifikasi melalui kanal resmi.",
+      "Data Minimization (UU PDP): hanya mengumpulkan data yang relevan dan diperlukan sesuai tujuan pengolahan informasi."
+    ]
+  },
+  {
+    "title": "Modul 8 & 9 (PKK26-11 & 12): Emerging Tech & Career Planning",
+    "points": [
+      "Emerging Tech: AI (pengenalan pola, bahasa, keputusan), IoT (perangkat fisik terhubung), Cloud Computing (sumber daya fleksibel), Big Data 3V (Volume, Variety, Velocity), Blockchain (distributed ledger), Cybersecurity (CIA Triad).",
+      "Etika AI: evaluasi data/model, pengujian bias, dan pengawasan manusia (human-in-the-loop).",
+      "Future Job Profile & Career Planning: Hard Skills (teknis) + Soft Skills (perilaku/interpersonal); roadmap Data Scientist, Cybersecurity Analyst, dan Software Engineer."
     ]
   }
 ];
