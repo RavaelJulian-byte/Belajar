@@ -391,6 +391,24 @@ const htmlTemplate = `<!DOCTYPE html>
     pre, code, .font-mono {
       font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace !important;
     }
+    
+    /* Responsive Margins & Spacing: lg (>=1024px), md (768px-1023px), sm (<=767px) */
+    @media (min-width: 1024px) {
+      main { max-width: 1140px !important; margin: 0 auto !important; padding: 2.25rem 2rem 4rem 2rem !important; }
+      header { width: calc(100% - 4rem) !important; margin: 1rem auto !important; }
+      .kuis2-grid, .courses-grid { gap: 1.25rem !important; }
+    }
+    @media (min-width: 768px) and (max-width: 1023px) {
+      main { max-width: 100% !important; margin: 0 auto !important; padding: 1.75rem 1.5rem 3rem 1.5rem !important; }
+      header { width: calc(100% - 2.5rem) !important; margin: 0.75rem auto !important; }
+      .kuis2-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 1rem !important; }
+      .courses-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 1rem !important; }
+    }
+    @media (max-width: 767px) {
+      main { max-width: 100% !important; margin: 0 auto !important; padding: 1.15rem 1rem 2.5rem 1rem !important; }
+      header { width: calc(100% - 1rem) !important; margin: 0.5rem auto !important; }
+      .kuis2-grid, .courses-grid { grid-template-columns: 1fr !important; gap: 0.85rem !important; }
+    }
     .kuis2-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
