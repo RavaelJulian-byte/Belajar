@@ -1133,6 +1133,7 @@ const htmlTemplate = `<!DOCTYPE html>
       const moduleTitle = course.moduleNames[currentModuleKey] || "Ukuran Pemusatan Data";
 
       container.innerHTML = \`
+        <div style="margin-bottom:1rem;"><button onclick="switchView('home')" class="btn-ghost" style="padding:0.45rem 1rem; font-size:0.84rem; font-weight:600; display:inline-flex; align-items:center; gap:0.4rem;">← Kembali</button></div>
         <main style="max-width:1140px; margin:2rem auto 4rem auto; width:100%; padding:0 1.5rem;">
           <div class="diktat-grid">
             <div>
@@ -1344,6 +1345,7 @@ const htmlTemplate = `<!DOCTYPE html>
       });
 
       container.innerHTML = \`
+        <div style="margin-bottom:1rem;"><button onclick="switchView('home')" class="btn-ghost" style="padding:0.45rem 1rem; font-size:0.84rem; font-weight:600; display:inline-flex; align-items:center; gap:0.4rem;">← Kembali</button></div>
         <main style="max-width:1140px; margin:2rem auto 4rem auto; width:100%; padding:0 1.5rem;">
           <div class="quiz-grid">
             <div>
