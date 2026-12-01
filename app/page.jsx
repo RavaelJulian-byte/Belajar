@@ -63,6 +63,11 @@ export default function Home() {
     .map((q, idx) => (userAnswers[q.id] !== undefined && userAnswers[q.id] !== q.correct ? idx + 1 : null))
     .filter(Boolean);
 
+  // Reset scroll position to top when changing view or question
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [view, currentQuestionIndex]);
+
   // LocalStorage state restore
   useEffect(() => {
     setOptionOrders(new Map(MATA_KULIAH.flatMap(course =>

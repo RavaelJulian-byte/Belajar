@@ -409,6 +409,23 @@ header {
     gap: 1.25rem !important;
   }
 
+  .diktat-grid > *,
+  .quiz-grid > * {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .header-nav {
+    flex-wrap: wrap !important;
+    gap: 0.45rem !important;
+    width: 100% !important;
+  }
+
+  .header-nav button {
+    font-size: 0.78rem !important;
+    padding: 0.35rem 0.7rem !important;
+  }
+
   .diktat-module-list {
     display: flex !important;
     flex-direction: row !important;
@@ -453,6 +470,9 @@ header {
 
   .quiz-card {
     padding: 1.2rem 1rem !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
   }
 
   .quiz-card h2 {
@@ -467,6 +487,10 @@ header {
     line-height: 1.48 !important;
     border-radius: var(--radius-md) !important;
     margin-bottom: 1.25rem !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    overflow-x: auto !important;
   }
 
   .quiz-option-btn {
@@ -483,6 +507,9 @@ header {
 
   .exp-card {
     padding: 1.2rem 1rem !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
   }
 
   .exp-row {
