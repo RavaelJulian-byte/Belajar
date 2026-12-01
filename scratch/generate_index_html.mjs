@@ -603,13 +603,10 @@ const htmlTemplate = `<!DOCTYPE html>
         </span>
       </div>
 
-      <div id="navLinks" style="display:flex; align-items:center; gap:0.75rem;">
-        <button onclick="launchKuis2Drill('aok', 'quiz')" class="btn-ghost" style="background:var(--accent-gold-subtle); border:1px solid var(--accent-gold-border); color:var(--accent-gold); font-weight:700; font-size:0.82rem; padding:0.35rem 0.85rem; border-radius:9999px; cursor:pointer;">🎯 Kuis 2 AOK</button>
-        <button onclick="launchKuis2Drill('pemdas', 'quiz')" class="btn-ghost" style="background:rgba(0,169,181,0.12); border:1px solid rgba(0,169,181,0.35); color:#00d2df; font-weight:700; font-size:0.82rem; padding:0.35rem 0.85rem; border-radius:9999px; cursor:pointer;">💻 Kuis 2 Pemdas</button>
-        <button onclick="launchUASDrill('quiz')" class="btn-ghost" style="background:rgba(139,92,246,0.12); border:1px solid rgba(139,92,246,0.35); color:#a78bfa; font-weight:700; font-size:0.82rem; padding:0.35rem 0.85rem; border-radius:9999px; cursor:pointer;">🎓 UAS Pemdas (50 Soal)</button>
-        <button onclick="switchView('home')" class="btn-ghost" style="border:none; color:var(--text); font-weight:700; font-size:0.88rem;">Mata kuliah</button>
-        <button onclick="switchView('summary')" class="btn-ghost" style="border:none; color:var(--text-muted); font-size:0.88rem;">Riwayat skor</button>
-        <button onclick="switchView('diktat')" class="btn-ghost" style="border:none; color:var(--text-muted); font-size:0.88rem;">Ringkasan materi</button>
+      <div id="navLinks" style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+        <button onclick="switchView('home')" class="btn-ghost" style="padding:0.5rem 1.15rem; font-weight:600; font-size:0.85rem; white-space:nowrap;">Mata kuliah</button>
+        <button onclick="switchView('summary')" class="btn-ghost" style="padding:0.5rem 1.15rem; font-weight:500; font-size:0.85rem; white-space:nowrap;">Riwayat skor</button>
+        <button onclick="switchView('diktat')" class="btn-ghost" style="padding:0.5rem 1.15rem; font-weight:500; font-size:0.85rem; white-space:nowrap;">Ringkasan materi</button>
       </div>
     </div>
   </header>
