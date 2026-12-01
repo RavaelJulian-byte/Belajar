@@ -1520,6 +1520,7 @@ const htmlTemplate = `<!DOCTYPE html>
                 <h2 style="font-size:1.45rem; font-weight:600; line-height:1.45; color:var(--text); margin-bottom:1.25rem;">
                   \${q.question}
                 </h2>
+                ${q.code ? `<pre><code>${String(q.code).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}</code></pre>` : ""}
                 \${dataPillsHtml}
                 <div style="display:grid; gap:0.65rem;">
                   \${optionsHtml}
