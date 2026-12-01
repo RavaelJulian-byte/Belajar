@@ -855,6 +855,15 @@ const htmlTemplate = `<!DOCTYPE html>
         min-height: 44px !important;
       }
     }
+
+    @media (max-width: 767px) {
+      #burgerBtn { display: inline-flex !important; }
+      #navLinks { display: none !important; }
+      #navLinks.open { display: flex !important; flex-direction: column !important; width: 100% !important; padding-top: 0.5rem !important; }
+      main { display: block !important; width: 100% !important; padding: 0.75rem 0.5rem 2rem 0.5rem !important; }
+      .quiz-grid, .diktat-grid { display: flex !important; flex-direction: column !important; gap: 1rem !important; width: 100% !important; }
+      .quiz-card, .exp-card { width: 100% !important; padding: 1rem !important; box-sizing: border-box !important; }
+    }
   </style>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 </head>
@@ -1326,7 +1335,7 @@ const htmlTemplate = `<!DOCTYPE html>
       const moduleTitle = course.moduleNames[currentModuleKey] || "Ukuran Pemusatan Data";
 
       container.innerHTML = \`
-        <div style="margin-bottom:1rem;"><button onclick="switchView('home')" class="btn-ghost" style="padding:0.45rem 1rem; font-size:0.84rem; font-weight:600; display:inline-flex; align-items:center; gap:0.4rem;">← Kembali</button></div>
+        
         <main style="max-width:1140px; margin:2rem auto 4rem auto; width:100%; padding:0 1.5rem;">
           <div class="diktat-grid">
             <div>
@@ -1419,6 +1428,7 @@ const htmlTemplate = `<!DOCTYPE html>
               </div>
             </div>
           </div>
+        <div style="margin-top:1.5rem; display:flex; justify-content:center;"><button onclick="switchView('home')" class="btn-ghost" style="padding:0.6rem 1.5rem; font-size:0.88rem; font-weight:600; display:inline-flex; align-items:center; gap:0.4rem;">← Kembali ke Beranda</button></div>
         </main>
       \`;
     }
@@ -1538,7 +1548,7 @@ const htmlTemplate = `<!DOCTYPE html>
       });
 
       container.innerHTML = \`
-        <div style="margin-bottom:1rem;"><button onclick="switchView('home')" class="btn-ghost" style="padding:0.45rem 1rem; font-size:0.84rem; font-weight:600; display:inline-flex; align-items:center; gap:0.4rem;">← Kembali</button></div>
+        
         <main style="max-width:1140px; margin:2rem auto 4rem auto; width:100%; padding:0 1.5rem;">
           <div class="quiz-grid">
             <div>
@@ -1618,6 +1628,7 @@ const htmlTemplate = `<!DOCTYPE html>
               </div>
             </div>
           </div>
+        <div style="margin-top:1.5rem; display:flex; justify-content:center;"><button onclick="switchView('home')" class="btn-ghost" style="padding:0.6rem 1.5rem; font-size:0.88rem; font-weight:600; display:inline-flex; align-items:center; gap:0.4rem;">← Kembali ke Beranda</button></div>
         </main>
       \`;
     }
