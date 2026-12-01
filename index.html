@@ -419,6 +419,7 @@
       <div id="navLinks" style="display:flex; align-items:center; gap:0.75rem;">
         <button onclick="launchKuis2Drill('aok', 'quiz')" class="btn-ghost" style="background:var(--accent-gold-subtle); border:1px solid var(--accent-gold-border); color:var(--accent-gold); font-weight:700; font-size:0.82rem; padding:0.35rem 0.85rem; border-radius:9999px; cursor:pointer;">🎯 Kuis 2 AOK</button>
         <button onclick="launchKuis2Drill('pemdas', 'quiz')" class="btn-ghost" style="background:rgba(0,169,181,0.12); border:1px solid rgba(0,169,181,0.35); color:#00d2df; font-weight:700; font-size:0.82rem; padding:0.35rem 0.85rem; border-radius:9999px; cursor:pointer;">💻 Kuis 2 Pemdas</button>
+        <button onclick="launchUASDrill('quiz')" class="btn-ghost" style="background:rgba(139,92,246,0.12); border:1px solid rgba(139,92,246,0.35); color:#a78bfa; font-weight:700; font-size:0.82rem; padding:0.35rem 0.85rem; border-radius:9999px; cursor:pointer;">🎓 UAS Pemdas (50 Soal)</button>
         <button onclick="switchView('home')" class="btn-ghost" style="border:none; color:var(--text); font-weight:700; font-size:0.88rem;">Mata kuliah</button>
         <button onclick="switchView('summary')" class="btn-ghost" style="border:none; color:var(--text-muted); font-size:0.88rem;">Riwayat skor</button>
         <button onclick="switchView('diktat')" class="btn-ghost" style="border:none; color:var(--text-muted); font-size:0.88rem;">Ringkasan materi</button>
@@ -682,6 +683,22 @@
                   </button>
                 </div>
               </div>
+
+              <!-- CARD 3: PREDIKSI BOCORAN UAS PEMDAS -->
+              <div class="kuis2-card" style="background:linear-gradient(135deg, rgba(139, 92, 246, 0.08) 0%, rgba(18, 18, 24, 0.98) 100%); border:1.5px solid rgba(139, 92, 246, 0.35); border-radius:var(--radius-xl); padding:1.75rem; box-shadow:0 10px 35px rgba(0,0,0,0.3); display:flex; flex-direction:column; justify-content:space-between;">
+                <div>
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+                    <span style="color:#a78bfa; font-family:var(--font-mono); font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em;">🎓 PEMDAS · UAS FINAL</span>
+                    <span style="font-size:0.78rem; color:var(--text-subtle); font-family:var(--font-mono);">50 Soal Bocoran UAS</span>
+                  </div>
+                  <h3 style="font-size:1.65rem; font-weight:600; color:var(--text); margin-bottom:0.75rem; line-height:1.3;">Prediksi Bocoran UAS Pemdas (50 Soal)</h3>
+                  <p style="font-size:0.9rem; line-height:1.6; color:var(--text-muted); margin-bottom:1.5rem;">Berdasarkan bocoran soal UAS: <strong>OOP & Class Design</strong>, <strong>Constructor & Overloading</strong>, <strong>Access Modifier</strong>, <strong>Method & Static</strong>, <strong>Rekursi</strong>, <strong>Inheritance & Polymorphism</strong>, <strong>Interface & Abstract</strong>. 50 soal pilihan ganda dengan pembahasan instan.</p>
+                </div>
+                <div style="display:flex; gap:0.75rem; flex-wrap:wrap; align-items:center;">
+                  <button onclick="launchUASDrill('quiz')" style="background:#8b5cf6; color:#ffffff; border:none; padding:0.75rem 1.4rem; border-radius:var(--radius-md); font-size:0.88rem; font-weight:700; display:flex; align-items:center; gap:0.45rem; cursor:pointer;"><span>🚀</span> <span>Mulai Simulasi UAS (50 Soal) →</span></button>
+                  <button onclick="launchUASDrill('diktat')" class="btn-ghost" style="padding:0.75rem 1.15rem; border-radius:var(--radius-md); font-size:0.85rem; display:flex; align-items:center; gap:0.4rem; cursor:pointer;"><span>📖</span> <span>Diktat Materi UAS</span></button>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -710,6 +727,16 @@
       currentModuleKey = Object.keys(c.bankSoal)[0] || "modul1";
       currentQuestionIndex = 0;
       switchView("mode_select");
+    }
+
+    function launchUASDrill(targetView = "quiz") {
+      const targetIdx = COURSES.findIndex(c => c.id === "pemdas");
+      if (targetIdx !== -1) {
+        currentCourseIndex = targetIdx;
+        currentModuleKey = "uas";
+        currentQuestionIndex = 0;
+        switchView(targetView);
+      }
     }
 
     function launchKuis2Drill(courseId = "aok", targetView = "quiz") {
@@ -965,7 +992,7 @@
             <span style="width:28px; height:28px; border-radius:50%; background:${letterBg}; border:1px solid ${letterBorder}; color:${letterColor}; font-family:var(--font-mono); font-size:0.8rem; font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
               ${String.fromCharCode(65 + optIdx)}
             </span>
-            <span style="flex:1; line-height:1.45;">${opt}</span>
+            <span style="flex:1; line-height:1.5; white-space:pre-line; word-break:break-word;">${opt}</span>
             ${iconHtml}
           </button>
         `;

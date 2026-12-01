@@ -1288,131 +1288,90 @@ export default function Home() {
                   textTransform: "uppercase",
                   marginBottom: "0.4rem"
                 }}>
-                  MODUL 3 · RINGKASAN MATERI
+                  DIKTAT & RANGKUMAN MATERI AKADEMIK
                 </div>
-                <h1 style={{ fontSize: "2.4rem", fontWeight: 600, color: "var(--text)", marginBottom: "2rem" }}>
-                  {activeModuleTitle}
+                <h1 style={{ fontSize: "2rem", fontWeight: 700, color: "var(--text)", marginBottom: "1.5rem", lineHeight: 1.25 }}>
+                  {currentCourse.name}
                 </h1>
 
-                {/* Section 1: Poin Teori */}
-                <div style={{
-                  background: "var(--surface)",
-                  border: "1px solid var(--border)",
-                  borderRadius: "var(--radius-lg)",
-                  padding: "1.75rem",
-                  marginBottom: "1.5rem"
-                }}>
-                  <div style={{
-                    fontFamily: "var(--font-mono)",
-                    fontSize: "0.72rem",
-                    fontWeight: 700,
-                    letterSpacing: "0.08em",
-                    color: "var(--accent-gold)",
-                    textTransform: "uppercase",
-                    marginBottom: "1.25rem"
-                  }}>
-                    POIN TEORI
-                  </div>
-
-                  <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
-                    {[
-                      { term: "Mean", desc: "Rata-rata hitung: jumlah seluruh nilai dibagi banyaknya data. Satu nilai ekstrem menggeser mean." },
-                      { term: "Median", desc: "Nilai tengah setelah data diurutkan. Nilai ekstrem tidak banyak memengaruhinya." },
-                      { term: "Modus", desc: "Nilai dengan frekuensi tertinggi. Satu data bisa punya lebih dari satu modus, atau tidak punya sama sekali." }
-                    ].map((row, i) => (
-                      <div key={i} className="diktat-theory-row">
-                        <span style={{ fontWeight: 700, color: "var(--text)" }}>{row.term}</span>
-                        <span style={{ color: "var(--text-muted)" }}>{row.desc}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Section 2: Format Memori */}
-                <div style={{
-                  background: "var(--surface)",
-                  border: "1px solid var(--border)",
-                  borderRadius: "var(--radius-lg)",
-                  padding: "1.75rem",
-                  marginBottom: "1.5rem"
-                }}>
-                  <div style={{
-                    fontFamily: "var(--font-mono)",
-                    fontSize: "0.72rem",
-                    fontWeight: 700,
-                    letterSpacing: "0.08em",
-                    color: "var(--accent-gold)",
-                    textTransform: "uppercase",
-                    marginBottom: "1.25rem"
-                  }}>
-                    FORMAT MEMORI
-                  </div>
-
-                  <div className="diktat-memory-grid">
-                    {[
-                      { title: "Mean = Merata", sub: "Semua nilai dibagi rata." },
-                      { title: "Median = Menengah", sub: "Urutkan, ambil yang di tengah." },
-                      { title: "Modus = Muncul", sub: "Yang paling sering muncul." }
-                    ].map((box, i) => (
-                      <div key={i} style={{
-                        background: "var(--surface-card)",
-                        border: "1px solid var(--border)",
-                        borderRadius: "var(--radius-md)",
-                        padding: "1rem"
-                      }}>
-                        <div style={{ fontSize: "0.95rem", fontWeight: 700, color: "var(--text)", marginBottom: "0.25rem" }}>
-                          {box.title}
+                {/* Dynamic Diktat Chapters */}
+                {Array.isArray(currentCourse.diktat) && currentCourse.diktat.length > 0 ? (
+                  <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem", marginBottom: "2.5rem" }}>
+                    {currentCourse.diktat.map((ch, idx) => (
+                      <div
+                        key={idx}
+                        style={{
+                          background: "var(--surface)",
+                          border: "1px solid var(--border)",
+                          borderRadius: "var(--radius-lg)",
+                          padding: "1.5rem",
+                          boxShadow: "0 4px 20px rgba(0,0,0,0.15)"
+                        }}
+                      >
+                        <div style={{
+                          display: "flex",
+                          alignItems: "center",
+                          gap: "0.6rem",
+                          marginBottom: "1.25rem"
+                        }}>
+                          <span style={{ fontSize: "1.2rem" }}>📖</span>
+                          <h3 style={{
+                            fontSize: "1.2rem",
+                            fontWeight: 700,
+                            color: "var(--text)",
+                            lineHeight: 1.4
+                          }}>
+                            {ch.title}
+                          </h3>
                         </div>
-                        <div style={{ fontSize: "0.82rem", color: "var(--text-subtle)" }}>
-                          {box.sub}
+
+                        <div style={{ display: "flex", flexDirection: "column", gap: "0.85rem" }}>
+                          {ch.points.map((pt, pIdx) => (
+                            <div
+                              key={pIdx}
+                              style={{
+                                display: "flex",
+                                alignItems: "flex-start",
+                                gap: "0.85rem",
+                                padding: "0.85rem 1.1rem",
+                                borderRadius: "var(--radius-md)",
+                                background: "var(--surface-card)",
+                                border: "1px solid var(--border-subtle)",
+                                fontSize: "0.93rem",
+                                lineHeight: 1.65,
+                                color: "var(--text)"
+                              }}
+                            >
+                              <span style={{
+                                color: "var(--accent-gold)",
+                                fontWeight: 800,
+                                fontFamily: "var(--font-mono)",
+                                fontSize: "0.9rem",
+                                flexShrink: 0,
+                                marginTop: "2px"
+                              }}>
+                                ✦
+                              </span>
+                              <span style={{ whiteSpace: "pre-line", wordBreak: "break-word" }}>{pt}</span>
+                            </div>
+                          ))}
                         </div>
                       </div>
                     ))}
                   </div>
-                </div>
-
-                {/* Section 3: Rumus */}
-                <div style={{
-                  background: "var(--surface)",
-                  border: "1px solid var(--border)",
-                  borderRadius: "var(--radius-lg)",
-                  padding: "1.75rem",
-                  marginBottom: "2rem"
-                }}>
+                ) : (
                   <div style={{
-                    fontFamily: "var(--font-mono)",
-                    fontSize: "0.72rem",
-                    fontWeight: 700,
-                    letterSpacing: "0.08em",
-                    color: "var(--accent-gold)",
-                    textTransform: "uppercase",
-                    marginBottom: "1.25rem"
+                    background: "var(--surface)",
+                    border: "1px solid var(--border)",
+                    borderRadius: "var(--radius-lg)",
+                    padding: "2rem",
+                    textAlign: "center",
+                    color: "var(--text-muted)",
+                    marginBottom: "2.5rem"
                   }}>
-                    RUMUS
+                    Materi diktat sedang dipersiapkan untuk mata kuliah ini.
                   </div>
-
-                  <div className="diktat-formula-grid">
-                    <div style={{ background: "var(--surface-card)", border: "1px solid var(--border)", borderRadius: "var(--radius-md)", padding: "1.25rem" }}>
-                      <div style={{ fontSize: "0.75rem", color: "var(--text-subtle)", marginBottom: "0.4rem" }}>Mean</div>
-                      <div style={{ fontSize: "1.1rem", fontFamily: "var(--font-serif)", fontStyle: "italic", color: "var(--text)" }}>
-                        x̄ = (x₁ + x₂ + … + xₙ) / n
-                      </div>
-                    </div>
-                    <div style={{ background: "var(--surface-card)", border: "1px solid var(--border)", borderRadius: "var(--radius-md)", padding: "1.25rem" }}>
-                      <div style={{ fontSize: "0.75rem", color: "var(--text-subtle)", marginBottom: "0.4rem" }}>Median, n ganjil</div>
-                      <div style={{ fontSize: "1.1rem", fontFamily: "var(--font-serif)", fontStyle: "italic", color: "var(--text)" }}>
-                        Me = x₍ₙ₊₁₎⸝₂
-                      </div>
-                    </div>
-                  </div>
-
-                  <div style={{ background: "var(--surface-card)", border: "1px solid var(--border)", borderRadius: "var(--radius-md)", padding: "1.25rem" }}>
-                    <div style={{ fontSize: "0.75rem", color: "var(--text-subtle)", marginBottom: "0.4rem" }}>Median, n genap</div>
-                    <div style={{ fontSize: "1.1rem", fontFamily: "var(--font-serif)", fontStyle: "italic", color: "var(--text)" }}>
-                      Me = (x₍ₙ⸝₂₎ + x₍ₙ⸝₂₊₁₎) / 2
-                    </div>
-                  </div>
-                </div>
+                )}
 
                 {/* Footer Bar */}
                 <div style={{
@@ -1520,7 +1479,9 @@ export default function Home() {
                       fontFamily: "var(--font-mono)",
                       color: "var(--text)",
                       marginBottom: "1.5rem",
-                      overflowX: "auto"
+                      overflowX: "auto",
+                      WebkitOverflowScrolling: "touch",
+                      maxWidth: "100%"
                     }}>
                       <code>{currentQ.code}</code>
                     </pre>
@@ -1600,7 +1561,7 @@ export default function Home() {
                           }}>
                             {String.fromCharCode(65 + displayIndex)}
                           </span>
-                          <span style={{ flex: 1, lineHeight: 1.45 }}>{currentQ.options[optIdx]}</span>
+                          <span style={{ flex: 1, lineHeight: 1.5, whiteSpace: "pre-line", wordBreak: "break-word" }}>{currentQ.options[optIdx]}</span>
                           {showCheck && <span style={{ color: "var(--success)", fontSize: "1.1rem", fontWeight: 800 }}>✓</span>}
                           {showCross && <span style={{ color: "var(--danger)", fontSize: "1.1rem", fontWeight: 800 }}>✕</span>}
                         </button>
@@ -1649,7 +1610,7 @@ export default function Home() {
                           <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.75rem", fontWeight: 700, letterSpacing: "0.06em", color: "var(--accent-gold)", textTransform: "uppercase" }}>
                             KONSEP DASAR
                           </span>
-                          <span style={{ color: "var(--text)" }}>{parsedExp.konsep}</span>
+                          <span style={{ color: "var(--text)", whiteSpace: "pre-line", lineHeight: 1.6 }}>{parsedExp.konsep}</span>
                         </div>
                       )}
 
@@ -1659,7 +1620,7 @@ export default function Home() {
                           <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.75rem", fontWeight: 700, letterSpacing: "0.06em", color: "var(--text-muted)", textTransform: "uppercase" }}>
                             ANALISIS PENYELESAIAN
                           </span>
-                          <span style={{ color: "var(--text)", whiteSpace: "pre-line" }}>{parsedExp.analisis}</span>
+                          <span style={{ color: "var(--text)", whiteSpace: "pre-line", lineHeight: 1.6 }}>{parsedExp.analisis}</span>
                         </div>
                       )}
 
@@ -1669,7 +1630,7 @@ export default function Home() {
                           <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.75rem", fontWeight: 700, letterSpacing: "0.06em", color: "var(--danger)", textTransform: "uppercase" }}>
                             POIN KRITIS
                           </span>
-                          <span style={{ color: "var(--text-muted)" }}>{parsedExp.kritis}</span>
+                          <span style={{ color: "var(--text-muted)", whiteSpace: "pre-line", lineHeight: 1.6 }}>{parsedExp.kritis}</span>
                         </div>
                       )}
                     </div>
@@ -1726,7 +1687,7 @@ export default function Home() {
                   </div>
 
                   {/* 5x4 Grid of Squares */}
-                  <div style={{
+                  <div className="question-nav-grid" style={{
                     display: "grid",
                     gridTemplateColumns: "repeat(5, 1fr)",
                     gap: "0.45rem",
