@@ -864,6 +864,11 @@ const htmlTemplate = `<!DOCTYPE html>
       .quiz-grid, .diktat-grid { display: flex !important; flex-direction: column !important; gap: 1rem !important; width: 100% !important; }
       .quiz-card, .exp-card { width: 100% !important; padding: 1rem !important; box-sizing: border-box !important; }
     }
+
+    /* Slim Navbar & Single-Line Truncated Brand Title */
+    header { padding: 0.3rem 0.55rem !important; }
+    .header-brand-row { padding: 0.25rem 0.65rem !important; max-width: calc(100% - 52px) !important; overflow: hidden !important; }
+    #brandTitle { white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; font-size: 0.9rem !important; display: block !important; max-width: 100% !important; }
   </style>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 </head>
