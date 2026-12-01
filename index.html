@@ -541,6 +541,21 @@
     .kuis2-card:hover, .course-card:hover {
       box-shadow: 0 12px 30px rgba(0, 102, 255, 0.12) !important;
     }
+    
+    /* KPI Dashboard Design Polish: tabular-nums & crisp progress bars */
+    .summary-donut-card, .card-hover-fx, .quiz-card {
+      font-variant-numeric: tabular-nums !important;
+    }
+    .card-hover-fx div[style*="height:3px"] {
+      height: 6px !important;
+      border-radius: 9999px !important;
+      background: var(--sora-ice) !important;
+    }
+    .card-hover-fx div[style*="height:100%"] {
+      background: linear-gradient(90deg, var(--sora-primary), var(--sora-cyan)) !important;
+      border-radius: 9999px !important;
+      transition: width 0.4s ease !important;
+    }
     .kuis2-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 1rem !important; }
       .courses-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 1rem !important; }
     }
