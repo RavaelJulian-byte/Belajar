@@ -1046,18 +1046,9 @@ const htmlTemplate = `<!DOCTYPE html>
                 </p>
               </div>
             </div>
-            <div style="display:flex; flex-direction:column; gap:1.15rem; border-top:1px solid var(--border); paddingTop:1.25rem;">
-              <div class="exp-row">
-                <span style="font-family:var(--font-mono); font-size:0.75rem; font-weight:700; letter-spacing:0.06em; color:var(--accent-gold); text-transform:uppercase;">KONSEP DASAR</span>
-                <span style="color:var(--text);">Modus adalah nilai yang paling sering muncul. Median adalah nilai tengah setelah data diurutkan dari yang terkecil.</span>
-              </div>
-              <div class="exp-row">
-                <span style="font-family:var(--font-mono); font-size:0.75rem; font-weight:700; letter-spacing:0.06em; color:var(--text-muted); text-transform:uppercase;">ANALISIS PENYELESAIAN</span>
-                <span style="color:var(--text);">Urutkan data: 4, 6, 6, 7, 9, 10, 12.<br/>Angka 6 muncul dua kali, angka lain satu kali, jadi modus = 6.<br/>Jumlah data n = 7 (ganjil), maka median ada di urutan ke-(7 + 1) / 2 = ke-4, yaitu 7.</span>
-              </div>
-              <div class="exp-row">
-                <span style="font-family:var(--font-mono); font-size:0.75rem; font-weight:700; letter-spacing:0.06em; color:var(--danger); text-transform:uppercase;">POIN KRITIS</span>
-                <span style="color:var(--text-muted);">Urutkan data sebelum mencari median. Untuk n ganjil, median adalah satu nilai tengah, tanpa dirata-rata. Jawaban E muncul dari membulatkan rata-rata (7,71), padahal itu mean.</span>
+            <div style="display:flex; flex-direction:column; gap:1rem; border-top:1px solid var(--border); padding-top:1.25rem;">
+              <div style="color:var(--text); font-size:0.95rem; line-height:1.65; word-break:break-word;">
+                \${escapeHtml(q.explanation || "Pembahasan belum tersedia.").replace(/\\n/g, "<br/>")}
               </div>
             </div>
           </div>
