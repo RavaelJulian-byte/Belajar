@@ -540,6 +540,15 @@ const htmlTemplate = `<!DOCTYPE html>
       transform: translate(2px, -2px) scale(1.1);
       transition: transform 0.2s ease;
     }
+    
+    /* Final Mobile & Desktop Component Polish */
+    button:active { transform: scale(0.97) !important; transition: transform 0.1s ease !important; }
+    .kuis2-card, .course-card, .mode-card, .quiz-card, .exp-card {
+      box-shadow: 0 4px 18px rgba(0, 23, 79, 0.04) !important;
+    }
+    .kuis2-card:hover, .course-card:hover {
+      box-shadow: 0 12px 30px rgba(0, 102, 255, 0.12) !important;
+    }
     .kuis2-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 1rem !important; }
       .courses-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 1rem !important; }
     }
