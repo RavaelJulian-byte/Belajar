@@ -60,594 +60,659 @@ export const BANK_SOAL = {
   "uas_pkk": [
     {
       "id": "uas_pkk_1",
-      "topic": "Modul 1: Tata Tertib & Bobot Penilaian",
-      "question": "Seorang mahasiswa mengambil mata kuliah 3 SKS (14 pertemuan) dan telah absen sebanyak 3 kali tanpa keterangan sah sehingga kehadirannya di bawah 80%. Berdasarkan aturan presensi kelas COM60016, konsekuensi yang diterima mahasiswa tersebut adalah...",
+      "topic": "05101 · Konsep Dasar & Ruang Lingkup CS (Soal 1)",
+      "question": "Pengertian ilmu komputer (Computer Science) yang paling tepat mencakup ruang lingkup...",
       "options": [
-        "Nilai akhir otomatis menjadi E",
-        "Hanya kehilangan poin Aktivitas Partisipatif sebesar 15%",
-        "Masih bisa lulus jika nilai Studi Kasus (40%) dan UAS (15%) sempurna",
-        "Diberikan kesempatan tugas pengganti untuk menggugurkan absen"
+        "Komputasi, algoritma, representasi informasi, dan pemecahan masalah secara sistematis",
+        "Perakitan perangkat keras komputer dan instalasi jaringan kabel lokal semata",
+        "Penggunaan aplikasi perkantoran untuk mengetik dokumen dan membuat presentasi",
+        "Perbaikan komponen elektronik rusak seperti motherboard dan power supply"
       ],
       "correct": 0,
-      "explanation": "📌 Konsep:\nAturan presensi menetapkan minimal kehadiran adalah 80% (batas maksimal absen 2 kali untuk MK 2–3 SKS). Jika kehadiran kurang dari 80%, nilai otomatis menjadi E.\n\n🎯 Jawaban Akhir:\nNilai akhir otomatis menjadi E."
+      "explanation": "📌 Konsep:\nIlmu komputer (Computer Science) berfokus pada prinsip komputasi, perancangan algoritma, representasi informasi, serta pemecahan masalah secara sistematis.\n\n🎯 Jawaban Akhir:\nKomputasi, algoritma, representasi informasi, dan pemecahan masalah secara sistematis."
     },
     {
       "id": "uas_pkk_2",
-      "topic": "Modul 1: Strategi Belajar PFR & Beban SKS",
-      "question": "Dalam sistem kredit semester (1 SKS = 170 menit/minggu) dengan prinsip belajar PFR (Preview, Focus, Review), alokasi waktu 60 menit sebelum kelas dimulai digunakan untuk...",
+      "topic": "05101 · Karakteristik Ilmu Komputer (Soal 2)",
+      "question": "Apa yang membedakan karakteristik ilmu komputer sebagai disiplin ilmu dari bidang teknologi yang hanya berorientasi pada penggunaan atau perakitan perangkat?",
       "options": [
-        "Belajar di kelas mendengarkan ceramah dosen (Focus)",
-        "Belajar mandiri membaca materi awal sebelum kuliah (Preview)",
-        "Mengerjakan kuis harian di dalam kelas",
-        "Menyusun laporan akhir semester"
+        "Ilmu komputer hanya mempelajari sejarah komputer tanpa praktik pemrograman",
+        "Ilmu komputer menggunakan metode komputasi untuk merepresentasikan masalah dan mengembangkan solusi",
+        "Ilmu komputer melarang penggunaan perangkat keras dalam proses belajarnya",
+        "Bidang perakitan perangkat lebih berfokus pada teori matematika diskrit"
       ],
       "correct": 1,
-      "explanation": "📌 Konsep:\n1 SKS (170 menit/minggu) terbagi menjadi: 60 menit Belajar Mandiri (Preview sebelum kelas), 50 menit Belajar di Kelas (Focus saat kuliah), dan 60 menit Penugasan Terstruktur (Review & tugas setelah kelas).\n\n🎯 Jawaban Akhir:\nBelajar mandiri membaca materi awal sebelum kuliah (Preview)."
+      "explanation": "📌 Konsep:\nKarakteristik utama ilmu komputer adalah penggunaan metode komputasi untuk merepresentasikan masalah dan mengembangkan solusi (problem solving), bukan sekadar memakai atau merakit perangkat.\n\n🎯 Jawaban Akhir:\nIlmu komputer menggunakan metode komputasi untuk merepresentasikan masalah dan mengembangkan solusi."
     },
     {
       "id": "uas_pkk_3",
-      "topic": "Modul 1: Kecurangan Akademik",
-      "question": "Mahasiswa A mengambil tugas esai yang pernah ia kumpulkan pada semester sebelumnya, lalu mengumpulkannya kembali untuk mata kuliah baru tanpa izin dosen. Tindakan ini termasuk pelanggaran akademik berupa...",
+      "topic": "05101 · Sejarah & Generasi Komputer (Soal 3)",
+      "question": "Teknologi komponen utama yang menjadi ciri khas komputer generasi pertama (seperti ENIAC) adalah penggunaan...",
       "options": [
-        "Ghostwriting",
-        "Patchwork plagiarism",
-        "Self-plagiarism",
-        "Manipulasi referensi"
+        "Transistor",
+        "Integrated Circuit (IC)",
+        "Vacuum tube (tabung hampa udara)",
+        "Mikroprosesor VLSI"
       ],
       "correct": 2,
-      "explanation": "📌 Konsep:\n• Self-plagiarism: mendaur ulang karya/tugas lama milik sendiri tanpa izin.\n• Ghostwriting: menggunakan jasa joki.\n• Patchwork: menjahit potongan teks dari berbagai sumber acak.\n\n🎯 Jawaban Akhir:\nSelf-plagiarism."
+      "explanation": "📌 Konsep:\nKomputer generasi pertama (1940–1956) menggunakan vacuum tube (tabung hampa udara), yang berukuran besar, cepat panas, dan boros listrik.\n\n🎯 Jawaban Akhir:\nVacuum tube (tabung hampa udara)."
     },
     {
       "id": "uas_pkk_4",
-      "topic": "Modul 1: Etika Komunikasi Akademik",
-      "question": "Saat hendak menghubungi dosen melalui pesan singkat/email untuk menanyakan jadwal bimbingan, urutan etika komunikasi yang tepat adalah...",
+      "topic": "05101 · Komponen Sistem Komputer: CPU (Soal 4)",
+      "question": "Komponen sistem komputer yang berperan utama dalam mengeksekusi instruksi program serta melakukan operasi aritmetika dan logika adalah...",
       "options": [
-        "Langsung menuliskan keperluan tanpa salam agar efisien",
-        "Mengirim pesan tengah malam agar dibaca pertama kali di pagi hari",
-        "Memperhatikan jam kerja, salam formal, identitas lengkap (Nama, NIM, Prodi), permohonan maaf, keperluan ringkas, dan terima kasih",
-        "Mengirimkan pesan berulang-ulang setiap 10 menit jika belum dibalas"
+        "RAM (Random Access Memory)",
+        "SSD (Solid State Drive)",
+        "Motherboard",
+        "CPU (Central Processing Unit)"
       ],
-      "correct": 2,
-      "explanation": "📌 Konsep:\nEtika menghubungi dosen: perhatikan jam kerja, ucapkan salam formal, sebutkan identitas lengkap (Nama, NIM, Prodi/Angkatan), sampaikan permohonan maaf, jelaskan keperluan secara ringkas dan jelas, serta akhiri dengan terima kasih.\n\n🎯 Jawaban Akhir:\nOpsi C."
+      "correct": 3,
+      "explanation": "📌 Konsep:\nCPU (Central Processing Unit) bertugas mengeksekusi instruksi (fetch-decode-execute) dan melakukan operasi aritmetika/logika.\n\n🎯 Jawaban Akhir:\nCPU (Central Processing Unit)."
     },
     {
       "id": "uas_pkk_5",
-      "topic": "Modul 2: Sejarah Pra-Komputer",
-      "question": "Tokoh yang merancang Mesin Analitik (Analytical Engine) dengan konsep unit input, memori, CPU sederhana, dan output pada tahun 1837 sehingga dijuluki 'Bapak Komputer' adalah...",
+      "topic": "05101 · Komponen Sistem Komputer: RAM (Soal 5)",
+      "question": "Fungsi utama RAM (Random Access Memory) dalam sistem komputer adalah sebagai...",
       "options": [
-        "Blaise Pascal",
-        "Alan Turing",
-        "Konrad Zuse",
-        "Charles Babbage"
+        "Memori kerja sementara (volatile) untuk menyimpan data dan instruksi yang sedang aktif diproses CPU",
+        "Penyimpanan permanen jangka panjang untuk sistem operasi dan file pengguna",
+        "Papan sirkuit utama yang menghubungkan seluruh komponen eksternal",
+        "Unit khusus untuk merender grafis 3D pada layar monitor"
       ],
-      "correct": 3,
-      "explanation": "📌 Konsep:\n• Charles Babbage (1837): Mesin Analitik ('Bapak Komputer').\n• Ada Lovelace (1843): Algoritma pertama ('Programmer pertama di dunia').\n• Alan Turing (1936): Mesin Turing.\n\n🎯 Jawaban Akhir:\nCharles Babbage."
+      "correct": 0,
+      "explanation": "📌 Konsep:\nRAM adalah memori kerja utama yang bersifat volatile (data hilang saat listrik mati) dan menyimpan data/program yang sedang aktif dijalankan oleh CPU.\n\n🎯 Jawaban Akhir:\nMemori kerja sementara (volatile) untuk menyimpan data dan instruksi yang sedang aktif diproses CPU."
     },
     {
       "id": "uas_pkk_6",
-      "topic": "Modul 2: Generasi Komputer",
-      "question": "Konsep 'stored-program' (arsitektur Von Neumann) pertama kali diterapkan pada komputer generasi pertama, yaitu...",
+      "topic": "05101 · Perbedaan Komponen Sistem Komputer (Soal 6)",
+      "question": "Manakah pasangan komponen komputer dan fungsinya yang paling tepat?",
       "options": [
-        "EDVAC",
-        "ENIAC",
-        "Zuse Z3",
-        "Intel 4004"
+        "GPU: menyimpan file permanen; SSD: menghubungkan semua komponen",
+        "SSD: penyimpanan data permanen berkecepatan tinggi; GPU: pemrosesan grafis dan komputasi paralel; Motherboard: papan sirkuit penghubung komponen",
+        "Motherboard: mengeksekusi instruksi utama; RAM: menyimpan file secara permanen",
+        "CPU: hanya menampilkan gambar; SSD: memori kerja volatile"
       ],
-      "correct": 0,
-      "explanation": "📌 Konsep:\n• ENIAC (1945): komputer elektronik pertama di AS.\n• EDVAC: menerapkan konsep stored-program / arsitektur Von Neumann.\n• Zuse Z3 (1941): komputer digital elektromekanis pertama.\n\n🎯 Jawaban Akhir:\nEDVAC."
+      "correct": 1,
+      "explanation": "📌 Konsep:\n• SSD: penyimpanan non-volatile permanen.\n• GPU: pemrosesan grafis dan komputasi paralel.\n• Motherboard: papan sirkuit utama penghubung CPU, RAM, storage, dan periferal.\n\n🎯 Jawaban Akhir:\nOpsi B."
     },
     {
       "id": "uas_pkk_7",
-      "topic": "Modul 2: Era Teknologi Komputasi",
-      "question": "Munculnya teknologi container (Docker, Kubernetes), cloud computing, big data, dan IoT menandai ciri utama dari era...",
+      "topic": "05101 · Analisis Permasalahan Booting (Soal 7)",
+      "question": "Sebuah komputer menyala (kipas dan lampu indikator hidup), namun gagal masuk ke desktop dan menampilkan pesan 'Operating System Not Found' atau berhenti pada layar boot. Analisis penyebab paling logis dari gangguan proses booting tersebut adalah...",
       "options": [
-        "Komputasi Tradisional (1940-an–1980-an)",
-        "Komputasi Terhubung (1990-an–2010-an)",
-        "Komputasi Modern (2010-an–awal 2020-an)",
-        "Komputasi Pra-Mekanis"
+        "Kerusakan atau korupsinya file sistem operasi pada media penyimpanan (SSD/HDD)",
+        "Resolusi monitor terlalu tinggi untuk ditampilkan",
+        "Kabel mouse tidak terpasang dengan benar",
+        "Browser web belum diperbarui ke versi terbaru"
       ],
-      "correct": 2,
-      "explanation": "📌 Konsep:\n4 Era Komputasi:\n1. Tradisional: mainframe, PC.\n2. Terhubung: Internet, WWW, client-server.\n3. Modern: cloud, big data, mobile, IoT, DevOps & container (Docker, Kubernetes).\n4. Cerdas & Adaptif: Generative AI, edge, kuantum.\n\n🎯 Jawaban Akhir:\nKomputasi Modern (2010-an–awal 2020-an)."
+      "correct": 0,
+      "explanation": "📌 Konsep:\nJika hardware menyala tetapi proses booting gagal memuat OS, penyebab utamanya adalah kerusakan/korupsi sistem operasi atau boot sector pada media penyimpanan.\n\n🎯 Jawaban Akhir:\nKerusakan atau korupsinya file sistem operasi pada media penyimpanan (SSD/HDD)."
     },
     {
       "id": "uas_pkk_8",
-      "topic": "Modul 2: Pergeseran Disiplin Computing (Post-1990s)",
-      "question": "Dalam peta disiplin keilmuan komputer era Post-1990s (CC2005–CC2020), perbedaan utama antara Sistem Informasi (IS) dan Teknologi Informasi (IT) adalah...",
+      "topic": "05101 · Analisis Sinkronisasi Aplikasi Kasir & Server (Soal 8)",
+      "question": "Sebuah toko ritel memiliki beberapa aplikasi kasir (POS) yang harus mencatat transaksi secara bersamaan ke server pusat. Jika koneksi jaringan sempat terputus lalu tersambung kembali, masalah yang paling kritis untuk dianalisis agar stok barang tetap akurat adalah...",
       "options": [
-        "IS fokus pada perangkat keras, sedangkan IT fokus pada algoritma teoretis",
-        "IS fokus pada sisi kebutuhan organisasi (demand), sedangkan IT fokus pada infrastruktur penunjang (supply)",
-        "IS hanya mempelajari pemrograman web, sedangkan IT hanya mempelajari jaringan kabel",
-        "IS berada di bawah teknik elektro, sedangkan IT berada di bawah matematika murni"
+        "Warna tema antarmuka aplikasi kasir",
+        "Mekanisme komunikasi dan sinkronisasi data transaksi antara aplikasi kasir dan server pusat",
+        "Ukuran layar monitor kasir",
+        "Jenis font yang digunakan pada struk belanja"
       ],
       "correct": 1,
-      "explanation": "📌 Konsep:\nPada era Post-1990s terjadi pemisahan tegas antara IS (sisi kebutuhan organisasi / demand) dan IT (sisi infrastruktur penunjang / supply), serta antara CS (teoretis) dan SE (aplikatif skala besar).\n\n🎯 Jawaban Akhir:\nIS fokus pada sisi kebutuhan organisasi (demand), sedangkan IT fokus pada infrastruktur penunjang (supply)."
+      "explanation": "📌 Konsep:\nPada sistem terdistribusi (kasir <-> server pusat), keandalan komunikasi dan mekanisme sinkronisasi data sangat krusial agar tidak terjadi selisih stok atau duplikasi transaksi saat jaringan terganggu.\n\n🎯 Jawaban Akhir:\nMekanisme komunikasi dan sinkronisasi data transaksi antara aplikasi kasir dan server pusat."
     },
     {
       "id": "uas_pkk_9",
-      "topic": "Modul 2: KKNI (Perpres No. 8 Tahun 2012)",
-      "question": "Lulusan program Sarjana (S1) bidang Computing di Indonesia ditargetkan mencapai jenjang kompetensi KKNI Level...",
+      "topic": "05102 · CS sebagai Disiplin Ilmu (Soal 9)",
+      "question": "Sebagai sebuah disiplin ilmu, fokus kajian utama Computer Science (Ilmu Komputer) adalah...",
       "options": [
-        "Level 3",
-        "Level 4–5",
-        "Level 6",
-        "Level 8"
+        "Prinsip komputasi, algoritma, informasi, dan metode penyelesaian masalah",
+        "Pengelolaan administrasi perkantoran menggunakan spreadsheet",
+        "Perancangan tata letak interior ruang server",
+        "Pemasaran produk digital melalui media sosial"
       ],
-      "correct": 2,
-      "explanation": "📌 Konsep:\nKKNI terdiri dari 9 jenjang:\n• SMA/Sederajat: Level 3\n• D1–D3: Level 4–5\n• Sarjana (S1): Level 6 (menguasai teori mendalam, merancang solusi, memimpin proyek).\n\n🎯 Jawaban Akhir:\nLevel 6."
+      "correct": 0,
+      "explanation": "📌 Konsep:\nComputer Science berfokus pada prinsip komputasi, algoritma, representasi informasi, dan metode penyelesaian masalah.\n\n🎯 Jawaban Akhir:\nPrinsip komputasi, algoritma, informasi, dan metode penyelesaian masalah."
     },
     {
       "id": "uas_pkk_10",
-      "topic": "Modul 3: Disiplin vs Body of Knowledge (BoK)",
-      "question": "Pernyataan yang paling tepat membedakan antara Disiplin Keilmuan dan Body of Knowledge (BoK) adalah...",
+      "topic": "05102 · Computing Body of Knowledge (Soal 10)",
+      "question": "Apa yang dimaksud dengan Computing Body of Knowledge (BoK)?",
       "options": [
-        "Disiplin keilmuan bersifat praktis/operasional, sedangkan BoK bersifat filosofis",
-        "Disiplin keilmuan memiliki objek kajian dan epistemologi (filosofis), sedangkan BoK adalah kumpulan standar pengetahuan & praktik yang diakui luas (operasional)",
-        "BoK hanya berlaku untuk Teknik Komputer, sedangkan Disiplin hanya untuk Sistem Informasi",
-        "Disiplin keilmuan tidak memerlukan metodologi, sedangkan BoK tidak memiliki standar"
+        "Daftar harga perangkat keras komputer standar industri",
+        "Kumpulan area pengetahuan yang membentuk dasar keilmuan dan praktik komputasi",
+        "Peraturan pemerintah tentang jam kerja programmer",
+        "Sistem operasi khusus untuk keperluan akademik"
       ],
       "correct": 1,
-      "explanation": "📌 Konsep:\n• Disiplin Keilmuan: bidang ilmu berdiri sendiri dengan objek kajian, metodologi, dan epistemologi (filosofis & konseptual).\n• BoK: kumpulan standar pengetahuan, konsep, keterampilan, dan praktik yang diakui luas (praktis & operasional), contohnya SWEBOK, CS BoK, CyBOK.\n\n🎯 Jawaban Akhir:\nOpsi B."
+      "explanation": "📌 Konsep:\nBody of Knowledge (BoK) adalah kumpulan standar area pengetahuan, konsep, dan praktik yang membentuk dasar keilmuan dan praktik komputasi (misalnya CS BoK, SWEBOK, CyBOK).\n\n🎯 Jawaban Akhir:\nKumpulan area pengetahuan yang membentuk dasar keilmuan dan praktik komputasi."
     },
     {
       "id": "uas_pkk_11",
-      "topic": "Modul 3: Fokus Disiplin Ilmu",
-      "question": "Seorang insinyur merancang sistem embedded menggunakan mikrokontroler, sensor IoT, dan arsitektur prosesor VLSI. Bidang kajian ini merupakan fokus utama dari disiplin...",
+      "topic": "05102 · KKNI - Kepanjangan (Soal 11 - C1)",
+      "question": "Berdasarkan Peraturan Presiden Nomor 8 Tahun 2012, kepanjangan dari KKNI adalah...",
       "options": [
-        "Teknik Komputer (Computer Engineering / CE)",
-        "Sistem Informasi (Information Systems / IS)",
-        "Teknologi Informasi (Information Technology / IT)",
-        "Rekayasa Perangkat Lunak (Software Engineering / SE)"
+        "Kerangka Kualifikasi Nasional Indonesia",
+        "Komite Kompetensi Nasional Informatika",
+        "Kurikulum Keilmuan Nasional Indonesia",
+        "Klasifikasi Keahlian Negara Indonesia"
       ],
       "correct": 0,
-      "explanation": "📌 Konsep:\nTeknik Komputer (CE) berfokus pada desain perangkat keras, arsitektur prosesor, embedded systems, IoT, digital logic, mikrokontroler, dan VLSI.\n\n🎯 Jawaban Akhir:\nTeknik Komputer (Computer Engineering / CE)."
+      "explanation": "📌 Konsep (C1):\nKKNI adalah singkatan dari Kerangka Kualifikasi Nasional Indonesia (Perpres No. 8 Tahun 2012).\n\n🎯 Jawaban Akhir:\nKerangka Kualifikasi Nasional Indonesia."
     },
     {
       "id": "uas_pkk_12",
-      "topic": "Modul 3: 18 Dasar Ilmu Rumpun Keilmuan Komputer",
-      "question": "Dalam 18 dasar ilmu rumpun keilmuan komputer (APTIKOM / ACM-IEEE), kajian mengenai teori graf, logika, probabilitas, dan kombinatorik termasuk dalam area...",
+      "topic": "05102 · KKNI - Jumlah Jenjang (Soal 12 - C1)",
+      "question": "Berdasarkan Peraturan Presiden Nomor 8 Tahun 2012, jumlah jenjang kualifikasi dalam KKNI adalah sebanyak...",
       "options": [
-        "Algorithm and Complexity (AL)",
-        "Information Management (IM)",
-        "Discrete Structures (DS)",
-        "Computational Science (CN)"
+        "5 jenjang",
+        "7 jenjang",
+        "9 jenjang",
+        "12 jenjang"
       ],
       "correct": 2,
-      "explanation": "📌 Konsep:\n• Discrete Structures (DS): Teori graf, logika, probabilitas, kombinatorik.\n• Algorithm and Complexity (AL): Analisis & desain algoritma.\n• Computational Science (CN): Komputasi untuk disiplin ilmiah lain.\n\n🎯 Jawaban Akhir:\nDiscrete Structures (DS)."
+      "explanation": "📌 Konsep (C1):\nKKNI terdiri dari 9 jenjang kualifikasi (Level 1 sampai Level 9), di mana lulusan Sarjana (S1) berada pada Level 6.\n\n🎯 Jawaban Akhir:\n9 jenjang."
     },
     {
       "id": "uas_pkk_13",
-      "topic": "Modul 3: Struktur BoK Computer Science",
-      "question": "Dalam struktur BoK Computer Science, struktur data yang bekerja dengan prinsip LIFO (Last-In, First-Out) dan struktur data yang bekerja dengan prinsip FIFO (First-In, First-Out) secara berurutan adalah...",
+      "topic": "05102 · CS vs Software Engineering (Soal 13)",
+      "question": "Perbedaan fokus utama antara Computer Science (CS) dan Software Engineering (SE) adalah...",
       "options": [
-        "Queue dan Stack",
-        "Stack dan Queue",
-        "Tree dan Graph",
-        "Heap dan Hash Table"
+        "CS fokus pada prinsip komputasi dan teori, sedangkan SE fokus pada proses pengembangan perangkat lunak secara sistematis dan terukur",
+        "CS hanya membahas hardware, sedangkan SE hanya membahas desain grafis",
+        "CS tidak menggunakan matematika, sedangkan SE hanya menggunakan matematika murni",
+        "Tidak ada perbedaan sama sekali antara CS dan SE"
       ],
-      "correct": 1,
-      "explanation": "📌 Konsep:\n• Stack menggunakan prinsip LIFO (yang terakhir masuk, pertama keluar).\n• Queue menggunakan prinsip FIFO (yang pertama masuk, pertama keluar).\n\n🎯 Jawaban Akhir:\nStack dan Queue."
+      "correct": 0,
+      "explanation": "📌 Konsep:\nCS berfokus pada prinsip komputasi, algoritma, dan teori, sedangkan SE berfokus pada penerapan prinsip rekayasa dalam proses pengembangan perangkat lunak berskala besar secara sistematis.\n\n🎯 Jawaban Akhir:\nOpsi A."
     },
     {
       "id": "uas_pkk_14",
-      "topic": "Modul 4: WEF Future of Jobs Report 2025",
-      "question": "Menurut WEF Future of Jobs Report 2025, tiga keterampilan dengan pertumbuhan tercepat hingga tahun 2030 secara berurutan di peringkat teratas adalah...",
+      "topic": "05102 · Area Pengetahuan Computing (Soal 14)",
+      "question": "Manakah kelompok berikut yang merupakan contoh area pengetahuan inti dalam Computing?",
       "options": [
-        "AI and big data, Networks and cybersecurity, Technological literacy",
-        "Manual dexterity, Accounting, Data entry",
-        "Graphic design, Public speaking, Typing speed",
-        "Project management, Hardware repair, Sales"
+        "Algoritma, struktur data, sistem operasi, jaringan komputer, dan kecerdasan buatan",
+        "Akuntansi biaya, manajemen ritel, dan hukum perdata",
+        "Anatomi manusia, farmakologi, dan botani",
+        "Teknik sipil, arsitektur bangunan, dan geologi"
       ],
       "correct": 0,
-      "explanation": "📌 Konsep:\nTop 3 Fastest Growing Skills by 2030 (WEF 2025): (1) AI and big data; (2) Networks and cybersecurity; (3) Technological literacy.\n\n🎯 Jawaban Akhir:\nAI and big data, Networks and cybersecurity, Technological literacy."
+      "explanation": "📌 Konsep:\nArea pengetahuan dalam Computing meliputi algoritma, struktur data, sistem operasi, jaringan komputer, basis data, rekayasa perangkat lunak, dan kecerdasan buatan.\n\n🎯 Jawaban Akhir:\nAlgoritma, struktur data, sistem operasi, jaringan komputer, dan kecerdasan buatan."
     },
     {
       "id": "uas_pkk_15",
-      "topic": "Modul 4: Kerangka Keterampilan Abad 21 (Lee Crockett)",
-      "question": "Dalam kerangka keterampilan Abad 21 oleh Lee Crockett (2011), yang termasuk dalam kategori Life Skills (FLIPS) adalah...",
+      "topic": "05102 · Profesi IT: Database Administrator (Soal 15)",
+      "question": "Tanggung jawab utama seorang Database Administrator (DBA) dalam organisasi adalah...",
       "options": [
-        "Critical Thinking, Creativity, Collaboration, Communication",
-        "Information, Media, Technology",
-        "Flexibility, Leadership, Initiative, Productivity, Social Skills",
-        "Algorithm, Coding, Debugging, Testing"
+        "Mengelola, mengamankan, mengoptimalkan kinerja, dan melakukan backup basis data",
+        "Membuat desain logo dan materi promosi media sosial perusahaan",
+        "Menulis seluruh kode antarmuka frontend menggunakan CSS",
+        "Melakukan wawancara rekrutmen karyawan bagian pemasaran"
       ],
-      "correct": 2,
-      "explanation": "📌 Konsep:\n• Learning Skills (4C): Critical Thinking, Creativity, Collaboration, Communication.\n• Literacy Skills (IMT): Information, Media, Technology.\n• Life Skills (FLIPS): Flexibility, Leadership, Initiative, Productivity, Social Skills.\n\n🎯 Jawaban Akhir:\nFlexibility, Leadership, Initiative, Productivity, Social Skills."
+      "correct": 0,
+      "explanation": "📌 Konsep:\nDatabase Administrator (DBA) bertanggung jawab atas pengelolaan basis data, keamanan akses, optimasi query/kinerja, serta backup & recovery data.\n\n🎯 Jawaban Akhir:\nMengelola, mengamankan, mengoptimalkan kinerja, dan melakukan backup basis data."
     },
     {
       "id": "uas_pkk_16",
-      "topic": "Modul 4: Klasifikasi Kegiatan Mahasiswa",
-      "question": "Seorang mahasiswa mengikuti kepanitiaan lomba IT nasional di himpunan mahasiswa dan menjadi relawan (volunteer) mengajar literasi digital. Kegiatan ini tidak masuk SKS tetapi dihitung dalam Satuan Kredit Mahasiswa (SKM), sehingga diklasifikasikan sebagai kegiatan...",
+      "topic": "05102 · Profesi IT: System Analyst (Soal 16)",
+      "question": "Peran utama seorang System Analyst dalam proyek pengembangan sistem informasi adalah...",
       "options": [
-        "Kurikuler",
-        "Ko-Kurikuler",
-        "Ekstra-Kurikuler",
-        "Student Enrichment (MBKM)"
+        "Menganalisis kebutuhan pengguna dan bisnis lalu menerjemahkannya menjadi spesifikasi sistem",
+        "Mengganti kabel jaringan yang putus di ruang server",
+        "Menginput data transaksi harian ke dalam spreadsheet",
+        "Menjual produk perangkat lunak kepada pelanggan ritel"
       ],
-      "correct": 2,
-      "explanation": "📌 Konsep:\n• Kurikuler: wajib dalam kurikulum formal (kuliah, praktikum, skripsi, MBKM).\n• Ko-Kurikuler: pengayaan terkait materi kuliah (kunjungan industri, seminar).\n• Ekstra-Kurikuler: di luar kurikulum, tidak masuk SKS tapi dihitung di SKM (BEM, UKM, kepanitiaan, volunteer).\n\n🎯 Jawaban Akhir:\nEkstra-Kurikuler."
+      "correct": 0,
+      "explanation": "📌 Konsep:\nSystem Analyst menjembatani kebutuhan bisnis/pengguna dengan tim pengembang dengan cara menganalisis dan menerjemahkan kebutuhan tersebut menjadi spesifikasi sistem.\n\n🎯 Jawaban Akhir:\nMenganalisis kebutuhan pengguna dan bisnis lalu menerjemahkannya menjadi spesifikasi sistem."
     },
     {
       "id": "uas_pkk_17",
-      "topic": "Modul 5: Perbandingan 4 Pola Pikir",
-      "question": "Sebuah perusahaan mengalami penurunan performa aplikasi. Tim teknis tidak langsung menyalahkan programmer, melainkan menelusuri bagaimana alur deployment, komunikasi tim QA, dan beban server saling memengaruhi dalam satu kesatuan. Pola pikir yang digunakan tim tersebut adalah...",
+      "topic": "05102 · Kompetensi Lintas Bidang E-Commerce (Soal 17)",
+      "question": "Untuk merancang platform e-commerce yang scalable, aman, dan mudah dikembangkan, seorang profesional IT membutuhkan kompetensi lintas bidang berupa...",
       "options": [
-        "Systems Thinking",
-        "Analytical Thinking",
-        "Critical Thinking",
-        "Linear Thinking"
+        "Kombinasi arsitektur sistem/cloud, keamanan informasi, basis data, rekayasa perangkat lunak, serta pemahaman proses bisnis",
+        "Hanya kemampuan mengetik cepat tanpa memahami keamanan atau arsitektur",
+        "Hanya penguasaan aplikasi pengolah kata",
+        "Kemampuan memperbaiki printer dan proyektor kelas"
       ],
       "correct": 0,
-      "explanation": "📌 Konsep:\nSystems Thinking ('How are things connected?') melihat masalah sebagai bagian dari keseluruhan sistem yang saling terhubung dan memperbaiki struktur sistem daripada menyalahkan individu.\n\n🎯 Jawaban Akhir:\nSystems Thinking."
+      "explanation": "📌 Konsep:\nPlatform e-commerce yang scalable dan aman menuntut kompetensi lintas bidang: arsitektur perangkat lunak, basis data, cloud/infrastruktur, keamanan siber, dan pemahaman bisnis.\n\n🎯 Jawaban Akhir:\nOpsi A."
     },
     {
       "id": "uas_pkk_18",
-      "topic": "Modul 5: Iceberg Model (Systems Thinking)",
-      "question": "Dalam Model Gunung Es (Iceberg Model) pada Systems Thinking, lapisan terdalam yang memiliki daya ungkit (leverage) paling besar untuk mengubah sistem adalah...",
+      "topic": "05102 · Evaluasi Kesiapan Pemimpin Proyek Perbankan (Soal 18)",
+      "question": "Seorang kandidat pemimpin proyek aplikasi perbankan memiliki kemampuan coding yang baik, tetapi belum memahami manajemen risiko, kepatuhan regulasi keamanan, dan koordinasi tim lintas divisi. Evaluasi yang tepat terhadap kesiapannya adalah...",
       "options": [
-        "Event (Peristiwa)",
-        "Pattern (Pola)",
-        "System Structure (Struktur Sistem)",
-        "Mental Model (Model Mental)"
+        "Sudah sepenuhnya siap karena coding adalah satu-satunya syarat pemimpin proyek",
+        "Belum siap memimpin proyek perbankan karena masih membutuhkan penguatan kompetensi manajemen proyek, keamanan/regulasi, dan soft skills kepemimpinan",
+        "Harus langsung diberhentikan dari bidang IT",
+        "Tidak perlu memahami regulasi karena itu tugas bagian kebersihan"
       ],
-      "correct": 3,
-      "explanation": "📌 Konsep:\n4 lapisan Iceberg Model dari permukaan ke dalam: Event (Peristiwa) → Pattern (Pola) → System Structure (Struktur Sistem) → Mental Model (Model Mental - daya ungkit terbesar).\n\n🎯 Jawaban Akhir:\nMental Model (Model Mental)."
+      "correct": 1,
+      "explanation": "📌 Konsep:\nPemimpin proyek aplikasi kritikal seperti perbankan memerlukan kombinasi hardskill teknis, pemahaman keamanan & regulasi, serta softskill kepemimpinan dan manajemen risiko.\n\n🎯 Jawaban Akhir:\nOpsi B."
     },
     {
       "id": "uas_pkk_19",
-      "topic": "Modul 5: System Archetypes (Senge, 2006)",
-      "question": "Sebuah tim IT terus-menerus melakukan hotfix cepat tanpa memperbaiki akar kode (technical debt), sehingga masalah yang sama terus berulang bahkan semakin parah di kemudian hari. Pola ini dalam System Archetypes disebut...",
+      "topic": "05103 · Konsep Dasar Computational Thinking (Soal 19)",
+      "question": "Pengertian Computational Thinking yang paling tepat adalah...",
       "options": [
-        "Limits to Growth",
-        "Fixes that Fail",
-        "Balancing Loop",
-        "Positive Feedback"
+        "Proses berpikir untuk merumuskan masalah dan menyusun solusinya secara sistematis sehingga dapat dijalankan oleh manusia maupun komputer",
+        "Kemampuan menghafal seluruh sintaks bahasa pemrograman Python dan Java",
+        "Kebiasaan menggunakan komputer selama lebih dari 10 jam setiap hari",
+        "Proses merakit komponen PC gaming dari awal"
       ],
-      "correct": 1,
-      "explanation": "📌 Konsep:\n• Fixes that Fail: solusi cepat yang memicu masalah baru/lebih besar.\n• Limits to Growth: pertumbuhan tertahan kendala tersembunyi.\n• Shifting the Burden: solusi sementara membuat solusi mendasar terlupakan.\n\n🎯 Jawaban Akhir:\nFixes that Fail."
+      "correct": 0,
+      "explanation": "📌 Konsep:\nComputational Thinking (Jeannette Wing) adalah pendekatan pemecahan masalah secara sistematis dan algoritmik agar dapat dieksekusi oleh manusia maupun komputer.\n\n🎯 Jawaban Akhir:\nOpsi A."
     },
     {
       "id": "uas_pkk_20",
-      "topic": "Modul 5: Sistem Berpikir Kahneman & Bias Kognitif",
-      "question": "Ketika membaca berita teknologi, seseorang hanya mencari artikel yang mendukung pendapatnya sendiri dan mengabaikan bukti yang bertentangan. Dalam Critical Thinking, bias kognitif ini disebut...",
+      "topic": "05103 · 4 Komponen Computational Thinking (Soal 20)",
+      "question": "Empat komponen utama dalam Computational Thinking secara lengkap adalah...",
       "options": [
-        "Anchoring bias",
-        "Availability bias",
-        "Confirmation bias",
-        "Bandwagon effect"
+        "Decomposition, Pattern Recognition, Abstraction, dan Algorithm Design",
+        "Input, Process, Output, dan Storage",
+        "Hardware, Software, Brainware, dan Network",
+        "Planning, Coding, Testing, dan Marketing"
       ],
-      "correct": 2,
-      "explanation": "📌 Konsep:\nConfirmation bias adalah kecenderungan mencari, menafsirkan, dan mengingat informasi yang hanya mendukung keyakinan awal seseorang.\n\n🎯 Jawaban Akhir:\nConfirmation bias."
+      "correct": 0,
+      "explanation": "📌 Konsep:\n4 Pilar Computational Thinking: Decomposition, Pattern Recognition, Abstraction, dan Algorithm Design.\n\n🎯 Jawaban Akhir:\nDecomposition, Pattern Recognition, Abstraction, dan Algorithm Design."
     },
     {
       "id": "uas_pkk_21",
-      "topic": "Modul 5: Uji CRAAP",
-      "question": "Dalam mengevaluasi kredibilitas sebuah artikel riset menggunakan uji CRAAP, aspek yang memeriksa apakah penulis memiliki keahlian/kredensial di bidangnya adalah...",
+      "topic": "05103 · Decomposition (Soal 21)",
+      "question": "Saat mengembangkan aplikasi perpustakaan yang kompleks, tim membagi sistem menjadi modul-modul kecil seperti manajemen anggota, katalog buku, peminjaman, dan pengembalian. Penerapan ini merupakan contoh dari...",
       "options": [
-        "Currency",
-        "Relevance",
-        "Authority",
-        "Purpose"
+        "Decomposition",
+        "Abstraction",
+        "Pattern Recognition",
+        "System Archetype"
       ],
-      "correct": 2,
-      "explanation": "📌 Konsep:\nUji CRAAP: Currency (kebaruan), Relevance (relevansi), Authority (otoritas/kredensial penulis), Accuracy (akurasi/bukti), Purpose (tujuan).\n\n🎯 Jawaban Akhir:\nAuthority."
+      "correct": 0,
+      "explanation": "📌 Konsep:\nDecomposition adalah memecah masalah besar dan kompleks menjadi bagian-bagian kecil yang lebih mudah dikelola.\n\n🎯 Jawaban Akhir:\nDecomposition."
     },
     {
       "id": "uas_pkk_22",
-      "topic": "Modul 5: 4 Pilar Computational Thinking",
-      "question": "Saat merancang aplikasi peta digital, pengembang hanya menampilkan jalan raya, gedung utama, dan halte, sambil menyembunyikan detail warna cat rumah atau jumlah pohon di trotoar. Pilar Computational Thinking yang diterapkan adalah...",
+      "topic": "05103 · Pattern Recognition (Soal 22)",
+      "question": "Seorang developer menyadari bahwa fitur login dan validasi input pada aplikasi perpustakaan memiliki alur yang sama dengan aplikasi akademik yang pernah dibuatnya, sehingga ia menggunakan kembali pola tersebut. Ini adalah contoh dari...",
       "options": [
         "Decomposition",
         "Pattern Recognition",
-        "Abstraction",
-        "Algorithm Design"
+        "Algorithm Design",
+        "Critical Thinking"
       ],
-      "correct": 2,
-      "explanation": "📌 Konsep:\nAbstraction adalah menyaring informasi penting dan mengabaikan detail yang tidak relevan untuk menyederhanakan masalah.\n\n🎯 Jawaban Akhir:\nAbstraction."
+      "correct": 1,
+      "explanation": "📌 Konsep:\nPattern Recognition adalah mengidentifikasi kesamaan atau pola proses pada beberapa permasalahan agar solusinya dapat digunakan kembali.\n\n🎯 Jawaban Akhir:\nPattern Recognition."
     },
     {
       "id": "uas_pkk_23",
-      "topic": "Modul 6: Mekanisme Search Engine vs GenAI",
-      "question": "Mengapa Generative AI (LLM) dapat mengalami 'Hallucination' seperti mengarang nomor DOI atau referensi jurnal fiktif?",
+      "topic": "05103 · Abstraction (Soal 23)",
+      "question": "Dalam memodelkan sistem peminjaman buku, pengembang hanya mengambil data NIM, judul buku, dan tanggal kembali, sambil mengabaikan warna sampul buku atau hobi peminjam. Langkah ini disebut...",
       "options": [
-        "Karena LLM bekerja dengan memprediksi token/kata berikutnya yang paling mungkin secara statistik, bukan mengambil fakta langsung dari sumber terverifikasi",
-        "Karena LLM selalu terhubung ke dark web",
-        "Karena LLM hanya bisa membaca gambar, bukan teks",
-        "Karena komputer kekurangan RAM saat menjalankan browser"
+        "Abstraction",
+        "Decomposition",
+        "Algorithm Design",
+        "Feedback Loop"
       ],
       "correct": 0,
-      "explanation": "📌 Konsep:\nGenerative AI bekerja dengan memprediksi token berikutnya yang paling mungkin berdasarkan data latih dan prompt—menghasilkan jawaban yang 'paling mungkin', bukan 'pasti benar'.\n\n🎯 Jawaban Akhir:\nOpsi A."
+      "explanation": "📌 Konsep:\nAbstraction adalah memilih informasi/karakteristik yang relevan dan mengabaikan detail yang tidak diperlukan dalam pemodelan masalah.\n\n🎯 Jawaban Akhir:\nAbstraction."
     },
     {
       "id": "uas_pkk_24",
-      "topic": "Modul 6: Framework Prompt TASK",
-      "question": "Dalam menyusun prompt AI menggunakan framework TASK, huruf 'S' merujuk pada...",
+      "topic": "05103 · Algorithm Design (Soal 24)",
+      "question": "Langkah menyusun urutan instruksi logis mulai dari membaca input nilai mahasiswa, membandingkan apakah nilai >= 60, menentukan status 'Lulus' atau 'Tidak Lulus', hingga menampilkan output merupakan penerapan...",
       "options": [
-        "System (sistem operasi yang digunakan)",
-        "Specification (format output, batasan, dan detail)",
-        "Source (sumber data rahasia)",
-        "Speed (kecepatan respons AI)"
+        "Pattern Recognition",
+        "Abstraction",
+        "Algorithm Design",
+        "Decomposition"
       ],
-      "correct": 1,
-      "explanation": "📌 Konsep:\nFramework Prompt TASK: Task (tugas spesifik), Audience (target pengguna), Specification (format, batasan, detail), dan Key criteria (kriteria hasil baik).\n\n🎯 Jawaban Akhir:\nSpecification (format output, batasan, dan detail)."
+      "correct": 2,
+      "explanation": "📌 Konsep:\nAlgorithm Design adalah menyusun urutan langkah logis (input → kondisi/proses → output) untuk menyelesaikan masalah.\n\n🎯 Jawaban Akhir:\nAlgorithm Design."
     },
     {
       "id": "uas_pkk_25",
-      "topic": "Modul 6: Alur Verifikasi SIFT & 5 Langkah",
-      "question": "Metode verifikasi informasi digital yang terdiri dari langkah Stop, Investigate, Find, dan Trace dikenal dengan istilah...",
+      "topic": "05103 · System Thinking (Soal 25)",
+      "question": "Inti dari pendekatan System Thinking adalah memahami suatu permasalahan sebagai...",
       "options": [
-        "CRAAP",
-        "SIFT",
-        "PFR",
-        "TASK"
+        "Kumpulan elemen yang saling berinteraksi dan bekerja sama menuju tujuan tertentu dalam satu kesatuan",
+        "Masalah terpisah yang hanya disebabkan oleh kesalahan satu individu",
+        "Daftar langkah kode program yang harus dieksekusi berurutan",
+        "Proses menghafal fakta tanpa melihat hubungan sebab-akibat"
       ],
-      "correct": 1,
-      "explanation": "📌 Konsep:\nSIFT adalah metode verifikasi informasi: Stop (berhenti sejenak), Investigate the source, Find better coverage, Trace claims to original context.\n\n🎯 Jawaban Akhir:\nSIFT."
+      "correct": 0,
+      "explanation": "📌 Konsep:\nSystem Thinking melihat sistem sebagai elemen-elemen yang saling berinteraksi dan bekerja menuju tujuan tertentu, bukan bagian yang terisolasi.\n\n🎯 Jawaban Akhir:\nOpsi A."
     },
     {
       "id": "uas_pkk_26",
-      "topic": "Modul 6: Etika GenAI Akademik (Kemendikbudristek 2024)",
-      "question": "Manakah di antara tindakan berikut yang termasuk dalam kategori AI Assistance (penggunaan AI yang sehat dan etis) di lingkungan akademik?",
+      "topic": "05103 · Analisis Hubungan Antarkomponen Sistem (Soal 26)",
+      "question": "Dalam sistem pembelajaran daring, penurunan motivasi mahasiswa ternyata tidak hanya dipicu oleh satu hal, melainkan keterkaitan antara kualitas materi, minimnya interaksi dosen, beban tugas yang menumpuk, dan desain pembelajaran. Analisis ini mencerminkan...",
       "options": [
-        "Menyalin kode program hasil AI mentah-mentah tanpa memahami alur logikanya",
-        "Mengunggah soal ujian rahasia atau data pribadi mahasiswa lain ke layanan AI publik",
-        "Menggunakan AI untuk brainstorming ide dan debugging sambil tetap memahami setiap baris kode serta menyertakan disclosure",
-        "Mengutip daftar pustaka yang dihasilkan AI tanpa memeriksa keasliannya"
+        "Analisis hubungan antarkomponen dalam System Thinking",
+        "Abstraction dalam pemrograman",
+        "Pengujian unit pada perangkat lunak",
+        "Pemilihan perangkat keras komputer"
       ],
-      "correct": 2,
-      "explanation": "📌 Konsep:\nAI Assistance (Sehat): brainstorming, tutor memahami konsep, latihan soal, memperbaiki tata bahasa, debugging dengan tetap memahami setiap baris kode, serta menyertakan pernyataan pengungkapan (disclosure).\n\n🎯 Jawaban Akhir:\nOpsi C."
+      "correct": 0,
+      "explanation": "📌 Konsep:\nMenganalisis keterkaitan kualitas materi, interaksi dosen, beban tugas, motivasi, dan desain pembelajaran merupakan analisis hubungan antarkomponen dalam System Thinking.\n\n🎯 Jawaban Akhir:\nAnalisis hubungan antarkomponen dalam System Thinking."
     },
     {
       "id": "uas_pkk_27",
-      "topic": "Modul 7: UU ITE (UU No. 1 Tahun 2024)",
-      "question": "Seseorang membuat video deepfake wajah pejabat untuk menipu korban agar mentransfer uang, sehingga data elektronik dimanipulasi agar seolah-olah otentik. Dalam UU No. 1 Tahun 2024, perbuatan ini diatur dalam...",
+      "topic": "05103 · Feedback Loop Sebab-Akibat (Soal 27)",
+      "question": "Pada aplikasi transportasi online, tingginya permintaan tanpa diimbangi kapasitas driver membuat waktu tunggu lama, sehingga kepuasan pengguna turun dan pengguna berpindah ke aplikasi lain. Hubungan berantai ini menggambarkan...",
       "options": [
-        "Pasal 27A (Pencemaran nama baik)",
-        "Pasal 35 jo 51(1) (Manipulasi data agar dianggap otentik, maks. 12 th / Rp12 M)",
-        "Pasal 27(2) (Judi online)",
-        "Pasal 28(2) (Ujaran kebencian SARA)"
+        "Feedback loop dan hubungan sebab-akibat dalam sistem",
+        "Proses kompilasi kode sumber",
+        "Enkripsi data menggunakan kunci publik",
+        "Normalisasi tabel basis data"
       ],
-      "correct": 1,
-      "explanation": "📌 Konsep:\nPasal 35 jo 51(1) UU ITE mengatur manipulasi/penciptaan/perubahan data elektronik agar dianggap sebagai data yang otentik (misalnya deepfake penipuan), dengan ancaman maksimal 12 tahun penjara dan/atau denda Rp12 Miliar.\n\n🎯 Jawaban Akhir:\nPasal 35 jo 51(1) (Manipulasi data agar dianggap otentik, maks. 12 th / Rp12 M)."
+      "correct": 0,
+      "explanation": "📌 Konsep:\nHubungan permintaan → kapasitas layanan → waktu tunggu → kepuasan → perpindahan pengguna adalah contoh nyata feedback loop sebab-akibat dalam System Thinking.\n\n🎯 Jawaban Akhir:\nFeedback loop dan hubungan sebab-akibat dalam sistem."
     },
     {
       "id": "uas_pkk_28",
-      "topic": "Modul 7: Putusan MK 29 April 2025",
-      "question": "Berdasarkan Putusan MK No. 105/PUU-XXII/2024 terkait Pasal 27A UU ITE (pencemaran nama baik), pihak yang dapat menjadi pelapor sebagai 'orang lain' adalah...",
+      "topic": "05103 · Critical Thinking & Akar Masalah (Soal 28)",
+      "question": "Sebuah kampus langsung menerapkan denda uang bagi mahasiswa yang terlambat tanpa menyelidiki apakah keterlambatan disebabkan oleh jadwal bus kampus atau kemacetan gerbang. Kelemahan solusi tersebut dari sudut pandang Critical Thinking adalah...",
       "options": [
-        "Lembaga pemerintah dan kementerian",
-        "Korporasi atau perusahaan swasta besar",
-        "Individu atau perseorangan saja",
-        "Organisasi profesi atau jabatan tertentu"
+        "Solusi dirancang sebelum akar penyebab masalah dianalisis secara objektif",
+        "Denda yang diberikan terlalu kecil",
+        "Tidak menggunakan aplikasi mobile untuk mencatat denda",
+        "Mahasiswa seharusnya tidak perlu datang ke kampus"
       ],
-      "correct": 2,
-      "explanation": "📌 Konsep:\nPutusan MK No. 105/PUU-XXII/2024 memaknai 'orang lain' pada Ps. 27A hanya untuk individu/perseorangan. Lembaga pemerintah, korporasi, profesi, atau jabatan tidak bisa melapor pencemaran nama baik menggunakan pasal ini.\n\n🎯 Jawaban Akhir:\nIndividu atau perseorangan saja."
+      "correct": 0,
+      "explanation": "📌 Konsep:\nCritical Thinking menuntut analisis akar masalah dan bukti sebelum merancang solusi, agar solusi tidak sekadar reaktif dan meleset dari penyebab sebenarnya.\n\n🎯 Jawaban Akhir:\nSolusi dirancang sebelum akar penyebab masalah dianalisis secara objektif."
     },
     {
       "id": "uas_pkk_29",
-      "topic": "Modul 7: Putusan MK No. 115/PUU-XXII/2024 & PP Tunas",
-      "question": "PP No. 17 Tahun 2025 ('PP Tunas') yang mulai berlaku pada 28 Maret 2026 mengatur tentang...",
+      "topic": "05103 · Evaluasi & Pemilihan Alternatif Solusi (Soal 29)",
+      "question": "Dalam memilih alternatif sistem informasi baru untuk organisasi, kriteria evaluasi yang paling komprehensif adalah membandingkan...",
       "options": [
-        "Pembatasan akses anak usia di bawah 16 tahun ke platform digital berisiko tinggi",
-        "Pajak penghasilan bagi kreator konten di media sosial",
-        "Kewajiban penggunaan server lokal untuk seluruh startup di Indonesia",
-        "Penghapusan seluruh akun media sosial anonim"
+        "Manfaat, biaya total (TCO), risiko, kesesuaian kebutuhan organisasi, dan keberlanjutan jangka panjang",
+        "Hanya warna antarmuka dan popularitas di media sosial",
+        "Hanya harga termurah tanpa melihat risiko keamanan dan kebutuhan",
+        "Pendapat satu orang tanpa data pendukung"
       ],
       "correct": 0,
-      "explanation": "📌 Konsep:\nPP No. 17 Tahun 2025 ('PP Tunas') berlaku 28 Maret 2026 dan mengatur pembatasan akses anak usia <16 tahun ke platform digital berisiko tinggi.\n\n🎯 Jawaban Akhir:\nPembatasan akses anak usia di bawah 16 tahun ke platform digital berisiko tinggi."
+      "explanation": "📌 Konsep:\nEvaluasi alternatif solusi yang baik mempertimbangkan manfaat, biaya total, risiko, kebutuhan organisasi, dan keberlanjutan.\n\n🎯 Jawaban Akhir:\nManfaat, biaya total (TCO), risiko, kesesuaian kebutuhan organisasi, dan keberlanjutan jangka panjang."
     },
     {
       "id": "uas_pkk_30",
-      "topic": "Modul 7: UU No. 27 Tahun 2022 (UU PDP)",
-      "question": "Menurut Pasal 4 UU PDP, manakah di bawah ini yang termasuk dalam kategori Data Pribadi Spesifik (Sensitif)?",
+      "topic": "05201 · Artificial Intelligence (Soal 30)",
+      "question": "Artificial Intelligence (AI) berkaitan erat dengan kemampuan mesin untuk melakukan tugas-tugas yang biasanya membutuhkan kecerdasan manusia, seperti...",
       "options": [
-        "Nama lengkap, jenis kelamin, dan kewarganegaraan",
-        "Data biometrik (sidik jari/wajah), data kesehatan, catatan kejahatan, dan data keuangan pribadi",
-        "Alamat email kantor dan nomor ekstensi telepon perusahaan",
-        "Hobi dan daftar film favorit di aplikasi streaming"
+        "Pengenalan pola, pemahaman bahasa, dan pengambilan keputusan",
+        "Hanya menyimpan file teks statis di dalam flashdisk",
+        "Mengalirkan arus listrik ke monitor",
+        "Mencetak dokumen kertas secara manual"
       ],
-      "correct": 1,
-      "explanation": "📌 Konsep:\nPasal 4 UU PDP membagi data pribadi menjadi:\n• Umum: nama lengkap, jenis kelamin, kewarganegaraan, agama, status perkawinan.\n• Spesifik (Sensitif): data kesehatan, biometrik, genetika, catatan kejahatan, data anak, dan data keuangan pribadi.\n\n🎯 Jawaban Akhir:\nData biometrik (sidik jari/wajah), data kesehatan, catatan kejahatan, dan data keuangan pribadi."
+      "correct": 0,
+      "explanation": "📌 Konsep:\nAI memungkinkan mesin melakukan tugas kognitif seperti pengenalan pola, pemahaman bahasa (NLP), dan pengambilan keputusan.\n\n🎯 Jawaban Akhir:\nPengenalan pola, pemahaman bahasa, dan pengambilan keputusan."
     },
     {
       "id": "uas_pkk_31",
-      "topic": "Modul 7: Kewajiban Pengendali Data (UU PDP)",
-      "question": "Jika terjadi kebocoran data pribadi pada suatu sistem perusahaan, berdasarkan Pasal 46 UU PDP, pengendali data wajib menyampaikan pemberitahuan tertulis paling lambat...",
+      "topic": "05201 · Internet of Things / IoT (Soal 31)",
+      "question": "Konsep utama dari Internet of Things (IoT) adalah...",
       "options": [
-        "1 × 24 jam",
-        "3 × 24 jam",
-        "7 × 24 jam",
-        "30 hari kerja"
+        "Perangkat fisik yang dilengkapi sensor/aktuator dan terhubung ke jaringan untuk mengumpulkan serta bertukar data",
+        "Situs web berita yang hanya bisa dibaca secara satu arah",
+        "Komputer mainframe yang tidak terhubung ke internet",
+        "Aplikasi pengedit foto offline di desktop"
       ],
-      "correct": 1,
-      "explanation": "📌 Konsep:\nPasal 46 UU PDP mewajibkan Pengendali Data Pribadi memberikan notifikasi kebocoran data maksimal 3 × 24 jam.\n\n🎯 Jawaban Akhir:\n3 × 24 jam."
+      "correct": 0,
+      "explanation": "📌 Konsep:\nIoT adalah jaringan perangkat fisik yang terhubung untuk mengumpulkan, memproses, dan bertukar data melalui jaringan.\n\n🎯 Jawaban Akhir:\nPerangkat fisik yang dilengkapi sensor/aktuator dan terhubung ke jaringan untuk mengumpulkan serta bertukar data."
     },
     {
       "id": "uas_pkk_32",
-      "topic": "Modul 7: Social Engineering & Serangan Siber",
-      "question": "Pelaku penipuan menempelkan stiker QRIS palsu di atas stiker QRIS asli milik pedagang untuk mengalihkan dana pembayaran korban. Teknik serangan social engineering ini disebut...",
+      "topic": "05201 · Cloud Computing (Soal 32)",
+      "question": "Manfaat utama dari penggunaan Cloud Computing bagi organisasi adalah...",
       "options": [
-        "Vishing",
-        "Smishing",
-        "Quishing",
-        "Tailgating"
+        "Penyediaan sumber daya komputasi yang fleksibel, skalabel, dan dapat disesuaikan dengan kebutuhan penggunaan",
+        "Mengharuskan perusahaan membeli dan merawat semua server fisik sendiri di setiap cabang",
+        "Menghilangkan kebutuhan akan koneksi internet sama sekali",
+        "Membatasi kapasitas penyimpanan agar tidak bisa bertambah"
       ],
-      "correct": 2,
-      "explanation": "📌 Konsep:\n• Quishing: phishing menggunakan QR Code palsu.\n• Vishing: via telepon (voice).\n• Smishing: via SMS.\n• Tailgating: mengikuti orang berwenang masuk ke area terbatas fisik.\n\n🎯 Jawaban Akhir:\nQuishing."
+      "correct": 0,
+      "explanation": "📌 Konsep:\nCloud Computing menyediakan sumber daya komputasi (server, storage, database, software) secara on-demand, fleksibel, dan elastis sesuai kebutuhan.\n\n🎯 Jawaban Akhir:\nPenyediaan sumber daya komputasi yang fleksibel, skalabel, dan dapat disesuaikan dengan kebutuhan penggunaan."
     },
     {
       "id": "uas_pkk_33",
-      "topic": "Modul 7: Kanal Pelaporan Resmi Indonesia",
-      "question": "Jika seseorang menjadi korban penipuan transaksi keuangan/rekening bank secara daring, kanal pelaporan resmi di Indonesia yang tepat untuk dituju adalah...",
+      "topic": "05201 · Big Data 3V (Soal 33)",
+      "question": "Dalam karakteristik 3V pada Big Data, makna dari Volume, Variety, dan Velocity secara berurutan adalah...",
       "options": [
-        "IASC – OJK (iasc.ojk.go.id)",
-        "Aduan Konten Komdigi (aduankonten.id)",
-        "LMS BRONE UB",
-        "SWEBOK IEEE"
+        "Ukuran data yang sangat besar, keberagaman format/jenis data, dan kecepatan aliran/pemrosesan data",
+        "Harga data, warna data, dan lokasi penyimpanan data",
+        "Jumlah pengguna, jumlah server, dan jumlah kabel",
+        "Keamanan data, enkripsi data, dan penghapusan data"
       ],
       "correct": 0,
-      "explanation": "📌 Konsep:\nKanal pelaporan resmi:\n• Penipuan transaksi keuangan/rekening: IASC – OJK (iasc.ojk.go.id).\n• Pinjol/investasi ilegal: Satgas PASTI / OJK (157).\n• Konten negatif/hoaks/judol: Komdigi (aduankonten.id).\n• Tindak pidana siber: Dittipidsiber Bareskrim Polri (patrolisiber.id).\n\n🎯 Jawaban Akhir:\nIASC – OJK (iasc.ojk.go.id)."
+      "explanation": "📌 Konsep:\n3V Big Data:\n• Volume: ukuran/jumlah data sangat besar.\n• Variety: beragam jenis data (terstruktur, semi-terstruktur, tidak terstruktur).\n• Velocity: kecepatan data dihasilkan dan diproses.\n\n🎯 Jawaban Akhir:\nUkuran data yang sangat besar, keberagaman format/jenis data, dan kecepatan aliran/pemrosesan data."
     },
     {
       "id": "uas_pkk_34",
-      "topic": "Modul 8: AI & RAG",
-      "question": "Teknik pada sistem AI yang menghubungkan Large Language Model (LLM) dengan basis data eksternal/dokumen terbaru untuk mengurangi halusinasi dan memberikan jawaban berbasis referensi spesifik disebut...",
+      "topic": "05201 · Blockchain & Distributed Ledger (Soal 34)",
+      "question": "Konsep dasar Blockchain sebagai Distributed Ledger adalah...",
       "options": [
-        "RAG (Retrieval Augmented Generation)",
-        "Overfitting",
-        "Tokenization",
-        "Brute Force"
+        "Pencatatan transaksi secara terdistribusi pada sejumlah node dalam jaringan sehingga transparan dan sulit dimanipulasi sepihak",
+        "Penyimpanan seluruh data transaksi pada satu server tunggal milik admin pusat",
+        "Penghapusan otomatis riwayat transaksi setiap 24 jam",
+        "Pengiriman file melalui Bluetooth antar dua ponsel"
       ],
       "correct": 0,
-      "explanation": "📌 Konsep:\nRAG (Retrieval Augmented Generation) mengambil dokumen relevan dari basis data (sering menggunakan Vector DB) lalu menyertakannya ke prompt LLM agar jawaban akurat dan kontekstual.\n\n🎯 Jawaban Akhir:\nRAG (Retrieval Augmented Generation)."
+      "explanation": "📌 Konsep:\nBlockchain mencatat transaksi secara terdistribusi di banyak node dalam jaringan (distributed ledger) dengan sifat transparan dan immutable.\n\n🎯 Jawaban Akhir:\nOpsi A."
     },
     {
       "id": "uas_pkk_35",
-      "topic": "Modul 8: Hirarki Data & Analytics",
-      "question": "Urutan hirarki pengolahan data hingga menjadi keputusan bisnis yang tepat pada modul Data & Intelligent Analytics adalah...",
+      "topic": "05201 · Cybersecurity: CIA Triad (Soal 35)",
+      "question": "Tujuan utama Cybersecurity dalam melindungi sistem dan informasi dikenal dengan prinsip CIA Triad, yaitu...",
       "options": [
-        "Information → Data → Decision → Insight → Intelligence",
-        "Data → Information → Insight → Intelligence → Decision",
-        "Decision → Intelligence → Data → Information → Insight",
-        "Data → Decision → Insight → Information → Intelligence"
+        "Confidentiality (kerahasiaan), Integrity (integritas), dan Availability (ketersediaan)",
+        "Creativity, Innovation, dan Accuracy",
+        "Connectivity, Internet, dan Automation",
+        "Coding, Interface, dan Algorithm"
       ],
-      "correct": 1,
-      "explanation": "📌 Konsep:\nHirarki pengolahan data: Data → Information → Insight → Intelligence → Decision.\n\n🎯 Jawaban Akhir:\nData → Information → Insight → Intelligence → Decision."
+      "correct": 0,
+      "explanation": "📌 Konsep:\nTiga pilar utama Cybersecurity (CIA Triad): Confidentiality (kerahasiaan), Integrity (keutuhan/integritas data), dan Availability (ketersediaan layanan).\n\n🎯 Jawaban Akhir:\nConfidentiality (kerahasiaan), Integrity (integritas), dan Availability (ketersediaan)."
     },
     {
       "id": "uas_pkk_36",
-      "topic": "Modul 8: Digital Twin",
-      "question": "Sebuah pabrik manufaktur membuat replika virtual real-time dari mesin produksinya menggunakan data sensor IoT dan pemodelan 3D untuk memantau, menyimulasikan, dan memprediksi kerusakan sebelum terjadi. Teknologi ini disebut...",
+      "topic": "05201 · Integrasi IoT, Cloud/Edge & AI (Soal 36)",
+      "question": "Sebuah rumah sakit ingin memantau detak jantung pasien secara real-time dan memberikan peringatan dini otomatis jika terjadi kondisi darurat. Integrasi teknologi yang paling tepat adalah...",
       "options": [
-        "Digital Twin",
-        "Blockchain Ledger",
-        "Quantum Entanglement",
-        "Serverless Computing"
+        "Sensor IoT untuk mengambil data pasien, Cloud/Edge Computing untuk pemrosesan cepat, dan AI untuk deteksi anomali",
+        "Hanya menggunakan buku catatan kertas dan kalkulator saku",
+        "Menggunakan Blockchain tanpa sensor medis sama sekali",
+        "Membuat poster cetak di dinding rumah sakit"
       ],
       "correct": 0,
-      "explanation": "📌 Konsep:\nDigital Twin adalah representasi virtual real-time dari objek/sistem fisik untuk Monitor, Simulate, Predict, dan Optimize berbasis IoT/Sensor dan simulasi 3D.\n\n🎯 Jawaban Akhir:\nDigital Twin."
+      "explanation": "📌 Konsep:\nPemantauan pasien real-time memadukan IoT (pengumpulan data sensor), Edge/Cloud Computing (komputasi cepat & penyimpanan), dan AI (analisis pola & peringatan dini).\n\n🎯 Jawaban Akhir:\nOpsi A."
     },
     {
       "id": "uas_pkk_37",
-      "topic": "Modul 8: Quantum Computing",
-      "question": "Dalam komputasi kuantum, kemampuan Qubit untuk berada dalam keadaan 0 dan 1 secara bersamaan sebelum diukur disebut...",
+      "topic": "05201 · Etika & Evaluasi Penerapan AI (Soal 37)",
+      "question": "Sebuah perusahaan menggunakan AI untuk menyeleksi pelamar kerja, namun sistem tersebut cenderung mendiskriminasi kelompok tertentu karena data historis yang tidak seimbang. Langkah etis dan teknis yang wajib dilakukan adalah...",
       "options": [
-        "Entanglement",
-        "Superposition",
-        "Interference",
-        "Decoherence"
+        "Melakukan evaluasi data dan model, pengujian bias secara berkala, serta menjaga pengawasan manusia (human-in-the-loop)",
+        "Membiarkan sistem berjalan tanpa evaluasi karena dianggap selalu objektif",
+        "Menyembunyikan cara kerja sistem dari seluruh pihak tanpa audit",
+        "Menghapus seluruh data pelamar yang valid"
       ],
-      "correct": 1,
-      "explanation": "📌 Konsep:\n• Superposition: Qubit berada dalam keadaan 0 dan 1 bersamaan.\n• Entanglement: keterhubungan antar-qubit jarak jauh.\n• Interference: memperkuat probabilitas solusi yang benar.\n• Decoherence: gangguan/noise yang merusak keadaan kuantum.\n\n🎯 Jawaban Akhir:\nSuperposition."
+      "correct": 0,
+      "explanation": "📌 Konsep:\nRisiko bias pada AI harus dimitigasi dengan evaluasi kualitas data & model, pengujian bias (fairness testing), serta pengawasan manusia.\n\n🎯 Jawaban Akhir:\nOpsi A."
     },
     {
       "id": "uas_pkk_38",
-      "topic": "Modul 8: Blockchain & Decentralized Technology",
-      "question": "Keunggulan utama teknologi Blockchain sebagai distributed ledger yang menghilangkan single point of failure adalah sifat datanya yang...",
+      "topic": "05202 · Digital Literacy (Soal 38)",
+      "question": "Pengertian Digital Literacy (Literasi Digital) yang paling tepat adalah kemampuan untuk...",
       "options": [
-        "Mudah dihapus oleh admin tunggal kapan saja",
-        "Transparan dan immutable (tidak dapat diubah sembarangan setelah tercatat)",
-        "Hanya bisa diakses secara offline tanpa jaringan",
-        "Tidak membutuhkan kriptografi sama sekali"
+        "Mengakses, mengevaluasi, membuat, dan mengomunikasikan informasi secara efektif dan etis melalui teknologi digital",
+        "Hanya bermain media sosial dan menonton video hiburan",
+        "Membeli perangkat elektronik terbaru setiap tahun",
+        "Menulis kode assembly tanpa menggunakan sistem operasi"
       ],
-      "correct": 1,
-      "explanation": "📌 Konsep:\nBlockchain adalah distributed ledger yang transparan dan immutable (tidak dapat diubah/dihapus sepihak), sehingga menghilangkan ketergantungan pada satu titik kegagalan (single point of failure).\n\n🎯 Jawaban Akhir:\nTransparan dan immutable (tidak dapat diubah sembarangan setelah tercatat)."
+      "correct": 0,
+      "explanation": "📌 Konsep:\nDigital Literacy mencakup kemampuan mengakses, mengevaluasi, membuat, dan mengomunikasikan informasi melalui teknologi digital secara bertanggung jawab.\n\n🎯 Jawaban Akhir:\nOpsi A."
     },
     {
       "id": "uas_pkk_39",
-      "topic": "Modul 8: Dampak Teknologi pada Pekerjaan",
-      "question": "Seorang programmer menggunakan asisten AI untuk mempercepat penulisan boilerplate code dan unit test, sementara ia tetap merancang arsitektur dan memvalidasi logika. Pola dampak teknologi ini termasuk...",
+      "topic": "05202 · Information Literacy (Soal 39)",
+      "question": "Information Literacy berfokus pada kemampuan seseorang dalam...",
       "options": [
-        "Job Replacement",
-        "Job Augmentation",
-        "Job Elimination",
-        "Job Outsourcing"
+        "Mengidentifikasi kebutuhan informasi, mencari, mengevaluasi kredibilitas sumber, dan menggunakan informasi secara tepat",
+        "Menyebarkan berita viral secepat mungkin tanpa memeriksa kebenarannya",
+        "Merakit kabel jaringan UTP",
+        "Menginstal ulang sistem operasi"
       ],
-      "correct": 1,
-      "explanation": "📌 Konsep:\n3 Pola Dampak Teknologi:\n• Job Replacement: penggantian pekerjaan rutin.\n• Job Augmentation: kolaborasi manusia + AI untuk meningkatkan produktivitas.\n• Job Creation: munculnya profesi baru.\n\n🎯 Jawaban Akhir:\nJob Augmentation."
+      "correct": 0,
+      "explanation": "📌 Konsep:\nInformation Literacy adalah kemampuan mengenali kebutuhan informasi, menemukan, mengevaluasi keakuratan/kredibilitas, dan memanfaatkannya secara tepat.\n\n🎯 Jawaban Akhir:\nOpsi A."
     },
     {
       "id": "uas_pkk_40",
-      "topic": "Modul 8: Formula Future Employability",
-      "question": "Formula daya saing lulusan bidang komputasi (Future Employability) yang tepat adalah...",
+      "topic": "05202 · Digital Citizenship (Soal 40)",
+      "question": "Konsep Digital Citizenship menekankan pada...",
       "options": [
-        "Hanya menguasai satu bahasa pemrograman tanpa softskill",
-        "Computing Foundation + Emerging Technology + Domain Knowledge + Human Skills + Portfolio",
-        "Nilai IPK sempurna tanpa pengalaman proyek atau portofolio",
-        "Menghafal seluruh sintaks tanpa memahami konsep"
+        "Perilaku, etika, hak, dan tanggung jawab individu saat berinteraksi di lingkungan digital",
+        "Kepemilikan paspor fisik untuk bepergian ke luar negeri",
+        "Kecepatan koneksi internet rumah tangga",
+        "Kemampuan membuat game 3D"
       ],
-      "correct": 1,
-      "explanation": "📌 Konsep:\nFuture Employability = Computing Foundation + Emerging Technology + Domain Knowledge + Human Skills + Portfolio.\n\n🎯 Jawaban Akhir:\nComputing Foundation + Emerging Technology + Domain Knowledge + Human Skills + Portfolio."
+      "correct": 0,
+      "explanation": "📌 Konsep:\nDigital Citizenship mengatur norma perilaku, etika, hak, dan tanggung jawab warga digital dalam berinteraksi di ruang siber.\n\n🎯 Jawaban Akhir:\nPerilaku, etika, hak, dan tanggung jawab individu saat berinteraksi di lingkungan digital."
     },
     {
       "id": "uas_pkk_41",
-      "topic": "Modul 9: Fast Learner vs Passive Learner",
-      "question": "Ciri utama seorang 'Fast Learner' (pembelajar efektif) saat mempelajari teknologi baru adalah...",
+      "topic": "05202 · Phishing & Verifikasi Resmi (Soal 41)",
+      "question": "Anda menerima email yang mengatasnamakan bank dengan tautan mendesak untuk memasukkan username, password, dan PIN karena akun akan diblokir. Tindakan yang paling aman adalah...",
       "options": [
-        "Hanya menonton video tutorial berjam-jam tanpa pernah mencoba menulis kode",
-        "Menunggu instruksi detail dari dosen sebelum berani mencoba",
-        "Menetapkan tujuan jelas, bereksperimen langsung, membangun proyek nyata, dan aktif meminta feedback",
-        "Menghafal dokumentasi tanpa mempraktikkannya"
+        "Mengabaikan tautan di email tersebut dan melakukan verifikasi langsung melalui kanal resmi bank (aplikasi/website resmi atau call center resmi)",
+        "Segera mengklik tautan dan mengisi seluruh data agar akun tidak diblokir",
+        "Membalas email tersebut dengan mengirimkan foto KTP",
+        "Meneruskan tautan tersebut ke grup keluarga"
       ],
-      "correct": 2,
-      "explanation": "📌 Konsep:\nFast learner menetapkan tujuan jelas, bereksperimen langsung, membuat proyek, dan meminta feedback. Sebaliknya, passive learner hanya menonton tutorial dan menunggu instruksi.\n\n🎯 Jawaban Akhir:\nMenetapkan tujuan jelas, bereksperimen langsung, membangun proyek nyata, dan aktif meminta feedback."
+      "correct": 0,
+      "explanation": "📌 Konsep:\nEmail mendesak yang meminta kredensial adalah ciri khas phishing. Selalu verifikasi melalui kanal resmi, jangan pernah mengklik tautan mencurigakan.\n\n🎯 Jawaban Akhir:\nOpsi A."
     },
     {
       "id": "uas_pkk_42",
-      "topic": "Modul 9: Learning-to-Project Journey",
-      "question": "Urutan tahapan Learning-to-Project Journey yang benar untuk menghasilkan karya yang diakui industri adalah...",
+      "topic": "05202 · Social Engineering: Konsep (Soal 42 - C2)",
+      "question": "Dalam keamanan informasi, apa yang dimaksud dengan Social Engineering?",
       "options": [
-        "Learn → Practice → Build → Document → Showcase",
-        "Showcase → Learn → Practice → Build → Document",
-        "Build → Showcase → Learn → Document → Practice",
-        "Document → Practice → Learn → Showcase → Build"
+        "Teknik manipulasi psikologis untuk mendorong seseorang mengungkapkan informasi rahasia atau melakukan tindakan tertentu yang membahayakan keamanan",
+        "Proses perancangan jaringan sosial seperti Instagram dan TikTok",
+        "Teknik merusak server menggunakan serangan banjir trafik (DDoS)",
+        "Metode pemrograman berorientasi objek pada bahasa Java"
       ],
       "correct": 0,
-      "explanation": "📌 Konsep:\nLearning-to-Project Journey: Learn (Tutorial) → Practice (Latihan) → Build (Project) → Document (Portofolio) → Showcase (Dampak Nyata).\n\n🎯 Jawaban Akhir:\nLearn → Practice → Build → Document → Showcase."
+      "explanation": "📌 Konsep (C2):\nSocial Engineering adalah manipulasi psikologis terhadap manusia (bukan celah teknis sistem) agar korban membocorkan informasi rahasia atau melakukan tindakan tertentu.\n\n🎯 Jawaban Akhir:\nOpsi A."
     },
     {
       "id": "uas_pkk_43",
-      "topic": "Modul 9: Certificate vs Certification",
-      "question": "Perbedaan mendasar antara Certificate dan Certification dalam kredensial profesional adalah...",
+      "topic": "05202 · Social Engineering: Pretexting (Soal 43 - C2)",
+      "question": "Seorang penipu menelepon korban dengan mengaku sebagai petugas bank yang sedang memverifikasi transaksi mencurigakan, lalu meminta korban menyebutkan kode OTP. Teknik menggunakan identitas dan skenario palsu ini disebut...",
       "options": [
-        "Certificate diperoleh melalui ujian terstandar industri dan punya masa berlaku, sedangkan Certification hanya bukti hadir",
-        "Certificate adalah bukti administratif penyelesaian kursus (Certificate of Completion), sedangkan Certification adalah pengakuan kompetensi resmi terstandar industri melalui ujian tervalidasi dan memiliki masa berlaku",
-        "Keduanya sama persis dan tidak ada perbedaan di mata rekruter",
-        "Certification tidak memerlukan ujian, cukup menonton video"
+        "Pretexting",
+        "Brute Force",
+        "SQL Injection",
+        "Defacement"
       ],
-      "correct": 1,
-      "explanation": "📌 Konsep:\n• Certificate: bukti administratif penyelesaian kursus/pelatihan.\n• Certification: pengakuan kompetensi resmi terstandar industri melalui ujian tervalidasi dan memiliki masa berlaku (contoh: AWS Certification, Cisco CCNA, CompTIA Security+).\n\n🎯 Jawaban Akhir:\nOpsi B."
+      "correct": 0,
+      "explanation": "📌 Konsep (C2):\nPretexting adalah teknik Social Engineering yang menciptakan skenario atau identitas palsu (misalnya mengaku sebagai petugas bank/IT) untuk membangun kepercayaan dan memancing informasi sensitif seperti OTP.\n\n🎯 Jawaban Akhir:\nPretexting."
     },
     {
       "id": "uas_pkk_44",
-      "topic": "Modul 9: Sinergi 3 Pilar Personal Branding",
-      "question": "Tiga pilar utama personal branding digital bagi mahasiswa/profesional bidang IT yang saling bersinergi adalah...",
+      "topic": "05202 · Data Minimization & Privasi Digital (Soal 44)",
+      "question": "Prinsip Data Minimization dalam perlindungan privasi digital berarti...",
       "options": [
-        "TikTok, Instagram, dan WhatsApp Status",
-        "LinkedIn (profil & jejaring), GitHub (repositori kode & kolaborasi), dan Digital Portfolio (website karya & studi kasus)",
-        "Kartu Nama Fisik, Brosur, dan Iklan Koran",
-        "Email pribadi, Forum anonim, dan Cloud Drive tertutup"
+        "Hanya mengumpulkan dan memproses data pribadi yang benar-benar relevan dan diperlukan sesuai tujuan pengolahan informasi",
+        "Mengumpulkan sebanyak mungkin data pengguna meskipun tidak ada hubungannya dengan layanan",
+        "Menghapus seluruh database pengguna setiap minggu",
+        "Menyimpan password pengguna dalam bentuk teks biasa (plaintext)"
       ],
-      "correct": 1,
-      "explanation": "📌 Konsep:\nSinergi 3 Pilar Personal Branding: LinkedIn (profil & jejaring profesional) + GitHub (repositori kode & kolaborasi) + Digital Portfolio (website karya & studi kasus).\n\n🎯 Jawaban Akhir:\nLinkedIn (profil & jejaring), GitHub (repositori kode & kolaborasi), dan Digital Portfolio (website karya & studi kasus)."
+      "correct": 0,
+      "explanation": "📌 Konsep:\nData Minimization adalah prinsip privasi yang membatasi pengumpulan data hanya pada informasi yang relevan, proporsional, dan diperlukan sesuai tujuan.\n\n🎯 Jawaban Akhir:\nOpsi A."
     },
     {
       "id": "uas_pkk_45",
-      "topic": "Modul 9: 4-Year Lifelong Learning Roadmap",
-      "question": "Dalam 4-Year Lifelong Learning Roadmap FILKOM UB, fokus utama mahasiswa pada Tahun ke-3 (Apply) adalah...",
+      "topic": "05202 · Analisis Kasus Social Engineering (Soal 45)",
+      "question": "Seorang mahasiswa menerima pesan WhatsApp dengan foto profil logo kampus dari seseorang yang mengaku staf akademik. Pengirim mendesak agar mahasiswa segera mengirimkan kode OTP akun akademik dalam waktu 5 menit atau KRS-nya akan dibatalkan. Teknik manipulasi yang digunakan pelaku dalam kasus ini adalah...",
       "options": [
-        "Eksplorasi minat awal dan membangun kebiasaan belajar mandiri",
-        "Mengikuti magang/riset/proyek industri, meraih sertifikasi level Professional/Specialization, dan memperluas jejaring",
-        "Baru mulai mengenal apa itu algoritma dan pemrograman dasar",
-        "Menyelesaikan seluruh mata kuliah tanpa mengikuti kegiatan industri"
+        "Penyamaran otoritas (staf akademik & logo institusi), penciptaan urgensi/tekanan waktu, dan permintaan kredensial sensitif (OTP)",
+        "Serangan ransomware yang mengenkripsi harddisk",
+        "Kesalahan sinkronisasi server database kampus",
+        "Penerapan prinsip Data Minimization"
       ],
-      "correct": 1,
-      "explanation": "📌 Konsep:\nRoadmap 4 Tahun:\n• Tahun 1 (Foundation): eksplorasi & dasar keilmuan.\n• Tahun 2 (Deepen): spesialisasi, sertifikasi awal, proyek, hackathon.\n• Tahun 3 (Apply): magang/riset/proyek industri, sertifikasi Professional/Specialization, jejaring.\n• Tahun 4 (Accelerate): Capstone/Final Project, portofolio & transisi karier.\n\n🎯 Jawaban Akhir:\nMengikuti magang/riset/proyek industri, meraih sertifikasi level Professional/Specialization, dan memperluas jejaring."
+      "correct": 0,
+      "explanation": "📌 Konsep:\nPelaku menggabungkan penyamaran identitas (otoritas staf akademik + logo), tekanan psikologis berupa urgensi waktu (5 menit), dan target eksekusi berupa permintaan kode OTP.\n\n🎯 Jawaban Akhir:\nOpsi A."
+    },
+    {
+      "id": "uas_pkk_46",
+      "topic": "05203 · Future Job Profile (Soal 46)",
+      "question": "Yang dimaksud dengan Future Job Profile dalam perencanaan karier bidang komputasi adalah...",
+      "options": [
+        "Gambaran profil pekerjaan masa depan beserta tanggung jawab dan kompetensi yang diperkirakan akan dibutuhkan industri",
+        "Daftar pekerjaan yang sudah punah pada abad ke-19",
+        "Surat lamaran kerja yang dibuat tanpa mencantumkan keahlian",
+        "Jadwal piket mahasiswa di laboratorium komputer"
+      ],
+      "correct": 0,
+      "explanation": "📌 Konsep:\nFuture Job Profile menggambarkan profesi masa depan, peran/tanggung jawab, serta kombinasi kompetensi teknis dan non-teknis yang dibutuhkan.\n\n🎯 Jawaban Akhir:\nOpsi A."
+    },
+    {
+      "id": "uas_pkk_47",
+      "topic": "05203 · Hard Skills vs Soft Skills (Soal 47)",
+      "question": "Perbedaan mendasar antara Hard Skills dan Soft Skills bagi seorang profesional IT adalah...",
+      "options": [
+        "Hard skills adalah kompetensi teknis spesifik (mis. pemrograman, basis data), sedangkan soft skills adalah kompetensi perilaku, komunikasi, dan interaksi profesional",
+        "Hard skills hanya dimiliki manajer, sedangkan soft skills hanya dimiliki programmer",
+        "Hard skills tidak bisa dipelajari, sedangkan soft skills harus dihafal dari buku",
+        "Tidak ada perbedaan antara keduanya"
+      ],
+      "correct": 0,
+      "explanation": "📌 Konsep:\nHard skills berkaitan dengan keahlian teknis yang terukur, sedangkan soft skills berkaitan dengan kemampuan interpersonal, komunikasi, kerja tim, dan etika profesional.\n\n🎯 Jawaban Akhir:\nOpsi A."
+    },
+    {
+      "id": "uas_pkk_48",
+      "topic": "05203 · Career Planning: Data Scientist (Soal 48)",
+      "question": "Jika seorang mahasiswa menargetkan karier sebagai Data Scientist, rencana pengembangan kompetensi yang paling tepat adalah...",
+      "options": [
+        "Memperkuat dasar statistika, pemrograman Python/R, machine learning, serta membangun proyek analisis data nyata",
+        "Hanya mempelajari cara merakit kabel LAN dan crimping RJ45",
+        "Fokus pada desain poster dan animasi 2D saja",
+        "Menghindari pelajaran matematika dan statistika"
+      ],
+      "correct": 0,
+      "explanation": "📌 Konsep:\nJalur menuju Data Scientist membutuhkan penguatan statistika, pemrograman, machine learning, dan portofolio proyek analisis data.\n\n🎯 Jawaban Akhir:\nOpsi A."
+    },
+    {
+      "id": "uas_pkk_49",
+      "topic": "05203 · Roadmap Cybersecurity Analyst (Soal 49)",
+      "question": "Prioritas roadmap belajar yang paling tepat untuk mempersiapkan karier sebagai Cybersecurity Analyst adalah...",
+      "options": [
+        "Menguasai jaringan komputer dan sistem operasi, mengikuti pelatihan keamanan, praktik di laboratorium legal (CTF/sandbox), dan mengambil sertifikasi dasar",
+        "Langsung melakukan peretasan ilegal terhadap situs web publik tanpa izin",
+        "Hanya mempelajari desain UI/UX tanpa memahami jaringan atau sistem operasi",
+        "Menghindari praktik laboratorium dan hanya membaca berita"
+      ],
+      "correct": 0,
+      "explanation": "📌 Konsep:\nRoadmap Cybersecurity Analyst dimulai dari fondasi jaringan & OS, pelatihan keamanan, praktik di lingkungan lab legal, hingga sertifikasi profesional dasar.\n\n🎯 Jawaban Akhir:\nOpsi A."
+    },
+    {
+      "id": "uas_pkk_50",
+      "topic": "05203 · Perencanaan Karier Software Engineer (Soal 50)",
+      "question": "Langkah perencanaan karier yang paling efektif untuk menjadi Software Engineer yang kompetitif adalah...",
+      "options": [
+        "Menguasai algoritma & pemrograman, prinsip software engineering, membangun proyek nyata, berkolaborasi (Git), menyusun portofolio, dan menerapkan lifelong learning",
+        "Hanya menonton video tutorial tanpa pernah menulis kode atau membuat proyek",
+        "Mengandalkan nilai ujian teori saja tanpa portofolio karya",
+        "Berhenti belajar teknologi baru setelah lulus kuliah"
+      ],
+      "correct": 0,
+      "explanation": "📌 Konsep:\nSoftware Engineer yang kompetitif memadukan fondasi algoritma & RPL, pengalaman proyek nyata, kolaborasi tim, portofolio terstruktur, dan pembelajaran sepanjang hayat (lifelong learning).\n\n🎯 Jawaban Akhir:\nOpsi A."
     }
   ]
 };
 export const MODULE_NAMES = {
   "sejarah_jaringan": "1. Fondasi Komputer, Jaringan & Keamanan",
-  "uas_pkk": "🎓 Prediksi UAS PKK (45 Soal - Modul 1 s.d. 9)"
+  "uas_pkk": "🎓 Prediksi UAS PKK (50 Soal - Sesuai Kisi-Kisi)"
 };
 export const DIKTAT = [
   {
