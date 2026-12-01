@@ -197,6 +197,22 @@ const htmlTemplate = `<!DOCTYPE html>
       font-size: 0.8rem !important;
       border-radius: 8px !important;
     }
+    
+    .kuis2-card p { display: none !important; }
+    .quiz-card pre {
+      background: #0d0f14 !important;
+      border: 1px solid #232734 !important;
+      border-radius: 8px !important;
+      padding: 0.85rem 1rem !important;
+      margin: 0.75rem 0 1.25rem 0 !important;
+      font-size: 0.84rem !important;
+      line-height: 1.55 !important;
+      overflow-x: auto !important;
+      max-width: 100% !important;
+      width: 100% !important;
+      box-sizing: border-box !important;
+      white-space: pre !important;
+    }
     .kuis2-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
