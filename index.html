@@ -205,6 +205,35 @@
       box-sizing: border-box !important;
       white-space: pre !important;
     }
+    
+    header {
+      background: rgba(19, 21, 27, 0.85) !important;
+      backdrop-filter: blur(14px) !important;
+      -webkit-backdrop-filter: blur(14px) !important;
+      border: 1px solid var(--border) !important;
+      border-radius: 9999px !important;
+      padding: 0.45rem 0.65rem !important;
+      margin: 0.75rem auto !important;
+      max-width: 1140px !important;
+      width: calc(100% - 2rem) !important;
+      position: sticky !important;
+      top: 0.75rem !important;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35) !important;
+    }
+    .header-brand-row {
+      padding: 0.35rem 0.9rem !important;
+      border-radius: 9999px !important;
+      background: rgba(255, 255, 255, 0.04) !important;
+      border: 1px solid var(--border) !important;
+    }
+    @media (max-width: 768px) {
+      header {
+        border-radius: 20px !important;
+        width: calc(100% - 1rem) !important;
+        margin: 0.5rem auto !important;
+        top: 0.5rem !important;
+      }
+    }
     .kuis2-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
