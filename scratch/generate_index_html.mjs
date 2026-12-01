@@ -620,13 +620,13 @@ const htmlTemplate = `<!DOCTYPE html>
   <script>
     const COURSES = ${coursesDataJson};
     const COURSE_CODES = {
-      pemdas: "PEMDAS",
-      aok: "ADK",
-      kalkulus: "KAL",
-      pkk: "PPK",
+      pemdas: "Pemrograman Dasar",
+      aok: "AOK",
+      kalkulus: "Kalkulus",
+      pkk: "PKK",
       rpl: "RPL",
-      statprob: "STAT",
-      agama: "TMA"
+      statprob: "Statistika",
+      agama: "PAI"
     };
     const COURSE_MODULES = {
       pemdas: "8 modul · 160 soal",
