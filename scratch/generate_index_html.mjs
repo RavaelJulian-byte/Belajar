@@ -442,6 +442,67 @@ const htmlTemplate = `<!DOCTYPE html>
       background: rgba(255, 255, 255, 0.26) !important;
       border-color: #ffffff !important;
     }
+    
+    /* Sora Design System Palette */
+    :root {
+    --sora-navy: #00036E;
+    --sora-dark: #00174F;
+    --sora-primary: #0055CB;
+    --sora-blue: #006AFE;
+    --sora-electric: #0066FF;
+    --sora-cyan: #5ED4FF;
+    --sora-sky: #6EA8F6;
+    --sora-sky-dark: #5093ED;
+    --sora-ice: #E6F0FF;
+    --sora-royal: #28338B;
+    --sora-yellow: #FEE6B0;
+    --sora-yellow-dark: #E5DC9C;
+    --sora-lead: #004098;
+    --sora-admin-bg: #00037A;
+    --sora-admin-teal: #055787;
+    --sora-card-from: #46B6FE;
+    --sora-card-to: #1872E5;
+    --sora-btn-from: #94C6FF;
+    --sora-btn-via: #75B5F8;
+    --sora-btn-to: #5BA5F8;
+    --sora-mist: #F8FBFF;
+    --sora-muted: #475569;
+    --sora-border: #CBD5E1;
+    --sora-glow-bg: #BFDBFE;
+    --sora-sage: #B8C8BD;
+    --sora-lavender: #86A5D2;
+      --bg: var(--sora-mist) !important;
+      --surface: #ffffff !important;
+      --surface-card: var(--sora-ice) !important;
+      --border: var(--sora-border) !important;
+      --text: var(--sora-dark) !important;
+      --text-muted: var(--sora-muted) !important;
+      --text-subtle: var(--sora-muted) !important;
+      --accent-gold: var(--sora-primary) !important;
+      --accent-gold-hover: var(--sora-navy) !important;
+      --accent-gold-subtle: var(--sora-ice) !important;
+      --accent-gold-border: var(--sora-sky) !important;
+    }
+    body { background: var(--sora-mist) !important; color: var(--sora-dark) !important; }
+    header {
+      background: linear-gradient(90deg, var(--sora-ice) 0%, var(--sora-sky) 25%, var(--sora-electric) 60%, var(--sora-primary) 100%) !important;
+      border: 1px solid var(--sora-glow-bg) !important;
+      box-shadow: 0 8px 28px rgba(0, 85, 203, 0.22) !important;
+    }
+    .header-brand-row { background: rgba(255, 255, 255, 0.78) !important; border: 1px solid var(--sora-glow-bg) !important; color: var(--sora-navy) !important; }
+    .header-brand-row * { color: var(--sora-navy) !important; }
+    .kuis2-card, .course-card, .mode-card, .quiz-card, .exp-card, .summary-donut-card {
+      background: #ffffff !important;
+      border: 1px solid var(--sora-border) !important;
+    }
+    .kuis2-card:hover, .course-card:hover {
+      border-color: var(--sora-blue) !important;
+      box-shadow: 0 10px 28px rgba(0, 106, 254, 0.1) !important;
+    }
+    .kuis2-card button:first-child, .btn-gold {
+      background: linear-gradient(135deg, var(--sora-primary) 0%, var(--sora-electric) 100%) !important;
+      color: #ffffff !important;
+    }
     .kuis2-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 1rem !important; }
       .courses-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 1rem !important; }
     }

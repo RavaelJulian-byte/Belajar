@@ -1,6 +1,32 @@
 @import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap');
 
 :root {
+  --sora-navy: #00036E;
+  --sora-dark: #00174F;
+  --sora-primary: #0055CB;
+  --sora-blue: #006AFE;
+  --sora-electric: #0066FF;
+  --sora-cyan: #5ED4FF;
+  --sora-sky: #6EA8F6;
+  --sora-sky-dark: #5093ED;
+  --sora-ice: #E6F0FF;
+  --sora-royal: #28338B;
+  --sora-yellow: #FEE6B0;
+  --sora-yellow-dark: #E5DC9C;
+  --sora-lead: #004098;
+  --sora-admin-bg: #00037A;
+  --sora-admin-teal: #055787;
+  --sora-card-from: #46B6FE;
+  --sora-card-to: #1872E5;
+  --sora-btn-from: #94C6FF;
+  --sora-btn-via: #75B5F8;
+  --sora-btn-to: #5BA5F8;
+  --sora-mist: #F8FBFF;
+  --sora-muted: #475569;
+  --sora-border: #CBD5E1;
+  --sora-glow-bg: #BFDBFE;
+  --sora-sage: #B8C8BD;
+  --sora-lavender: #86A5D2;
   --bg: #0d0e12;
   --surface: #14151b;
   --surface-card: #181920;
