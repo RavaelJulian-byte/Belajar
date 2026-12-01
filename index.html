@@ -234,6 +234,86 @@
         top: 0.5rem !important;
       }
     }
+    
+    /* Editorial Light-Mode Theme (Inspired by Modern SaaS Reference) */
+    :root {
+      --bg: #ffffff !important;
+      --surface: #f7f7f5 !important;
+      --surface-elevated: #ffffff !important;
+      --border: #e5e5e2 !important;
+      --text: #111111 !important;
+      --text-muted: #555555 !important;
+      --text-subtle: #777777 !important;
+      --accent-gold: #111111 !important;
+      --accent-gold-hover: #2b2b2b !important;
+      --accent-gold-subtle: #f1f1ee !important;
+      --accent-gold-border: #d4d4d0 !important;
+      --success: #16a34a !important;
+      --danger: #dc2626 !important;
+    }
+    body {
+      background: #ffffff !important;
+      background-image: none !important;
+      color: #111111 !important;
+    }
+    h1, h2, h3 {
+      font-family: Georgia, "Times New Roman", serif !important;
+      letter-spacing: -0.02em !important;
+      color: #111111 !important;
+    }
+    header {
+      background: rgba(255, 255, 255, 0.9) !important;
+      border: 1px solid #e5e5e2 !important;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05) !important;
+    }
+    .header-brand-row {
+      background: #f4f4f1 !important;
+      border: 1px solid #e5e5e2 !important;
+      color: #111111 !important;
+    }
+    .kuis2-card, .course-card, .mode-card, .quiz-card, .exp-card, .summary-donut-card {
+      background: #f7f7f5 !important;
+      border: 1px solid #e5e5e2 !important;
+      border-radius: 20px !important;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03) !important;
+      color: #111111 !important;
+    }
+    .kuis2-card:hover, .course-card:hover {
+      background: #ffffff !important;
+      border-color: #111111 !important;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.06) !important;
+    }
+    .kuis2-card button:first-child, .btn-gold {
+      background: #111111 !important;
+      color: #ffffff !important;
+      border-radius: 9999px !important;
+      font-weight: 600 !important;
+    }
+    .btn-ghost {
+      background: #ffffff !important;
+      color: #111111 !important;
+      border: 1px solid #d4d4d0 !important;
+      border-radius: 9999px !important;
+    }
+    .btn-ghost:hover {
+      background: #f1f1ee !important;
+      border-color: #111111 !important;
+    }
+    .quiz-option-btn {
+      background: #ffffff !important;
+      border: 1px solid #e2e2df !important;
+      color: #111111 !important;
+      border-radius: 14px !important;
+    }
+    .quiz-option-btn:hover:not(:disabled) {
+      background: #f4f4f1 !important;
+      border-color: #111111 !important;
+    }
+    .quiz-card pre {
+      background: #14161a !important;
+      color: #f8fafc !important;
+      border: 1px solid #27272a !important;
+    }
     .kuis2-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
