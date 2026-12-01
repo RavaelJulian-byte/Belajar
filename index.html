@@ -568,6 +568,20 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
     }
+    
+    /* Mobile Usability & Touch-Friendly Sizing (<= 767px) */
+    @media (max-width: 767px) {
+      h1, .hero-title { font-size: 1.7rem !important; line-height: 1.25 !important; }
+      .kuis2-card, .course-card, .quiz-card, .exp-card { padding: 1rem !important; border-radius: 16px !important; }
+      .kuis2-card span[style*="text-transform:uppercase"] { white-space: normal !important; font-size: 0.7rem !important; }
+      .kuis2-card button, .btn-ghost, .btn-gold { min-height: 44px !important; font-size: 0.88rem !important; }
+      .quiz-card h2 { font-size: 1.08rem !important; line-height: 1.5 !important; }
+      .quiz-card pre { font-size: 0.78rem !important; padding: 0.75rem !important; }
+      .quiz-option-btn { min-height: 50px !important; padding: 0.85rem 0.9rem !important; font-size: 0.9rem !important; }
+      .mobile-quiz-nav button { min-height: 46px !important; font-size: 0.9rem !important; }
+      .question-nav-grid { grid-template-columns: repeat(5, 1fr) !important; gap: 0.45rem !important; }
+      .question-nav-grid button { min-height: 42px !important; font-size: 0.85rem !important; }
+    }
     .kuis2-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 1rem !important; }
       .courses-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 1rem !important; }
     }
