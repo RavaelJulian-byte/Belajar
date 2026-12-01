@@ -513,6 +513,25 @@
       padding: 0.55rem 1.1rem !important;
       line-height: 1.25 !important;
     }
+    
+    /* Continuous Ambient Motion Animations */
+    @keyframes soraGradientFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    header {
+      background-size: 200% 200% !important;
+      animation: soraGradientFlow 10s ease infinite !important;
+    }
+    .kuis2-card button:first-child:hover span:first-child {
+      transform: translate(2px, -2px) scale(1.1);
+      transition: transform 0.2s ease;
+    }
     .kuis2-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 1rem !important; }
       .courses-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 1rem !important; }
     }
