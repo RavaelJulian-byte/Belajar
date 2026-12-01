@@ -348,6 +348,26 @@ const htmlTemplate = `<!DOCTYPE html>
     .kuis2-card:nth-child(2) span[style*="text-transform:uppercase"] { color: #0e7490 !important; background: #cffafe; padding: 0.25rem 0.65rem; border-radius: 9999px; }
     .kuis2-card:nth-child(3) span[style*="text-transform:uppercase"] { color: #6d28d9 !important; background: #ede9fe; padding: 0.25rem 0.65rem; border-radius: 9999px; }
     .kuis2-card:nth-child(4) span[style*="text-transform:uppercase"] { color: #047857 !important; background: #d1fae5; padding: 0.25rem 0.65rem; border-radius: 9999px; }
+    
+    /* High-Contrast Light-Mode Readability Pass */
+    :root {
+      --text: #111111 !important;
+      --text-muted: #404040 !important;
+      --text-subtle: #555555 !important;
+    }
+    main, .quiz-card, .exp-card, .mode-card, .course-card, .summary-donut-card {
+      color: #111111 !important;
+    }
+    .quiz-card pre, .quiz-card pre code {
+      color: #f8fafc !important;
+    }
+    .kuis2-card button:first-child, .kuis2-card button:first-child *, .btn-gold, .btn-gold * {
+      color: #ffffff !important;
+    }
+    .question-nav-grid button {
+      color: #111111 !important;
+      border-color: #d4d4d0 !important;
+    }
     .kuis2-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
