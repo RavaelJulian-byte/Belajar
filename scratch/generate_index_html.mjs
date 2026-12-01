@@ -169,9 +169,37 @@ const htmlTemplate = `<!DOCTYPE html>
       align-items: start;
       margin-bottom: 3.5rem;
     }
+    .kuis2-card {
+      background: #13151b !important;
+      border: 1px solid #232734 !important;
+      border-radius: 12px !important;
+      padding: 1.15rem 1.25rem !important;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.25) !important;
+      transition: border-color 0.18s ease, transform 0.18s ease !important;
+    }
+    .kuis2-card:hover {
+      border-color: #353b4e !important;
+      transform: translateY(-2px);
+    }
+    .kuis2-card h3 {
+      font-size: 1.15rem !important;
+      font-weight: 600 !important;
+      margin-bottom: 0.45rem !important;
+      letter-spacing: -0.01em;
+    }
+    .kuis2-card p {
+      font-size: 0.82rem !important;
+      line-height: 1.5 !important;
+      margin-bottom: 1rem !important;
+    }
+    .kuis2-card button {
+      padding: 0.52rem 0.95rem !important;
+      font-size: 0.8rem !important;
+      border-radius: 8px !important;
+    }
     .kuis2-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 1.5rem;
     }
     .courses-grid {
