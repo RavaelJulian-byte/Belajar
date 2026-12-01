@@ -416,6 +416,10 @@ const htmlTemplate = `<!DOCTYPE html>
       main { max-width: 100% !important; width: 100% !important; margin: 0 !important; padding: 0.85rem 0.65rem 2rem 0.65rem !important; }
       header { max-width: 100% !important; width: calc(100% - 0.8rem) !important; margin: 0.4rem 0.4rem !important; }
     }
+    
+    /* Tight Side Padding (Mepet ke Samping) */
+    main { max-width: 100% !important; width: 100% !important; margin: 0 !important; padding: 1.25rem 0.5rem 2.5rem 0.5rem !important; }
+    header { max-width: 100% !important; width: calc(100% - 1rem) !important; margin: 0.5rem auto !important; }
     .kuis2-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 1rem !important; }
       .courses-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 1rem !important; }
     }
