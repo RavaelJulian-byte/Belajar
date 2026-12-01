@@ -1048,7 +1048,7 @@ const htmlTemplate = `<!DOCTYPE html>
             </div>
             <div style="display:flex; flex-direction:column; gap:1rem; border-top:1px solid var(--border); padding-top:1.25rem;">
               <div style="color:var(--text); font-size:0.95rem; line-height:1.65; word-break:break-word;">
-                \${String(q.explanation || "Pembahasan belum tersedia.").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\n/g,"<br/>")}
+                \${String(q.explanation || "Pembahasan belum tersedia.").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\\n/g,"<br/>")}
               </div>
             </div>
           </div>
