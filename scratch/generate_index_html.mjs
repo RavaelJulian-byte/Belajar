@@ -368,6 +368,21 @@ const htmlTemplate = `<!DOCTYPE html>
       color: #111111 !important;
       border-color: #d4d4d0 !important;
     }
+    
+    /* Fix dark pill badges on light background */
+    :root {
+      --surface-card: #f1f1ee !important;
+    }
+    .hero-pills span, span[style*="var(--surface-card)"] {
+      background: #f1f1ee !important;
+      color: #333333 !important;
+      border: 1px solid #e2e2df !important;
+    }
+    span[style*="PERSIAPAN"], span[style*="rgba(229, 168, 59"] {
+      background: #fef3c7 !important;
+      color: #92400e !important;
+      border: 1px solid #fde68a !important;
+    }
     .kuis2-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
