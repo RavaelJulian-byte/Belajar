@@ -503,6 +503,24 @@ const htmlTemplate = `<!DOCTYPE html>
       background: linear-gradient(135deg, var(--sora-primary) 0%, var(--sora-electric) 100%) !important;
       color: #ffffff !important;
     }
+    
+    /* Icon & Badge Padding Alignment */
+    .kuis2-card span[style*="text-transform:uppercase"], .hero-pills span, span[style*="var(--surface-card)"] {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 0.35rem !important;
+      padding: 0.32rem 0.8rem !important;
+      line-height: 1.25 !important;
+      white-space: nowrap !important;
+    }
+    .kuis2-card button, .btn-ghost, .btn-gold {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 0.45rem !important;
+      padding: 0.55rem 1.1rem !important;
+      line-height: 1.25 !important;
+    }
     .kuis2-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 1rem !important; }
       .courses-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 1rem !important; }
     }
