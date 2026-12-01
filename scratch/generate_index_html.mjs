@@ -599,6 +599,14 @@ const htmlTemplate = `<!DOCTYPE html>
       #navLinks.open { display: flex !important; }
       #navLinks button { width: 100% !important; justify-content: flex-start !important; }
     }
+    
+    /* Fix Quiz & Diktat Mobile Full-Width Stacking */
+    @media (max-width: 767px) {
+      main { display: block !important; width: 100% !important; box-sizing: border-box !important; }
+      .quiz-grid, .diktat-grid { display: flex !important; flex-direction: column !important; gap: 1rem !important; width: 100% !important; }
+      .quiz-card, .exp-card { width: 100% !important; box-sizing: border-box !important; }
+      .btn-ghost { white-space: nowrap !important; }
+    }
     .kuis2-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 1rem !important; }
       .courses-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 1rem !important; }
     }
