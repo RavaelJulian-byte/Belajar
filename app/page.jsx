@@ -1053,6 +1053,29 @@ export default function Home() {
                     <button
                       onClick={() => {
                         setActiveCourseId("statprob");
+                        setActiveModuleKey("uas_stp_essay");
+                        setCurrentIndex(0);
+                        setCurrentView("quiz");
+                        saveAppState(userAnswers, "statprob", "uas_stp_essay", 0, "quiz");
+                      }}
+                      className="btn-ghost"
+                      style={{
+                        padding: "0.75rem 1.15rem",
+                        borderRadius: "var(--radius-md)",
+                        fontSize: "0.85rem",
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "0.4rem",
+                        cursor: "pointer"
+                      }}
+                    >
+                      <span>📝</span>
+                      <span>5 Soal Essay</span>
+                    </button>
+
+                    <button
+                      onClick={() => {
+                        setActiveCourseId("statprob");
                         setActiveModuleKey("uas_stp");
                         setCurrentIndex(0);
                         setCurrentView("diktat");
@@ -1621,7 +1644,8 @@ export default function Home() {
                     fontWeight: 600,
                     lineHeight: 1.45,
                     color: "var(--text)",
-                    marginBottom: "1.25rem"
+                    marginBottom: "1.25rem",
+                    whiteSpace: "pre-line"
                   }}>
                     {currentQ?.question}
                   </h2>
@@ -1672,7 +1696,47 @@ export default function Home() {
                     </pre>
                   )}
 
-                  {/* Options (A, B, C, D, E) */}
+                  {/* Essay Workspace or Options (A, B, C, D, E) */}
+                  {currentQ?.type === "essay" ? (
+                    <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem", marginTop: "0.5rem" }}>
+                      <textarea
+                        defaultValue={typeof window !== "undefined" ? (localStorage.getItem(currentQ.id) || "") : ""}
+                        onChange={(e) => {
+                          try { localStorage.setItem(currentQ.id, e.target.value); } catch {}
+                        }}
+                        placeholder="Tulis coretan perhitungan kalkulator atau jawaban essay Anda di sini..."
+                        style={{
+                          width: "100%",
+                          minHeight: "120px",
+                          padding: "0.85rem",
+                          borderRadius: "var(--radius-md)",
+                          border: "1px solid var(--border)",
+                          background: "var(--surface-card)",
+                          color: "var(--text)",
+                          fontSize: "0.92rem",
+                          lineHeight: 1.55,
+                          resize: "vertical",
+                          boxSizing: "border-box"
+                        }}
+                      />
+                      <button
+                        className="btn-gold"
+                        disabled={isAnswered}
+                        onClick={() => handleSelectOption(0)}
+                        style={{
+                          padding: "0.75rem 1.25rem",
+                          borderRadius: "9999px",
+                          fontSize: "0.9rem",
+                          fontWeight: 700,
+                          opacity: isAnswered ? 0.65 : 1,
+                          cursor: isAnswered ? "default" : "pointer",
+                          alignSelf: "flex-start"
+                        }}
+                      >
+                        {isAnswered ? "✓ Pembahasan Essay Terbuka" : "📝 Buka Kunci & Langkah Pembahasan Essay"}
+                      </button>
+                    </div>
+                  ) : (
                   <div style={{ display: "grid", gap: "0.65rem" }}>
                     {currentOptionOrder.map((optIdx, displayIndex) => {
                       let cardBg = "var(--surface-card)";
@@ -1753,6 +1817,7 @@ export default function Home() {
                       );
                     })}
                   </div>
+                  )}
                 </div>
 
                 {/* Kotak Pembahasan (Trophy Icon & 3-Tier Breakdown) */}

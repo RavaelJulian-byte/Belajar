@@ -1296,6 +1296,16 @@ const htmlTemplate = `<!DOCTYPE html>
       switchView("mode_select");
     }
 
+    function launchStpEssayDrill() {
+      const targetIdx = COURSES.findIndex(c => c.id === "statprob");
+      if (targetIdx !== -1) {
+        currentCourseIndex = targetIdx;
+        currentModuleKey = "uas_stp_essay";
+        currentQuestionIndex = 0;
+        switchView("quiz");
+      }
+    }
+
     function launchStpUasDrill(targetView = "quiz") {
       const targetIdx = COURSES.findIndex(c => c.id === "statprob");
       if (targetIdx !== -1) {
@@ -1543,6 +1553,7 @@ const htmlTemplate = `<!DOCTYPE html>
       }
 
       const currentOptionOrder = optionOrders.get(q) || q.options.map((_, idx) => idx);
+      let essayMode = q.type === "essay";
 
       // Options HTML
       let optionsHtml = "";
@@ -1637,6 +1648,16 @@ const htmlTemplate = `<!DOCTYPE html>
         \`;
       });
 
+      let essayDraftVal = "";
+      if (essayMode) { try { essayDraftVal = localStorage.getItem(q.id) || ""; } catch (e) {} }
+      const answerAreaHtml = essayMode
+        ? '<div style="display:flex; flex-direction:column; gap:0.75rem; margin-top:0.5rem;">' +
+          '<textarea data-qid="' + q.id + '" oninput="try{localStorage.setItem(this.dataset.qid, this.value)}catch(e){}" placeholder="Tulis coretan perhitungan kalkulator atau jawaban essay Anda di sini..." style="width:100%; min-height:120px; padding:0.85rem; border-radius:var(--radius-md); border:1px solid var(--border); background:var(--sora-mist); color:var(--text); font-size:0.9rem; line-height:1.55; resize:vertical; box-sizing:border-box;">' + essayDraftVal.replace(/</g, "&lt;") + '</textarea>' +
+          '<button class="btn-gold" data-qid="' + q.id + '" ' + (isAnswered ? 'disabled ' : '') + 'onclick="chooseAnswer(this.dataset.qid, 0)" style="padding:0.75rem 1.25rem; border-radius:9999px; font-size:0.9rem; font-weight:700; cursor:' + (isAnswered ? 'default' : 'pointer') + '; opacity:' + (isAnswered ? 0.65 : 1) + '; align-self:flex-start;">' +
+          (isAnswered ? '✓ Pembahasan Essay Terbuka' : '📝 Buka Kunci & Langkah Pembahasan Essay') +
+          '</button></div>'
+        : '<div style="display:grid; gap:0.65rem;">' + optionsHtml + '</div>';
+
       container.innerHTML = \`
         
         <main style="max-width:1140px; margin:2rem auto 4rem auto; width:100%; padding:0 1.5rem;">
@@ -1649,14 +1670,12 @@ const htmlTemplate = `<!DOCTYPE html>
                   </span>
                   <span style="font-size:0.8rem; color:var(--text-subtle);">Pilih satu jawaban</span>
                 </div>
-                <h2 style="font-size:1.45rem; font-weight:600; line-height:1.45; color:var(--text); margin-bottom:1.25rem;">
+                <h2 style="font-size:1.45rem; font-weight:600; line-height:1.5; color:var(--text); margin-bottom:1.25rem; white-space:pre-line;">
                   \${q.question}
                 </h2>
                 \${q.code ? \`<pre><code>\${String(q.code).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}</code></pre>\` : ""}
                 \${dataPillsHtml}
-                <div style="display:grid; gap:0.65rem;">
-                  \${optionsHtml}
-                </div>
+                \${answerAreaHtml}
               </div>
 
               \${expHtml}
