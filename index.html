@@ -931,8 +931,65 @@
     let currentModuleKey = "ukuran_pemusatan";
     let currentQuestionIndex = 0;
     let userAnswers = {};
+    let optionOrders = new Map();
+    const OPTION_LETTERS = "ABCDE";
+
+    function shuffleArray(items) {
+      for (let i = items.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [items[i], items[j]] = [items[j], items[i]];
+      }
+      return items;
+    }
+
+    function createOptionOrders(questions) {
+      const positionsByCount = new Map();
+      let previousCorrectPosition;
+      return questions.map(question => {
+        const order = question.options.map((_, index) => index);
+        const hasFixedLabels = /\b(?:opsi|pilihan|jawaban)\s+[a-e]\b|^\s*\/\/\s*[a-e][.)]\s/im
+          .test(question.question + "\n" + (question.code || "")) ||
+          question.options.some(option => /^[a-e][.)]\s/i.test(option));
+        if (hasFixedLabels || order.length < 2) {
+          previousCorrectPosition = question.correct;
+          return [question, order];
+        }
+        let positions = positionsByCount.get(order.length);
+        if (!positions || !positions.length) {
+          positions = shuffleArray([...order]);
+          if (positions[positions.length - 1] === previousCorrectPosition) {
+            const last = positions.length - 1;
+            [positions[0], positions[last]] = [positions[last], positions[0]];
+          }
+          positionsByCount.set(order.length, positions);
+        }
+        const correctPosition = positions.pop();
+        shuffleArray(order);
+        const originalPosition = order.indexOf(question.correct);
+        [order[correctPosition], order[originalPosition]] = [order[originalPosition], order[correctPosition]];
+        previousCorrectPosition = correctPosition;
+        return [question, order];
+      });
+    }
+
+    function remapOptionReferences(explanation, order) {
+      if (!explanation) return explanation;
+      return explanation.replace(/\b((?:opsi|pilihan|jawaban)\s+)([a-e])\b/gi, (reference, prefix, letter) => {
+        const displayIndex = order.indexOf(OPTION_LETTERS.indexOf(letter.toUpperCase()));
+        if (displayIndex < 0) return reference;
+        const displayLetter = OPTION_LETTERS[displayIndex];
+        return prefix + (letter === letter.toLowerCase() ? displayLetter.toLowerCase() : displayLetter);
+      });
+    }
+
+    function buildOptionOrders() {
+      optionOrders = new Map(COURSES.flatMap(course =>
+        Object.values(course.bankSoal).flatMap(questions => createOptionOrders(questions))
+      ));
+    }
 
     function init() {
+      buildOptionOrders();
       try {
         ["bank_soal_filkom_v3", "bank_soal_filkom_v2", "bank_soal_filkom_v1", "belajar_pemdas_answers"].forEach(k => {
           try { localStorage.removeItem(k); } catch (e) {}
@@ -1468,9 +1525,12 @@
         dataPillsHtml += '</div>';
       }
 
+      const currentOptionOrder = optionOrders.get(q) || q.options.map((_, idx) => idx);
+
       // Options HTML
       let optionsHtml = "";
-      q.options.forEach((opt, optIdx) => {
+      currentOptionOrder.forEach((optIdx, displayIndex) => {
+        const opt = q.options[optIdx];
         let cardBg = "var(--surface-card)";
         let borderCol = "var(--border)";
         let textColor = "var(--text)";
@@ -1505,7 +1565,7 @@
         optionsHtml += `
           <button class="quiz-option-btn" ${isAnswered ? "disabled" : ""} onclick="chooseAnswer('${q.id}', ${optIdx})" style="text-align:left; padding:0.85rem 1.15rem; border-radius:var(--radius-md); background:${cardBg}; border:1.5px solid ${borderCol}; color:${textColor}; font-size:0.95rem; font-weight:${isAnswered && optIdx === q.correct ? 700 : 500}; cursor:${isAnswered ? 'default' : 'pointer'}; display:flex; align-items:center; gap:0.9rem; transition:all 0.15s ease;">
             <span style="width:28px; height:28px; border-radius:50%; background:${letterBg}; border:1px solid ${letterBorder}; color:${letterColor}; font-family:var(--font-mono); font-size:0.8rem; font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
-              ${String.fromCharCode(65 + optIdx)}
+              ${String.fromCharCode(65 + displayIndex)}
             </span>
             <span style="flex:1; line-height:1.5; white-space:pre-line; word-break:break-word;">${opt}</span>
             ${iconHtml}
@@ -1523,13 +1583,13 @@
               <div>
                 <h3 style="font-size:1.2rem; font-weight:700; margin:0; color:var(--text);">Kotak Pembahasan</h3>
                 <p style="font-size:0.88rem; color:${isCorrect ? 'var(--success)' : 'var(--danger)'}; margin:0.2rem 0 0 0; font-weight:600;">
-                  ${isCorrect ? "✓ Jawabanmu benar!" : "Jawabanmu belum tepat. Jawaban yang benar adalah " + String.fromCharCode(65 + q.correct) + "."}
+                  ${isCorrect ? "✓ Jawabanmu benar!" : "Jawabanmu belum tepat. Jawaban yang benar adalah " + String.fromCharCode(65 + currentOptionOrder.indexOf(q.correct)) + "."}
                 </p>
               </div>
             </div>
             <div style="display:flex; flex-direction:column; gap:1rem; border-top:1px solid var(--border); padding-top:1.25rem;">
               <div style="color:var(--text); font-size:0.95rem; line-height:1.65; word-break:break-word;">
-                ${String(q.explanation || "Pembahasan belum tersedia.").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\n/g,"<br/>")}
+                ${String(remapOptionReferences(q.explanation, currentOptionOrder) || "Pembahasan belum tersedia.").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\n/g,"<br/>")}
               </div>
             </div>
           </div>
@@ -1776,6 +1836,7 @@
     function resetAll() {
       if (confirm("Reset seluruh data dan progres belajar?")) {
         userAnswers = {};
+        buildOptionOrders();
         currentQuestionIndex = 0;
         currentView = "home";
         saveState();
