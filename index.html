@@ -1389,8 +1389,8 @@
             <div style="background:var(--surface); border:1px solid var(--border); padding:0.65rem 1.25rem; border-radius:var(--radius-md); display:flex; align-items:center; gap:0.75rem;">
               <span style="font-size:1.2rem;">🗄️</span>
               <div>
-                <div style="font-size:0.88rem; font-weight:700; color:var(--text);">120 soal siap</div>
-                <div style="font-size:0.75rem; color:var(--text-subtle);">6 modul · tercatat di perangkat</div>
+                <div style="font-size:0.88rem; font-weight:700; color:var(--text);">${Object.values(course.bankSoal).flat().length} soal siap</div>
+                <div style="font-size:0.75rem; color:var(--text-subtle);">${Object.keys(course.bankSoal).length} modul · tercatat di perangkat</div>
               </div>
             </div>
           </div>
@@ -1440,115 +1440,76 @@
     }
 
     function renderDiktatScreen(container, course, code) {
+      const modEntries = Object.entries(course.moduleNames || {});
       let moduleListHtml = "";
-      Object.entries(course.moduleNames).forEach(([key, name], i) => {
+      modEntries.forEach(([key, name], i) => {
         const isActive = currentModuleKey === key;
         const num = String(i + 1).padStart(2, "0");
         moduleListHtml += `
-          <button onclick="currentModuleKey='${key}'; renderView();" style="text-align:left; padding:0.6rem 0.85rem; border-radius:var(--radius-md); background:${isActive ? 'var(--surface-hover)' : 'transparent'}; border:${isActive ? '1px solid var(--accent-gold-border)' : '1px solid transparent'}; color:${isActive ? 'var(--accent-gold)' : 'var(--text-muted)'}; font-size:0.85rem; font-weight:${isActive ? 700 : 500}; cursor:pointer; display:flex; align-items:center; gap:0.65rem;">
+          <button onclick="currentModuleKey='${key}'; renderView();" style="text-align:left; padding:0.6rem 0.85rem; border-radius:var(--radius-md); background:${isActive ? 'var(--sora-ice)' : 'transparent'}; border:${isActive ? '1px solid var(--sora-sky)' : '1px solid transparent'}; color:${isActive ? 'var(--sora-navy)' : 'var(--text-muted)'}; font-size:0.85rem; font-weight:${isActive ? 700 : 500}; cursor:pointer; display:flex; align-items:center; gap:0.65rem;">
             <span style="font-family:var(--font-mono); font-size:0.75rem; opacity:0.7;">${num}</span>
             <span style="flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${name}</span>
           </button>
         `;
       });
 
-      const moduleTitle = course.moduleNames[currentModuleKey] || "Ukuran Pemusatan Data";
+      const moduleTitle = (course.moduleNames && course.moduleNames[currentModuleKey]) || course.name || code;
+      const diktatItems = Array.isArray(course.diktat) ? course.diktat : [];
+      let diktatCardsHtml = "";
+      if (diktatItems.length === 0) {
+        diktatCardsHtml = '<div style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); padding:1.5rem; color:var(--text-muted);">Ringkasan materi belum tersedia untuk mata kuliah ini.</div>';
+      } else {
+        diktatItems.forEach((sec) => {
+          let innerHtml = "";
+          if (Array.isArray(sec.poinTeori) && sec.poinTeori.length) {
+            innerHtml += '<div style="margin-bottom:1rem;"><div style="font-family:var(--font-mono); font-size:0.72rem; font-weight:700; letter-spacing:0.08em; color:var(--sora-primary); text-transform:uppercase; margin-bottom:0.65rem;">POIN TEORI</div><div style="display:flex; flex-direction:column; gap:0.65rem;">';
+            sec.poinTeori.forEach(pt => {
+              innerHtml += '<div class="diktat-theory-row"><span style="font-weight:700; color:var(--sora-navy);">' + pt.term + '</span><span style="color:var(--text-muted);">' + pt.desc + '</span></div>';
+            });
+            innerHtml += '</div></div>';
+          }
+          if (Array.isArray(sec.rumus) && sec.rumus.length) {
+            innerHtml += '<div style="margin-bottom:1rem;"><div style="font-family:var(--font-mono); font-size:0.72rem; font-weight:700; letter-spacing:0.08em; color:var(--sora-primary); text-transform:uppercase; margin-bottom:0.65rem;">RUMUS INTI</div><div class="diktat-formula-grid">';
+            sec.rumus.forEach(r => {
+              innerHtml += '<div style="background:var(--sora-mist); border:1px solid var(--sora-border); border-radius:var(--radius-md); padding:0.9rem;"><div style="font-size:0.75rem; color:var(--text-subtle); margin-bottom:0.25rem;">' + r.label + '</div><div style="font-size:0.92rem; font-family:var(--font-mono); font-weight:600; color:var(--sora-dark); word-break:break-word;">' + r.formula + '</div></div>';
+            });
+            innerHtml += '</div></div>';
+          }
+          if (Array.isArray(sec.points) && sec.points.length) {
+            innerHtml += '<div style="display:flex; flex-direction:column; gap:0.55rem;">';
+            sec.points.forEach(p => {
+              innerHtml += '<div style="display:flex; align-items:flex-start; gap:0.55rem; font-size:0.92rem; line-height:1.55; color:var(--text-muted);"><span style="color:var(--sora-primary); font-weight:700;">✦</span><span style="flex:1; word-break:break-word;">' + p + '</span></div>';
+            });
+            innerHtml += '</div>';
+          }
+          diktatCardsHtml += `
+            <div style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); padding:1.35rem; margin-bottom:1.15rem;">
+              <h3 style="font-size:1.15rem; font-weight:700; color:var(--sora-navy); margin-bottom:0.9rem;">${sec.title}</h3>
+              ${innerHtml}
+            </div>
+          `;
+        });
+      }
 
       container.innerHTML = `
-        
         <main style="max-width:1140px; margin:2rem auto 4rem auto; width:100%; padding:0 1.5rem;">
           <div class="diktat-grid">
             <div>
-              <button onclick="switchView('mode_select')" style="background:transparent; border:none; color:var(--text-muted); font-size:0.85rem; cursor:pointer; display:flex; align-items:center; gap:0.4rem; margin-bottom:1.5rem;">
-                ← Mode belajar
-              </button>
-              <div style="font-size:2.2rem; font-weight:800; font-family:var(--font-serif); color:var(--text); line-height:1;">${code}</div>
-              <div style="font-size:0.82rem; color:var(--text-subtle); margin-top:0.25rem; margin-bottom:1.5rem;">6 modul</div>
-              <div class="diktat-module-list">
-                ${moduleListHtml}
-              </div>
+              <button onclick="switchView('mode_select')" style="background:transparent; border:none; color:var(--text-muted); font-size:0.85rem; cursor:pointer; display:flex; align-items:center; gap:0.4rem; margin-bottom:1rem;">← Mode belajar</button>
+              <div style="font-size:1.8rem; font-weight:800; color:var(--sora-navy); line-height:1.15;">${code}</div>
+              <div style="font-size:0.82rem; color:var(--text-subtle); margin-top:0.25rem; margin-bottom:1rem;">${modEntries.length} modul</div>
+              <div class="diktat-module-list">${moduleListHtml}</div>
             </div>
-
             <div>
-              <div style="color:var(--accent-gold); font-family:var(--font-mono); font-size:0.75rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:0.4rem;">
-                MODUL 3 · RINGKASAN MATERI
-              </div>
-              <h1 style="font-size:2.4rem; font-weight:600; color:var(--text); margin-bottom:2rem;">
-                ${moduleTitle}
-              </h1>
-
-              <!-- Poin Teori -->
-              <div style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); padding:1.75rem; margin-bottom:1.5rem;">
-                <div style="font-family:var(--font-mono); font-size:0.72rem; font-weight:700; letter-spacing:0.08em; color:var(--accent-gold); text-transform:uppercase; margin-bottom:1.25rem;">
-                  POIN TEORI
-                </div>
-                <div style="display:flex; flex-direction:column; gap:1rem;">
-                  <div class="diktat-theory-row">
-                    <span style="font-weight:700; color:var(--text);">Mean</span>
-                    <span style="color:var(--text-muted);">Rata-rata hitung: jumlah seluruh nilai dibagi banyaknya data. Satu nilai ekstrem menggeser mean.</span>
-                  </div>
-                  <div class="diktat-theory-row">
-                    <span style="font-weight:700; color:var(--text);">Median</span>
-                    <span style="color:var(--text-muted);">Nilai tengah setelah data diurutkan. Nilai ekstrem tidak banyak memengaruhinya.</span>
-                  </div>
-                  <div class="diktat-theory-row">
-                    <span style="font-weight:700; color:var(--text);">Modus</span>
-                    <span style="color:var(--text-muted);">Nilai dengan frekuensi tertinggi. Satu data bisa punya lebih dari satu modus, atau tidak punya sama sekali.</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Format Memori -->
-              <div style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); padding:1.75rem; margin-bottom:1.5rem;">
-                <div style="font-family:var(--font-mono); font-size:0.72rem; font-weight:700; letter-spacing:0.08em; color:var(--accent-gold); text-transform:uppercase; margin-bottom:1.25rem;">
-                  FORMAT MEMORI
-                </div>
-                <div class="diktat-memory-grid">
-                  <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1rem;">
-                    <div style="font-size:0.95rem; font-weight:700; color:var(--text); margin-bottom:0.25rem;">Mean = Merata</div>
-                    <div style="font-size:0.82rem; color:var(--text-subtle);">Semua nilai dibagi rata.</div>
-                  </div>
-                  <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1rem;">
-                    <div style="font-size:0.95rem; font-weight:700; color:var(--text); margin-bottom:0.25rem;">Median = Menengah</div>
-                    <div style="font-size:0.82rem; color:var(--text-subtle);">Urutkan, ambil yang di tengah.</div>
-                  </div>
-                  <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1rem;">
-                    <div style="font-size:0.95rem; font-weight:700; color:var(--text); margin-bottom:0.25rem;">Modus = Muncul</div>
-                    <div style="font-size:0.82rem; color:var(--text-subtle);">Yang paling sering muncul.</div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Rumus -->
-              <div style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); padding:1.75rem; margin-bottom:2rem;">
-                <div style="font-family:var(--font-mono); font-size:0.72rem; font-weight:700; letter-spacing:0.08em; color:var(--accent-gold); text-transform:uppercase; margin-bottom:1.25rem;">
-                  RUMUS
-                </div>
-                <div class="diktat-formula-grid">
-                  <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.25rem;">
-                    <div style="font-size:0.75rem; color:var(--text-subtle); margin-bottom:0.4rem;">Mean</div>
-                    <div style="font-size:1.1rem; font-family:var(--font-serif); font-style:italic; color:var(--text);">x̄ = (x₁ + x₂ + … + xₙ) / n</div>
-                  </div>
-                  <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.25rem;">
-                    <div style="font-size:0.75rem; color:var(--text-subtle); margin-bottom:0.4rem;">Median, n ganjil</div>
-                    <div style="font-size:1.1rem; font-family:var(--font-serif); font-style:italic; color:var(--text);">Me = x₍ₙ₊₁₎⸝₂</div>
-                  </div>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.25rem;">
-                  <div style="font-size:0.75rem; color:var(--text-subtle); margin-bottom:0.4rem;">Median, n genap</div>
-                  <div style="font-size:1.1rem; font-family:var(--font-serif); font-style:italic; color:var(--text);">Me = (x₍ₙ⸝₂₎ + x₍ₙ⸝₂₊₁₎) / 2</div>
-                </div>
-              </div>
-
-              <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border); padding-top:1.5rem;">
-                <span style="font-size:0.88rem; color:var(--text-muted);">Sudah paham? Uji di latihan modul 3.</span>
-                <button onclick="switchView('quiz')" class="btn-gold" style="padding:0.65rem 1.4rem; border-radius:var(--radius-md); font-size:0.88rem;">
-                  ← Kembali ke Latihan Soal
-                </button>
+              <div style="color:var(--sora-primary); font-family:var(--font-mono); font-size:0.75rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:0.4rem;">RINGKASAN MATERI · ${code}</div>
+              <h1 style="font-size:1.85rem; font-weight:700; color:var(--sora-navy); margin-bottom:1.5rem;">${moduleTitle}</h1>
+              ${diktatCardsHtml}
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; border-top:1px solid var(--border); padding-top:1.25rem;">
+                <button onclick="switchView('home')" class="btn-ghost" style="padding:0.55rem 1.2rem; font-size:0.85rem; font-weight:600;">← Kembali ke Beranda</button>
+                <button onclick="switchView('quiz')" class="btn-gold" style="padding:0.55rem 1.3rem; font-size:0.85rem; font-weight:700;">Mulai Latihan Soal →</button>
               </div>
             </div>
           </div>
-        <div style="margin-top:1.5rem; display:flex; justify-content:center;"><button onclick="switchView('home')" class="btn-ghost" style="padding:0.6rem 1.5rem; font-size:0.88rem; font-weight:600; display:inline-flex; align-items:center; gap:0.4rem;">← Kembali ke Beranda</button></div>
         </main>
       `;
     }
