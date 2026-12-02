@@ -1075,6 +1075,29 @@ export default function Home() {
 
                     <button
                       onClick={() => {
+                        setCurrentView("cheatsheet_a4");
+                        saveAppState(userAnswers, activeCourseId, activeModuleKey, currentIndex, "cheatsheet_a4");
+                      }}
+                      style={{
+                        background: "var(--sora-yellow)",
+                        color: "var(--sora-navy)",
+                        border: "1px solid var(--sora-yellow-dark)",
+                        padding: "0.75rem 1.15rem",
+                        borderRadius: "var(--radius-md)",
+                        fontSize: "0.85rem",
+                        fontWeight: 700,
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "0.4rem",
+                        cursor: "pointer"
+                      }}
+                    >
+                      <span>📄</span>
+                      <span>Cheat Sheet A4</span>
+                    </button>
+
+                    <button
+                      onClick={() => {
                         setActiveCourseId("statprob");
                         setActiveModuleKey("uas_stp");
                         setCurrentIndex(0);
@@ -1093,7 +1116,7 @@ export default function Home() {
                       }}
                     >
                       <span>📖</span>
-                      <span>Cheat Sheet 1 Lembar A4</span>
+                      <span>Materi STP</span>
                     </button>
                   </div>
                 </div>
@@ -2076,6 +2099,87 @@ export default function Home() {
                   >
                     ↺ Ulangi modul
                   </button>
+                </div>
+              </div>
+            </div>
+          </main>
+        )}
+
+        {/* =========================================
+            SCREEN: CHEAT SHEET 1 LEMBAR A4 (UAS STP)
+           ========================================= */}
+        {currentView === "cheatsheet_a4" && (
+          <main style={{ maxWidth: "860px", margin: "1.5rem auto 3rem auto", width: "100%", padding: "0 1rem" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.75rem", flexWrap: "wrap", marginBottom: "1.25rem" }}>
+              <button onClick={() => setCurrentView("home")} className="btn-ghost" style={{ padding: "0.5rem 1.1rem", borderRadius: "var(--radius-md)", fontSize: "0.85rem", fontWeight: 600 }}>
+                ← Kembali
+              </button>
+              <button onClick={() => window.print()} className="btn-gold" style={{ padding: "0.5rem 1.15rem", borderRadius: "var(--radius-md)", fontSize: "0.85rem", fontWeight: 700 }}>
+                🖨️ Cetak / Print A4
+              </button>
+            </div>
+
+            <div className="quiz-card" style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: "var(--radius-xl)", padding: "1.5rem" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "0.5rem", borderBottom: "1px solid var(--border)", paddingBottom: "1rem", marginBottom: "1.25rem" }}>
+                <div>
+                  <span style={{ background: "var(--sora-yellow)", color: "var(--sora-navy)", fontFamily: "var(--font-mono)", fontSize: "0.72rem", fontWeight: 700, padding: "0.25rem 0.65rem", borderRadius: "9999px" }}>
+                    OPEN 1 LEMBAR A4 · KALKULATOR
+                  </span>
+                  <h1 style={{ fontSize: "1.5rem", fontWeight: 700, color: "var(--text)", margin: "0.5rem 0 0 0" }}>
+                    Cheat Sheet Ringkas UAS STP
+                  </h1>
+                </div>
+                <span style={{ fontSize: "0.8rem", color: "var(--text-subtle)", fontFamily: "var(--font-mono)" }}>
+                  5 Pokok Bahasan Inti
+                </span>
+              </div>
+
+              <div style={{ display: "grid", gap: "0.9rem" }}>
+                <div style={{ background: "var(--surface-card)", border: "1px solid var(--border)", borderRadius: "12px", padding: "1rem" }}>
+                  <div style={{ fontWeight: 700, color: "var(--text)", marginBottom: "0.35rem" }}>1. Pencacahan & Kombinatorika</div>
+                  <div style={{ fontFamily: "var(--font-mono)", fontSize: "0.82rem", color: "var(--text-muted)", lineHeight: 1.6 }}>
+                    • Urutan penting (jabatan/kode): P(n,r) = n! / (n - r)!<br />
+                    • Unsur sama: n! / (n₁! · n₂! · ...)<br />
+                    • Duduk melingkar (siklis): (n - 1)!<br />
+                    • Urutan bebas (tim/kelompok): C(n,r) = n! / [r! (n - r)!]
+                  </div>
+                </div>
+
+                <div style={{ background: "var(--surface-card)", border: "1px solid var(--border)", borderRadius: "12px", padding: "1rem" }}>
+                  <div style={{ fontWeight: 700, color: "var(--text)", marginBottom: "0.35rem" }}>2. Teori Peluang</div>
+                  <div style={{ fontFamily: "var(--font-mono)", fontSize: "0.82rem", color: "var(--text-muted)", lineHeight: 1.6 }}>
+                    • P(A) = n(A) / n(S) &nbsp;|&nbsp; Komplemen: P(A&apos;) = 1 - P(A)<br />
+                    • Gabungan: P(A ∪ B) = P(A) + P(B) - P(A ∩ B)<br />
+                    • Saling bebas (independen): P(A ∩ B) = P(A) × P(B)<br />
+                    • Bersyarat: P(A | B) = P(A ∩ B) / P(B)
+                  </div>
+                </div>
+
+                <div style={{ background: "var(--surface-card)", border: "1px solid var(--border)", borderRadius: "12px", padding: "1rem" }}>
+                  <div style={{ fontWeight: 700, color: "var(--text)", marginBottom: "0.35rem" }}>3. Teorema Bayes</div>
+                  <div style={{ fontFamily: "var(--font-mono)", fontSize: "0.82rem", color: "var(--text-muted)", lineHeight: 1.6 }}>
+                    • P(Aᵢ | B) = [ P(Aᵢ) · P(B | Aᵢ) ] / P(B)<br />
+                    • Peluang Total: P(B) = Σ [ P(Aⱼ) · P(B | Aⱼ) ]<br />
+                    • Trik tulis: Kalikan tiap cabang dulu → jumlahkan semua jadi penyebut → bagi cabang yang ditanya.
+                  </div>
+                </div>
+
+                <div style={{ background: "var(--surface-card)", border: "1px solid var(--border)", borderRadius: "12px", padding: "1rem" }}>
+                  <div style={{ fontWeight: 700, color: "var(--text)", marginBottom: "0.35rem" }}>4. Regresi Linier Sederhana (Ŷ = a + bX)</div>
+                  <div style={{ fontFamily: "var(--font-mono)", fontSize: "0.82rem", color: "var(--text-muted)", lineHeight: 1.6 }}>
+                    • b = [ n·ΣXY - (ΣX)(ΣY) ] / [ n·ΣX² - (ΣX)² ]<br />
+                    • a = (ΣY - b·ΣX) / n &nbsp;atau&nbsp; a = Ȳ - b·X̄<br />
+                    • Catatan: Buat tabel 5 kolom (X, Y, X², Y², XY) lalu jumlahkan ke bawah.
+                  </div>
+                </div>
+
+                <div style={{ background: "var(--surface-card)", border: "1px solid var(--border)", borderRadius: "12px", padding: "1rem" }}>
+                  <div style={{ fontWeight: 700, color: "var(--text)", marginBottom: "0.35rem" }}>5. Korelasi & Koefisien Determinasi</div>
+                  <div style={{ fontFamily: "var(--font-mono)", fontSize: "0.82rem", color: "var(--text-muted)", lineHeight: 1.6 }}>
+                    • Pearson r = [ n·ΣXY - (ΣX)(ΣY) ] / √( [n·ΣX² - (ΣX)²] · [n·ΣY² - (ΣY)²] )<br />
+                    • Rentang: -1 ≤ r ≤ +1 (tanda + searah, - berlawanan; |r| ≥ 0,8 sangat kuat)<br />
+                    • Determinasi: R² = r² × 100% &nbsp;|&nbsp; Spearman: ρ = 1 - [ 6·Σdᵢ² ] / [ n(n² - 1) ]
+                  </div>
                 </div>
               </div>
             </div>

@@ -1047,6 +1047,8 @@
         renderDiktatScreen(container, course, code);
       } else if (currentView === "quiz") {
         renderQuizScreen(container, course, code, questions);
+      } else if (currentView === "cheatsheet_a4") {
+        renderCheatsheetA4Screen(container);
       } else if (currentView === "summary") {
         renderSummaryScreen(container, course, code, questions);
       }
@@ -1255,7 +1257,8 @@
                 </div>
                 <div style="display:flex; gap:0.75rem; flex-wrap:wrap; align-items:center;">
                   <button onclick="launchStpUasDrill('quiz')" style="background:linear-gradient(135deg, var(--sora-primary), var(--sora-electric)); color:#ffffff; border:none; padding:0.55rem 1.1rem; border-radius:9999px; font-size:0.85rem; font-weight:700; display:inline-flex; align-items:center; gap:0.45rem; cursor:pointer;"><span>🚀</span> <span>Mulai</span></button>
-                  <button onclick="launchStpUasDrill('diktat')" class="btn-ghost" style="padding:0.55rem 1.1rem; border-radius:9999px; font-size:0.85rem; display:inline-flex; align-items:center; gap:0.4rem; cursor:pointer;"><span>📖</span> <span>Cheat Sheet 1 Lembar A4</span></button>
+                  <button onclick="switchView('cheatsheet_a4')" style="background:var(--sora-yellow); color:var(--sora-navy); border:1px solid var(--sora-yellow-dark); padding:0.55rem 1.1rem; border-radius:9999px; font-size:0.85rem; font-weight:700; display:inline-flex; align-items:center; gap:0.4rem; cursor:pointer;"><span>📄</span> <span>Cheat Sheet A4</span></button>
+                  <button onclick="launchStpUasDrill('diktat')" class="btn-ghost" style="padding:0.55rem 1.1rem; border-radius:9999px; font-size:0.85rem; display:inline-flex; align-items:center; gap:0.4rem; cursor:pointer;"><span>📖</span> <span>Materi STP</span></button>
                 </div>
               </div>
             </div>
