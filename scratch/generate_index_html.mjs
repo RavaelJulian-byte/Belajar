@@ -1251,6 +1251,21 @@ const htmlTemplate = `<!DOCTYPE html>
                   <button onclick="launchPkkUasDrill('diktat')" class="btn-ghost" style="padding:0.75rem 1.15rem; border-radius:var(--radius-md); font-size:0.85rem; display:flex; align-items:center; gap:0.4rem; cursor:pointer;"><span>📖</span> <span>Diktat Materi PKK</span></button>
                 </div>
               </div>
+
+              <!-- CARD 5: PREDIKSI UAS STP -->
+              <div class="kuis2-card" style="background:#ffffff; border:1px solid var(--sora-border); border-radius:var(--radius-xl); padding:1.15rem 1.25rem; display:flex; flex-direction:column; justify-content:space-between;">
+                <div>
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; gap:0.5rem; flex-wrap:wrap;">
+                    <span style="color:var(--sora-primary); background:var(--sora-ice); font-family:var(--font-mono); font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; padding:0.32rem 0.8rem; border-radius:9999px;">📊 STP · OPEN 1 A4 + KALKULATOR</span>
+                    <span style="font-size:0.78rem; color:var(--text-subtle); font-family:var(--font-mono);">5 Paket Essay × 5 Bab</span>
+                  </div>
+                  <h3 style="font-size:1.15rem; font-weight:600; color:var(--text); margin-bottom:0.45rem; line-height:1.3;">Prediksi UAS STP (25 Soal Essay)</h3>
+                </div>
+                <div style="display:flex; gap:0.75rem; flex-wrap:wrap; align-items:center;">
+                  <button onclick="launchStpUasDrill('quiz')" style="background:linear-gradient(135deg, var(--sora-primary), var(--sora-electric)); color:#ffffff; border:none; padding:0.55rem 1.1rem; border-radius:9999px; font-size:0.85rem; font-weight:700; display:inline-flex; align-items:center; gap:0.45rem; cursor:pointer;"><span>🚀</span> <span>Mulai</span></button>
+                  <button onclick="launchStpUasDrill('diktat')" class="btn-ghost" style="padding:0.55rem 1.1rem; border-radius:9999px; font-size:0.85rem; display:inline-flex; align-items:center; gap:0.4rem; cursor:pointer;"><span>📖</span> <span>Cheat Sheet 1 Lembar A4</span></button>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -1279,6 +1294,16 @@ const htmlTemplate = `<!DOCTYPE html>
       currentModuleKey = Object.keys(c.bankSoal)[0] || "modul1";
       currentQuestionIndex = 0;
       switchView("mode_select");
+    }
+
+    function launchStpUasDrill(targetView = "quiz") {
+      const targetIdx = COURSES.findIndex(c => c.id === "statprob");
+      if (targetIdx !== -1) {
+        currentCourseIndex = targetIdx;
+        currentModuleKey = "uas_stp";
+        currentQuestionIndex = 0;
+        switchView(targetView);
+      }
     }
 
     function launchPkkUasDrill(targetView = "quiz") {

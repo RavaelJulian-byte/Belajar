@@ -984,6 +984,96 @@ export default function Home() {
                     </button>
                   </div>
                 </div>
+
+                {/* CARD 5: PREDIKSI UAS STP */}
+                <div className="kuis2-card" style={{
+                  background: "linear-gradient(135deg, rgba(0, 102, 255, 0.08) 0%, rgba(16, 20, 28, 0.98) 100%)",
+                  border: "1.5px solid rgba(0, 102, 255, 0.35)",
+                  borderRadius: "var(--radius-xl)",
+                  padding: "1.75rem",
+                  boxShadow: "0 10px 35px rgba(0,0,0,0.3)",
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "space-between"
+                }}>
+                  <div>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1rem" }}>
+                      <span style={{
+                        color: "#60a5fa",
+                        fontFamily: "var(--font-mono)",
+                        fontSize: "0.78rem",
+                        fontWeight: 700,
+                        textTransform: "uppercase",
+                        letterSpacing: "0.06em"
+                      }}>
+                        📊 STP · OPEN 1 A4 + KALKULATOR
+                      </span>
+                      <span style={{ fontSize: "0.78rem", color: "var(--text-subtle)", fontFamily: "var(--font-mono)" }}>
+                        5 Paket Essay × 5 Bab
+                      </span>
+                    </div>
+
+                    <h3 style={{ fontSize: "1.65rem", fontWeight: 600, color: "var(--text)", marginBottom: "0.75rem", lineHeight: 1.3 }}>
+                      Prediksi UAS STP (25 Soal Essay)
+                    </h3>
+
+                    <p style={{ fontSize: "0.9rem", lineHeight: 1.6, color: "var(--text-muted)", marginBottom: "1.5rem" }}>
+                      5 Paket simulasi essay UAS (5 butir/paket): <strong>Kombinatorika</strong>, <strong>Teori Peluang</strong>, <strong>Teorema Bayes</strong>, <strong>Regresi Linier</strong>, dan <strong>Korelasi</strong> lengkap dengan langkah penyelesaian dan Cheat Sheet 1 Lembar A4.
+                    </p>
+                  </div>
+
+                  <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", alignItems: "center" }}>
+                    <button
+                      onClick={() => {
+                        setActiveCourseId("statprob");
+                        setActiveModuleKey("uas_stp");
+                        setCurrentIndex(0);
+                        setCurrentView("quiz");
+                        saveAppState(userAnswers, "statprob", "uas_stp", 0, "quiz");
+                      }}
+                      style={{
+                        background: "#0066FF",
+                        color: "#ffffff",
+                        border: "none",
+                        padding: "0.75rem 1.4rem",
+                        borderRadius: "var(--radius-md)",
+                        fontSize: "0.88rem",
+                        fontWeight: 700,
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "0.45rem",
+                        cursor: "pointer",
+                        transition: "all 0.2s"
+                      }}
+                    >
+                      <span>🚀</span>
+                      <span>Mulai</span>
+                    </button>
+
+                    <button
+                      onClick={() => {
+                        setActiveCourseId("statprob");
+                        setActiveModuleKey("uas_stp");
+                        setCurrentIndex(0);
+                        setCurrentView("diktat");
+                        saveAppState(userAnswers, "statprob", "uas_stp", 0, "diktat");
+                      }}
+                      className="btn-ghost"
+                      style={{
+                        padding: "0.75rem 1.15rem",
+                        borderRadius: "var(--radius-md)",
+                        fontSize: "0.85rem",
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "0.4rem",
+                        cursor: "pointer"
+                      }}
+                    >
+                      <span>📖</span>
+                      <span>Cheat Sheet 1 Lembar A4</span>
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
 
