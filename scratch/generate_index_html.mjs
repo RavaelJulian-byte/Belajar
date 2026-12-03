@@ -2,9 +2,11 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import { MATA_KULIAH } from "../data/allCourses.js";
+import { UAP_SOAL } from "../data/uapSoal.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const coursesDataJson = JSON.stringify(MATA_KULIAH);
+const uapSoalJson = JSON.stringify(UAP_SOAL);
 
 const htmlTemplate = `<!DOCTYPE html>
 <html lang="id">
@@ -905,6 +907,140 @@ const htmlTemplate = `<!DOCTYPE html>
       .quiz-card, .exp-card { width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important; overflow-x: hidden !important; }
       .quiz-card pre { display: block !important; width: 100% !important; max-width: 100% !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch !important; box-sizing: border-box !important; }
     }
+
+    /* ==================== LATIHAN UAP RESPONSIVE STYLES (sm / md / lg) ==================== */
+    .uap-shell {
+      width: 100%;
+      max-width: 1180px;
+      margin: 1.5rem auto 3rem auto;
+      padding: 0 1.5rem;
+      box-sizing: border-box;
+    }
+    .uap-card {
+      background: var(--surface-card, #ffffff);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.75rem;
+      margin-bottom: 1.25rem;
+      box-sizing: border-box;
+    }
+    .uap-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 0.4rem 0 0.75rem 0;
+      color: var(--text);
+    }
+    .uap-desc {
+      font-size: 0.96rem;
+      line-height: 1.65;
+      color: var(--text);
+      white-space: pre-wrap;
+      margin: 0;
+    }
+    .uap-io-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1.15rem;
+    }
+    .uap-example-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin-top: 0.5rem;
+    }
+    .uap-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .uap-pill {
+      padding: 0.45rem 0.8rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .uap-pill.active {
+      background: var(--text);
+      color: #ffffff;
+      border-color: var(--text);
+    }
+    .uap-pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.83rem;
+      line-height: 1.55;
+      overflow-x: auto;
+      max-width: 100%;
+      box-sizing: border-box;
+      margin: 0;
+      white-space: pre;
+    }
+    .uap-editor {
+      width: 100%;
+      min-height: 300px;
+      padding: 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      line-height: 1.55;
+      resize: vertical;
+      box-sizing: border-box;
+    }
+    .uap-upload-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.85rem 1rem;
+      border: 1.5px dashed var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      margin-bottom: 0.85rem;
+    }
+    .uap-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+      margin-top: 0.9rem;
+    }
+    /* md: 768px - 1023px */
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .uap-shell { max-width: 960px; padding: 0 1.25rem; margin: 1.25rem auto 2.5rem auto; }
+      .uap-card { padding: 1.35rem; border-radius: 14px; }
+      .uap-title { font-size: 1.3rem; }
+      .uap-desc { font-size: 0.92rem; }
+      .uap-pre { font-size: 0.8rem; padding: 0.8rem; }
+      .uap-editor { min-height: 240px; font-size: 0.82rem; }
+    }
+    /* sm: <= 767px */
+    @media (max-width: 767px) {
+      .uap-shell { padding: 0 0.65rem; margin: 0.85rem auto 2rem auto; }
+      .uap-card { padding: 1rem 0.9rem; border-radius: 12px; margin-bottom: 0.9rem; }
+      .uap-title { font-size: 1.08rem; }
+      .uap-desc { font-size: 0.84rem; line-height: 1.55; }
+      .uap-io-grid, .uap-example-grid { grid-template-columns: 1fr; gap: 0.75rem; }
+      .uap-pill { padding: 0.38rem 0.65rem; font-size: 0.74rem; }
+      .uap-pre { font-size: 0.74rem; padding: 0.7rem; }
+      .uap-editor { min-height: 190px; font-size: 0.76rem; padding: 0.75rem; }
+      .uap-upload-row { padding: 0.75rem; }
+      .uap-actions button { width: 100%; justify-content: center; }
+    }
   </style>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 </head>
@@ -924,6 +1060,7 @@ const htmlTemplate = `<!DOCTYPE html>
       <button id="burgerBtn" onclick="toggleMobileMenu()" aria-label="Menu" style="display:none; align-items:center; justify-content:center; width:40px; height:40px; border-radius:9999px; background:rgba(255,255,255,0.22); border:1px solid rgba(255,255,255,0.6); color:#ffffff; font-size:1.2rem; cursor:pointer;">☰</button>
       <div id="navLinks" style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
         <button onclick="switchView('home')" class="btn-ghost" style="padding:0.5rem 1.15rem; font-weight:600; font-size:0.85rem; white-space:nowrap;">Mata kuliah</button>
+        <button onclick="switchView('uap')" class="btn-ghost" style="padding:0.5rem 1.15rem; font-weight:600; font-size:0.85rem; white-space:nowrap;">Latihan UAP</button>
         <button onclick="switchView('summary')" class="btn-ghost" style="padding:0.5rem 1.15rem; font-weight:500; font-size:0.85rem; white-space:nowrap;">Riwayat skor</button>
         <button onclick="switchView('diktat')" class="btn-ghost" style="padding:0.5rem 1.15rem; font-weight:500; font-size:0.85rem; white-space:nowrap;">Ringkasan materi</button>
       </div>
@@ -935,6 +1072,7 @@ const htmlTemplate = `<!DOCTYPE html>
 
   <script>
     const COURSES = ${coursesDataJson};
+    const UAP_SOAL = ${uapSoalJson};
     const COURSE_CODES = {
       pemdas: "Pemrograman Dasar",
       aok: "AOK",
@@ -959,6 +1097,10 @@ const htmlTemplate = `<!DOCTYPE html>
     let currentModuleKey = "ukuran_pemusatan";
     let currentQuestionIndex = 0;
     let userAnswers = {};
+    let activeUapId = "uap_easy_1";
+    let uapShowSolution = false;
+    let uapUploadedName = "";
+    let uapEvalResult = null;
     let optionOrders = new Map();
     const OPTION_LETTERS = "ABCDE";
 
@@ -1070,6 +1212,9 @@ const htmlTemplate = `<!DOCTYPE html>
       const brandTitle = document.getElementById("brandTitle");
       if (currentView === "quiz") {
         brandTitle.innerHTML = \`\${code} <span style="color:var(--text-subtle)">/</span> <span style="color:var(--text-muted)">Modul \${currentQuestionIndex + 1} · \${course.moduleNames[currentModuleKey] || "Ukuran Pemusatan Data"}</span>\`;
+      } else if (currentView === "uap") {
+        const uapProb = UAP_SOAL.find(p => p.id === activeUapId) || UAP_SOAL[0];
+        brandTitle.innerText = "Latihan UAP · Soal " + uapProb.number;
       } else {
         brandTitle.innerText = "Bank Soal";
       }
@@ -1084,6 +1229,8 @@ const htmlTemplate = `<!DOCTYPE html>
         renderQuizScreen(container, course, code, questions);
       } else if (currentView === "cheatsheet_a4") {
         renderCheatsheetA4Screen(container);
+      } else if (currentView === "uap") {
+        renderUapScreen(container);
       } else if (currentView === "summary") {
         renderSummaryScreen(container, course, code, questions);
       }
@@ -1907,6 +2054,229 @@ const htmlTemplate = `<!DOCTYPE html>
           </div>
         </main>
       \`;
+    }
+
+    function escapeHtmlUap(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function evaluateUapSubmissionClient(problem, code) {
+      const src = String(code || "").trim();
+      if (!src) {
+        return {
+          score: 0,
+          results: problem.rubric.map(r => ({ label: r.label, weight: r.weight, passed: false, tip: r.tip })),
+          summary: "Belum ada kode yang diunggah atau ditulis. Upload file (.java / .txt) atau tempel kode Anda di editor."
+        };
+      }
+      let totalScore = 0;
+      const results = problem.rubric.map(r => {
+        const checkList = r.rules || [];
+        const passed = checkList.every(group =>
+          group.some(([pattern, flags]) => new RegExp(pattern, flags || "").test(src))
+        );
+        if (passed) totalScore += r.weight;
+        return { label: r.label, weight: r.weight, passed: passed, tip: r.tip };
+      });
+      const openBraces = (src.match(/\\{/g) || []).length;
+      const closeBraces = (src.match(/\\}/g) || []).length;
+      const braceBalanced = openBraces > 0 && openBraces === closeBraces;
+      if (!braceBalanced && totalScore > 10) {
+        totalScore = Math.max(0, totalScore - 10);
+      }
+      const summary = !braceBalanced
+        ? "Perhatian: Jumlah kurung kurawal '{' dan '}' tidak seimbang (potensi error kompilasi, penalti -10)."
+        : totalScore >= 85
+          ? "Sangat baik! Struktur logika, aturan soal, dan format output sudah sesuai kriteria utama."
+          : totalScore >= 60
+            ? "Cukup baik, namun masih ada beberapa syarat/aturan soal yang perlu dilengkapi di bawah."
+            : "Perlu perbaikan signifikan. Periksa poin evaluasi yang bertanda silang dan bandingkan dengan kode referensi.";
+      return { score: Math.min(100, totalScore), results: results, summary: summary, braceBalanced: braceBalanced };
+    }
+
+    function selectUapProblem(id) {
+      activeUapId = id;
+      uapShowSolution = false;
+      uapUploadedName = "";
+      uapEvalResult = null;
+      renderView();
+    }
+
+    function handleUapFileUpload(evt) {
+      const file = evt.target.files && evt.target.files[0];
+      if (!file) return;
+      uapUploadedName = file.name;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const text = String(e.target.result || "");
+        try { localStorage.setItem("uap_draft_" + activeUapId, text); } catch (err) {}
+        const ed = document.getElementById("uapCodeEditor");
+        if (ed) ed.value = text;
+        gradeCurrentUapCode();
+      };
+      reader.readAsText(file);
+    }
+
+    function saveUapDraft(val) {
+      try { localStorage.setItem("uap_draft_" + activeUapId, val); } catch (e) {}
+    }
+
+    function gradeCurrentUapCode() {
+      const problem = UAP_SOAL.find(p => p.id === activeUapId) || UAP_SOAL[0];
+      const ed = document.getElementById("uapCodeEditor");
+      const code = ed ? ed.value : "";
+      saveUapDraft(code);
+      uapEvalResult = evaluateUapSubmissionClient(problem, code);
+      renderView();
+    }
+
+    function clearUapCode() {
+      try { localStorage.removeItem("uap_draft_" + activeUapId); } catch (e) {}
+      uapUploadedName = "";
+      uapEvalResult = null;
+      renderView();
+    }
+
+    function toggleUapSolution() {
+      uapShowSolution = !uapShowSolution;
+      renderView();
+    }
+
+    function copyUapSolution() {
+      const problem = UAP_SOAL.find(p => p.id === activeUapId) || UAP_SOAL[0];
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(problem.solutionJava);
+        const btn = document.getElementById("uapCopyBtn");
+        if (btn) { btn.innerText = "✓ Tersalin!"; setTimeout(() => { btn.innerText = "📋 Salin Kode"; }, 1800); }
+      }
+    }
+
+    function renderUapScreen(container) {
+      const problem = UAP_SOAL.find(p => p.id === activeUapId) || UAP_SOAL[0];
+      let savedDraft = "";
+      try { savedDraft = localStorage.getItem("uap_draft_" + problem.id) || ""; } catch (e) {}
+
+      const easyPills = UAP_SOAL.filter(p => p.level === "Easy").map(p => {
+        const cls = p.id === problem.id ? "uap-pill active" : "uap-pill";
+        return "<button class='" + cls + "' onclick=\\"selectUapProblem('" + p.id + "')\\">Easy " + p.number + "</button>";
+      }).join("");
+
+      const medPills = UAP_SOAL.filter(p => p.level === "Medium").map(p => {
+        const cls = p.id === problem.id ? "uap-pill active" : "uap-pill";
+        const mNum = p.number - 7;
+        return "<button class='" + cls + "' onclick=\\"selectUapProblem('" + p.id + "')\\">Med " + mNum + "</button>";
+      }).join("");
+
+      const examplesHtml = (problem.examples || []).map((ex, i) => {
+        return "<div style='border:1px solid var(--border); border-radius:12px; padding:0.85rem; background:var(--surface);'>" +
+          "<div style='font-size:0.75rem; font-weight:700; color:var(--text-muted); margin-bottom:0.5rem;'>Contoh Uji " + (i + 1) + "</div>" +
+          "<div class='uap-example-grid'>" +
+            "<div><div style='font-size:0.72rem; font-weight:600; color:var(--text-subtle); margin-bottom:0.25rem;'>Input</div><pre class='uap-pre'>" + escapeHtmlUap(ex.input) + "</pre></div>" +
+            "<div><div style='font-size:0.72rem; font-weight:600; color:var(--text-subtle); margin-bottom:0.25rem;'>Output</div><pre class='uap-pre'>" + escapeHtmlUap(ex.output) + "</pre></div>" +
+          "</div>" +
+          (ex.explanation ? "<div style='margin-top:0.55rem; font-size:0.8rem; color:var(--text-muted);'>💡 " + escapeHtmlUap(ex.explanation) + "</div>" : "") +
+        "</div>";
+      }).join("");
+
+      let evalHtml = "";
+      if (uapEvalResult) {
+        const s = uapEvalResult.score;
+        const scoreColor = s >= 85 ? "var(--success, #16a34a)" : (s >= 60 ? "#d97706" : "var(--danger, #dc2626)");
+        const checklistHtml = uapEvalResult.results.map(r => {
+          const icon = r.passed ? "✅" : "❌";
+          const tipHtml = r.passed ? "" : "<div style='font-size:0.78rem; color:var(--text-muted); margin-top:0.2rem;'>Saran: " + escapeHtmlUap(r.tip) + "</div>";
+          return "<div style='padding:0.6rem 0.75rem; border-radius:10px; border:1px solid var(--border); background:var(--surface); display:flex; align-items:flex-start; justify-content:space-between; gap:0.65rem;'>" +
+            "<div style='display:flex; gap:0.5rem; align-items:flex-start;'><span>" + icon + "</span><div><div style='font-size:0.84rem; font-weight:600; color:var(--text);'>" + escapeHtmlUap(r.label) + "</div>" + tipHtml + "</div></div>" +
+            "<span style='font-family:var(--font-mono); font-size:0.75rem; font-weight:700; color:" + (r.passed ? scoreColor : "var(--text-subtle)") + "; white-space:nowrap;'>+" + (r.passed ? r.weight : 0) + "/" + r.weight + "</span>" +
+          "</div>";
+        }).join("");
+
+        evalHtml = "<div class='uap-card' style='border-left:4px solid " + scoreColor + ";'>" +
+          "<div style='display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.75rem;'>" +
+            "<div>" +
+              "<div style='font-size:0.74rem; font-family:var(--font-mono); font-weight:700; color:var(--text-subtle); text-transform:uppercase;'>Hasil Evaluasi Otomatis (Rubrik Statis)</div>" +
+              "<div style='font-size:0.9rem; color:var(--text); margin-top:0.25rem;'>" + escapeHtmlUap(uapEvalResult.summary) + "</div>" +
+            "</div>" +
+            "<div style='font-size:2rem; font-weight:800; font-family:var(--font-mono); color:" + scoreColor + ";'>" + s + "<span style='font-size:0.95rem; color:var(--text-subtle);'>/100</span></div>" +
+          "</div>" +
+          "<div style='width:100%; height:8px; background:var(--surface); border-radius:999px; overflow:hidden; margin-bottom:0.95rem; border:1px solid var(--border);'>" +
+            "<div style='width:" + s + "%; height:100%; background:" + scoreColor + "; transition:width 0.35s ease;'></div>" +
+          "</div>" +
+          "<div style='display:flex; flex-direction:column; gap:0.5rem;'>" + checklistHtml + "</div>" +
+          "<div style='margin-top:0.75rem; font-size:0.75rem; color:var(--text-subtle);'>ℹ️ Catatan: Penilaian menggunakan analisis rubrik statis di browser (tanpa eksekusi JVM). Pastikan juga Anda menguji test case di compiler Java lokal/online.</div>" +
+        "</div>";
+      }
+
+      const solHtml = uapShowSolution
+        ? "<div style='margin-top:1rem;'><div style='display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.5rem;'>" +
+            "<span style='font-size:0.84rem; font-weight:700; color:var(--text);'>💻 Kode Referensi Java (Versi Engineer)</span>" +
+            "<button id='uapCopyBtn' onclick='copyUapSolution()' class='btn-ghost' style='padding:0.4rem 0.85rem; font-size:0.78rem; border:1px solid var(--border); border-radius:8px; cursor:pointer;'>📋 Salin Kode</button>" +
+          "</div><pre class='uap-pre'>" + escapeHtmlUap(problem.solutionJava) + "</pre></div>"
+        : "";
+
+      const levelColor = problem.level === "Easy" ? "#16a34a" : "#d97706";
+
+      container.innerHTML =
+        "<div class='uap-shell'>" +
+          "<div style='display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:1rem;'>" +
+            "<div>" +
+              "<div style='font-size:0.75rem; font-family:var(--font-mono); font-weight:700; color:var(--text-subtle); text-transform:uppercase;'>Latihan UAP Pemrograman · 13 Soal</div>" +
+              "<h1 style='margin:0.2rem 0 0 0; font-size:1.45rem; font-weight:700; color:var(--text);'>Bank Soal Coding &amp; Auto-Evaluator</h1>" +
+            "</div>" +
+            "<button onclick=\\"switchView('home')\\" class='btn-ghost' style='padding:0.45rem 0.9rem; font-size:0.82rem; border:1px solid var(--border); border-radius:10px; cursor:pointer;'>← Mata Kuliah</button>" +
+          "</div>" +
+
+          "<div class='uap-card' style='padding:1rem 1.25rem;'>" +
+            "<div style='font-size:0.74rem; font-weight:700; color:var(--text-muted); margin-bottom:0.45rem;'>BAGIAN EASY (7 SOAL)</div>" +
+            "<div class='uap-pills' style='margin-bottom:0.75rem;'>" + easyPills + "</div>" +
+            "<div style='font-size:0.74rem; font-weight:700; color:var(--text-muted); margin-bottom:0.45rem;'>BAGIAN MEDIUM (6 SOAL)</div>" +
+            "<div class='uap-pills'>" + medPills + "</div>" +
+          "</div>" +
+
+          "<div class='uap-card'>" +
+            "<div style='display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem;'>" +
+              "<span style='padding:0.2rem 0.65rem; border-radius:999px; font-size:0.72rem; font-weight:700; background:rgba(0,0,0,0.05); color:" + levelColor + "; border:1px solid currentColor;'>" + problem.level + "</span>" +
+              "<span style='font-size:0.78rem; font-family:var(--font-mono); color:var(--text-subtle);'>Soal #" + problem.number + " dari 13</span>" +
+            "</div>" +
+            "<h2 class='uap-title'>" + escapeHtmlUap(problem.title) + "</h2>" +
+            "<p class='uap-desc'>" + escapeHtmlUap(problem.description) + "</p>" +
+            "<div class='uap-io-grid'>" +
+              "<div style='background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:0.85rem;'>" +
+                "<div style='font-size:0.74rem; font-weight:700; color:var(--text-subtle); text-transform:uppercase; margin-bottom:0.3rem;'>Format Input</div>" +
+                "<div style='font-size:0.84rem; color:var(--text); white-space:pre-wrap;'>" + escapeHtmlUap(problem.inputFormat) + "</div>" +
+              "</div>" +
+              "<div style='background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:0.85rem;'>" +
+                "<div style='font-size:0.74rem; font-weight:700; color:var(--text-subtle); text-transform:uppercase; margin-bottom:0.3rem;'>Format Output &amp; Batasan</div>" +
+                "<div style='font-size:0.84rem; color:var(--text); white-space:pre-wrap;'>" + escapeHtmlUap(problem.outputFormat) + "<br/><br/><strong>Batasan:</strong> " + escapeHtmlUap(problem.constraints) + "</div>" +
+              "</div>" +
+            "</div>" +
+            "<div style='margin-top:1.15rem; display:flex; flex-direction:column; gap:0.75rem;'>" + examplesHtml + "</div>" +
+          "</div>" +
+
+          "<div class='uap-card'>" +
+            "<div style='font-size:0.98rem; font-weight:700; color:var(--text); margin-bottom:0.65rem;'>📤 Upload / Tulis Solusi Anda</div>" +
+            "<div class='uap-upload-row'>" +
+              "<div>" +
+                "<div style='font-size:0.84rem; font-weight:600; color:var(--text);'>" + (uapUploadedName ? "📄 File dimuat: " + escapeHtmlUap(uapUploadedName) : "Pilih file coding (.java, .txt, .py, .cpp)") + "</div>" +
+                "<div style='font-size:0.75rem; color:var(--text-subtle);'>Atau langsung tulis/tempel kode di editor bawah (tersimpan otomatis per soal).</div>" +
+              "</div>" +
+              "<input type='file' accept='.java,.txt,.py,.cpp,.c,.js' onchange='handleUapFileUpload(event)' style='font-size:0.8rem; max-width:100%;' />" +
+            "</div>" +
+            "<textarea id='uapCodeEditor' class='uap-editor' spellcheck='false' oninput='saveUapDraft(this.value)' placeholder='// Tempel atau tulis kode Java solusi Anda di sini...'>" + escapeHtmlUap(savedDraft) + "</textarea>" +
+            "<div class='uap-actions'>" +
+              "<button onclick='gradeCurrentUapCode()' class='btn-gold' style='padding:0.65rem 1.2rem; border-radius:10px; font-size:0.86rem; font-weight:700; cursor:pointer;'>⚡ Nilai &amp; Evaluasi (0-100)</button>" +
+              "<button onclick='toggleUapSolution()' class='btn-ghost' style='padding:0.65rem 1.1rem; border:1px solid var(--border); border-radius:10px; font-size:0.84rem; font-weight:600; cursor:pointer;'>" + (uapShowSolution ? "🙈 Sembunyikan Kode Referensi" : "💻 Lihat Kode Referensi Kamu") + "</button>" +
+              "<button onclick='clearUapCode()' class='btn-ghost' style='padding:0.65rem 1rem; border:1px solid var(--border); border-radius:10px; font-size:0.82rem; color:var(--text-muted); cursor:pointer;'>🗑 Bersihkan</button>" +
+            "</div>" +
+            solHtml +
+          "</div>" +
+
+          evalHtml +
+        "</div>";
     }
 
     function resetAll() {

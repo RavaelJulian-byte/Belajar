@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import gsap from "gsap";
 import { MATA_KULIAH } from "../data/allCourses";
 import { createOptionOrders, remapOptionReferences } from "../data/quizOptions";
+import { UAP_SOAL, evaluateUapSubmission } from "../data/uapSoal";
 
 const COURSE_CODE_MAP = {
   pemdas: "PEMDAS",
@@ -33,6 +34,12 @@ export default function Home() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [userAnswers, setUserAnswers] = useState({});
   const [optionOrders, setOptionOrders] = useState(() => new Map());
+  const [activeUapId, setActiveUapId] = useState("uap_easy_1");
+  const [uapCode, setUapCode] = useState("");
+  const [uapUploadedName, setUapUploadedName] = useState("");
+  const [uapEvalResult, setUapEvalResult] = useState(null);
+  const [uapShowSolution, setUapShowSolution] = useState(false);
+  const [uapCopied, setUapCopied] = useState(false);
 
   // GSAP animation refs
   const viewContainerRef = useRef(null);
@@ -95,6 +102,33 @@ export default function Home() {
       console.warn("Storage error", e);
     }
   }, []);
+
+  const activeUap = UAP_SOAL.find(p => p.id === activeUapId) || UAP_SOAL[0];
+
+  useEffect(() => {
+    try {
+      setUapCode(localStorage.getItem("uap_draft_" + activeUapId) || "");
+    } catch (e) {
+      setUapCode("");
+    }
+    setUapEvalResult(null);
+    setUapShowSolution(false);
+    setUapUploadedName("");
+  }, [activeUapId]);
+
+  const handleUapFileUpload = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUapUploadedName(file.name);
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const text = String(ev.target?.result || "");
+      setUapCode(text);
+      try { localStorage.setItem("uap_draft_" + activeUapId, text); } catch (err) {}
+      setUapEvalResult(evaluateUapSubmission(activeUap, text));
+    };
+    reader.readAsText(file);
+  };
 
   const saveAppState = (answers, cId, mKey, idx, view) => {
     try {
@@ -431,6 +465,19 @@ export default function Home() {
                   }}
                 >
                   Mata kuliah
+                </button>
+                <button
+                  onClick={() => { setCurrentView("uap"); saveAppState(userAnswers, activeCourseId, activeModuleKey, currentIndex, "uap"); }}
+                  style={{
+                    background: "transparent",
+                    border: "none",
+                    color: currentView === "uap" ? "var(--accent-gold)" : "var(--text-muted)",
+                    fontSize: "0.88rem",
+                    fontWeight: currentView === "uap" ? 700 : 600,
+                    cursor: "pointer"
+                  }}
+                >
+                  Latihan UAP
                 </button>
                 <button
                   onClick={() => { setCurrentView("summary"); saveAppState(userAnswers, activeCourseId, activeModuleKey, currentIndex, "summary"); }}
@@ -2381,6 +2428,227 @@ export default function Home() {
               </div>
             </div>
           </main>
+        )}
+
+        {/* =========================================
+            SCREEN 6: LATIHAN UAP CODING & EVALUATOR
+            ========================================= */}
+        {currentView === "uap" && (
+          <div className="uap-shell">
+            <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "0.75rem", marginBottom: "1rem" }}>
+              <div>
+                <div style={{ fontSize: "0.75rem", fontFamily: "var(--font-mono)", fontWeight: 700, color: "var(--text-subtle)", textTransform: "uppercase" }}>
+                  Latihan UAP Pemrograman · 13 Soal
+                </div>
+                <h1 style={{ margin: "0.2rem 0 0 0", fontSize: "1.45rem", fontWeight: 700, color: "var(--text)" }}>
+                  Bank Soal Coding &amp; Auto-Evaluator
+                </h1>
+              </div>
+              <button
+                onClick={() => { setCurrentView("home"); saveAppState(userAnswers, activeCourseId, activeModuleKey, currentIndex, "home"); }}
+                className="btn-ghost"
+                style={{ padding: "0.45rem 0.9rem", fontSize: "0.82rem", border: "1px solid var(--border)", borderRadius: "10px", cursor: "pointer" }}
+              >
+                ← Mata Kuliah
+              </button>
+            </div>
+
+            <div className="uap-card" style={{ padding: "1rem 1.25rem" }}>
+              <div style={{ fontSize: "0.74rem", fontWeight: 700, color: "var(--text-muted)", marginBottom: "0.45rem" }}>BAGIAN EASY (7 SOAL)</div>
+              <div className="uap-pills" style={{ marginBottom: "0.75rem" }}>
+                {UAP_SOAL.filter(p => p.level === "Easy").map(p => (
+                  <button
+                    key={p.id}
+                    className={`uap-pill ${p.id === activeUap.id ? "active" : ""}`}
+                    onClick={() => setActiveUapId(p.id)}
+                  >
+                    Easy {p.number}
+                  </button>
+                ))}
+              </div>
+              <div style={{ fontSize: "0.74rem", fontWeight: 700, color: "var(--text-muted)", marginBottom: "0.45rem" }}>BAGIAN MEDIUM (6 SOAL)</div>
+              <div className="uap-pills">
+                {UAP_SOAL.filter(p => p.level === "Medium").map(p => (
+                  <button
+                    key={p.id}
+                    className={`uap-pill ${p.id === activeUap.id ? "active" : ""}`}
+                    onClick={() => setActiveUapId(p.id)}
+                  >
+                    Med {p.number - 7}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="uap-card">
+              <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "0.5rem" }}>
+                <span style={{
+                  padding: "0.2rem 0.65rem",
+                  borderRadius: "999px",
+                  fontSize: "0.72rem",
+                  fontWeight: 700,
+                  color: activeUap.level === "Easy" ? "var(--success)" : "#f59e0b",
+                  border: "1px solid currentColor"
+                }}>
+                  {activeUap.level}
+                </span>
+                <span style={{ fontSize: "0.78rem", fontFamily: "var(--font-mono)", color: "var(--text-subtle)" }}>
+                  Soal #{activeUap.number} dari 13
+                </span>
+              </div>
+              <h2 className="uap-title">{activeUap.title}</h2>
+              <p className="uap-desc">{activeUap.description}</p>
+
+              <div className="uap-io-grid">
+                <div style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: "12px", padding: "0.85rem" }}>
+                  <div style={{ fontSize: "0.74rem", fontWeight: 700, color: "var(--text-subtle)", textTransform: "uppercase", marginBottom: "0.3rem" }}>Format Input</div>
+                  <div style={{ fontSize: "0.84rem", color: "var(--text)", whiteSpace: "pre-wrap" }}>{activeUap.inputFormat}</div>
+                </div>
+                <div style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: "12px", padding: "0.85rem" }}>
+                  <div style={{ fontSize: "0.74rem", fontWeight: 700, color: "var(--text-subtle)", textTransform: "uppercase", marginBottom: "0.3rem" }}>Format Output &amp; Batasan</div>
+                  <div style={{ fontSize: "0.84rem", color: "var(--text)", whiteSpace: "pre-wrap" }}>
+                    {activeUap.outputFormat}
+                    {"\n\n"}Batasan: {activeUap.constraints}
+                  </div>
+                </div>
+              </div>
+
+              <div style={{ marginTop: "1.15rem", display: "flex", flexDirection: "column", gap: "0.75rem" }}>
+                {(activeUap.examples || []).map((ex, i) => (
+                  <div key={i} style={{ border: "1px solid var(--border)", borderRadius: "12px", padding: "0.85rem", background: "var(--surface)" }}>
+                    <div style={{ fontSize: "0.75rem", fontWeight: 700, color: "var(--text-muted)", marginBottom: "0.5rem" }}>Contoh Uji {i + 1}</div>
+                    <div className="uap-example-grid">
+                      <div>
+                        <div style={{ fontSize: "0.72rem", fontWeight: 600, color: "var(--text-subtle)", marginBottom: "0.25rem" }}>Input</div>
+                        <pre className="uap-pre">{ex.input}</pre>
+                      </div>
+                      <div>
+                        <div style={{ fontSize: "0.72rem", fontWeight: 600, color: "var(--text-subtle)", marginBottom: "0.25rem" }}>Output</div>
+                        <pre className="uap-pre">{ex.output}</pre>
+                      </div>
+                    </div>
+                    {ex.explanation && (
+                      <div style={{ marginTop: "0.55rem", fontSize: "0.8rem", color: "var(--text-muted)" }}>💡 {ex.explanation}</div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="uap-card">
+              <div style={{ fontSize: "0.98rem", fontWeight: 700, color: "var(--text)", marginBottom: "0.65rem" }}>📤 Upload / Tulis Solusi Anda</div>
+              <div className="uap-upload-row">
+                <div>
+                  <div style={{ fontSize: "0.84rem", fontWeight: 600, color: "var(--text)" }}>
+                    {uapUploadedName ? `📄 File dimuat: ${uapUploadedName}` : "Pilih file coding (.java, .txt, .py, .cpp)"}
+                  </div>
+                  <div style={{ fontSize: "0.75rem", color: "var(--text-subtle)" }}>
+                    Atau langsung tulis/tempel kode di editor bawah (tersimpan otomatis per soal).
+                  </div>
+                </div>
+                <input type="file" accept=".java,.txt,.py,.cpp,.c,.js" onChange={handleUapFileUpload} style={{ fontSize: "0.8rem", maxWidth: "100%" }} />
+              </div>
+
+              <textarea
+                className="uap-editor"
+                spellCheck={false}
+                value={uapCode}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setUapCode(val);
+                  try { localStorage.setItem("uap_draft_" + activeUap.id, val); } catch (err) {}
+                }}
+                placeholder="// Tempel atau tulis kode Java solusi Anda di sini..."
+              />
+
+              <div className="uap-actions">
+                <button
+                  onClick={() => setUapEvalResult(evaluateUapSubmission(activeUap, uapCode))}
+                  className="btn-gold"
+                  style={{ padding: "0.65rem 1.2rem", borderRadius: "10px", fontSize: "0.86rem", fontWeight: 700, cursor: "pointer" }}
+                >
+                  ⚡ Nilai &amp; Evaluasi (0-100)
+                </button>
+                <button
+                  onClick={() => setUapShowSolution(!uapShowSolution)}
+                  className="btn-ghost"
+                  style={{ padding: "0.65rem 1.1rem", border: "1px solid var(--border)", borderRadius: "10px", fontSize: "0.84rem", fontWeight: 600, cursor: "pointer" }}
+                >
+                  {uapShowSolution ? "🙈 Sembunyikan Kode Referensi" : "💻 Lihat Kode Referensi Kamu"}
+                </button>
+                <button
+                  onClick={() => {
+                    setUapCode("");
+                    setUapUploadedName("");
+                    setUapEvalResult(null);
+                    try { localStorage.removeItem("uap_draft_" + activeUap.id); } catch (err) {}
+                  }}
+                  className="btn-ghost"
+                  style={{ padding: "0.65rem 1rem", border: "1px solid var(--border)", borderRadius: "10px", fontSize: "0.82rem", color: "var(--text-muted)", cursor: "pointer" }}
+                >
+                  🗑 Bersihkan
+                </button>
+              </div>
+
+              {uapShowSolution && (
+                <div style={{ marginTop: "1rem" }}>
+                  <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "0.5rem", marginBottom: "0.5rem" }}>
+                    <span style={{ fontSize: "0.84rem", fontWeight: 700, color: "var(--text)" }}>💻 Kode Referensi Java (Versi Engineer)</span>
+                    <button
+                      onClick={() => {
+                        navigator.clipboard?.writeText(activeUap.solutionJava);
+                        setUapCopied(true);
+                        setTimeout(() => setUapCopied(false), 1800);
+                      }}
+                      className="btn-ghost"
+                      style={{ padding: "0.4rem 0.85rem", fontSize: "0.78rem", border: "1px solid var(--border)", borderRadius: "8px", cursor: "pointer" }}
+                    >
+                      {uapCopied ? "✓ Tersalin!" : "📋 Salin Kode"}
+                    </button>
+                  </div>
+                  <pre className="uap-pre">{activeUap.solutionJava}</pre>
+                </div>
+              )}
+            </div>
+
+            {uapEvalResult && (
+              <div className="uap-card" style={{ borderLeft: `4px solid ${uapEvalResult.score >= 85 ? "var(--success)" : uapEvalResult.score >= 60 ? "#f59e0b" : "var(--danger)"}` }}>
+                <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "0.75rem", marginBottom: "0.75rem" }}>
+                  <div>
+                    <div style={{ fontSize: "0.74rem", fontFamily: "var(--font-mono)", fontWeight: 700, color: "var(--text-subtle)", textTransform: "uppercase" }}>
+                      Hasil Evaluasi Otomatis (Rubrik Statis)
+                    </div>
+                    <div style={{ fontSize: "0.9rem", color: "var(--text)", marginTop: "0.25rem" }}>{uapEvalResult.summary}</div>
+                  </div>
+                  <div style={{ fontSize: "2rem", fontWeight: 800, fontFamily: "var(--font-mono)", color: uapEvalResult.score >= 85 ? "var(--success)" : uapEvalResult.score >= 60 ? "#f59e0b" : "var(--danger)" }}>
+                    {uapEvalResult.score}<span style={{ fontSize: "0.95rem", color: "var(--text-subtle)" }}>/100</span>
+                  </div>
+                </div>
+                <div style={{ width: "100%", height: "8px", background: "var(--surface)", borderRadius: "999px", overflow: "hidden", marginBottom: "0.95rem", border: "1px solid var(--border)" }}>
+                  <div style={{ width: `${uapEvalResult.score}%`, height: "100%", background: uapEvalResult.score >= 85 ? "var(--success)" : uapEvalResult.score >= 60 ? "#f59e0b" : "var(--danger)", transition: "width 0.35s ease" }} />
+                </div>
+                <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
+                  {uapEvalResult.results.map((r, idx) => (
+                    <div key={idx} style={{ padding: "0.6rem 0.75rem", borderRadius: "10px", border: "1px solid var(--border)", background: "var(--surface)", display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "0.65rem" }}>
+                      <div style={{ display: "flex", gap: "0.5rem", alignItems: "flex-start" }}>
+                        <span>{r.passed ? "✅" : "❌"}</span>
+                        <div>
+                          <div style={{ fontSize: "0.84rem", fontWeight: 600, color: "var(--text)" }}>{r.label}</div>
+                          {!r.passed && <div style={{ fontSize: "0.78rem", color: "var(--text-muted)", marginTop: "0.2rem" }}>Saran: {r.tip}</div>}
+                        </div>
+                      </div>
+                      <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.75rem", fontWeight: 700, color: r.passed ? "var(--success)" : "var(--text-subtle)", whiteSpace: "nowrap" }}>
+                        +{r.passed ? r.weight : 0}/{r.weight}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+                <div style={{ marginTop: "0.75rem", fontSize: "0.75rem", color: "var(--text-subtle)" }}>
+                  ℹ️ Catatan: Penilaian menggunakan analisis rubrik statis di browser (tanpa eksekusi JVM). Pastikan juga Anda menguji test case di compiler Java lokal/online.
+                </div>
+              </div>
+            )}
+          </div>
         )}
       </div>
     </div>
