@@ -21,7 +21,7 @@ const COURSE_MODULE_COUNT = {
   aok: "11 modul · 240 soal",
   kalkulus: "10 modul · 200 soal",
   pkk: "5 modul · 100 soal",
-  rpl: "7 modul · 140 soal",
+  rpl: "2 modul · 55 soal",
   statprob: "6 modul · 120 soal",
   agama: "4 modul · 80 soal"
 };
@@ -1164,6 +1164,96 @@ export default function Home() {
                     >
                       <span>📖</span>
                       <span>Materi STP</span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* CARD 6: PREDIKSI UAS RPL (50 SOAL) */}
+                <div className="kuis2-card" style={{
+                  background: "linear-gradient(135deg, rgba(245, 158, 11, 0.08) 0%, rgba(24, 20, 14, 0.98) 100%)",
+                  border: "1.5px solid rgba(245, 158, 11, 0.35)",
+                  borderRadius: "var(--radius-xl)",
+                  padding: "1.75rem",
+                  boxShadow: "0 10px 35px rgba(0,0,0,0.3)",
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "space-between"
+                }}>
+                  <div>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1rem" }}>
+                      <span style={{
+                        color: "#fbbf24",
+                        fontFamily: "var(--font-mono)",
+                        fontSize: "0.78rem",
+                        fontWeight: 700,
+                        textTransform: "uppercase",
+                        letterSpacing: "0.06em"
+                      }}>
+                        ⚙️ RPL · PEKAN 9–11 (CIF61101)
+                      </span>
+                      <span style={{ fontSize: "0.78rem", color: "var(--text-subtle)", fontFamily: "var(--font-mono)" }}>
+                        50 Soal Pilihan Ganda
+                      </span>
+                    </div>
+
+                    <h3 style={{ fontSize: "1.65rem", fontWeight: 600, color: "var(--text)", marginBottom: "0.75rem", lineHeight: 1.3 }}>
+                      Prediksi UAS RPL (50 Soal)
+                    </h3>
+
+                    <p style={{ fontSize: "0.9rem", lineHeight: 1.6, color: "var(--text-muted)", marginBottom: "1.5rem" }}>
+                      Mencakup 5 materi slide kuliah: <strong>Implementasi (9a)</strong>, <strong>Konsep Pengujian (9b)</strong>, <strong>Equivalence Partitioning &amp; BVA (10a)</strong>, <strong>Deployment &amp; CI/CD (10b)</strong>, serta <strong>Evolusi &amp; Pemeliharaan (11a)</strong>.
+                    </p>
+                  </div>
+
+                  <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", alignItems: "center" }}>
+                    <button
+                      onClick={() => {
+                        setActiveCourseId("rpl");
+                        setActiveModuleKey("uas_rpl");
+                        setCurrentIndex(0);
+                        setCurrentView("quiz");
+                        saveAppState(userAnswers, "rpl", "uas_rpl", 0, "quiz");
+                      }}
+                      style={{
+                        background: "#d97706",
+                        color: "#ffffff",
+                        border: "none",
+                        padding: "0.75rem 1.4rem",
+                        borderRadius: "var(--radius-md)",
+                        fontSize: "0.88rem",
+                        fontWeight: 700,
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "0.45rem",
+                        cursor: "pointer",
+                        transition: "all 0.2s"
+                      }}
+                    >
+                      <span>🚀</span>
+                      <span>Mulai Simulasi UAS RPL →</span>
+                    </button>
+
+                    <button
+                      onClick={() => {
+                        setActiveCourseId("rpl");
+                        setActiveModuleKey("uas_rpl");
+                        setCurrentIndex(0);
+                        setCurrentView("diktat");
+                        saveAppState(userAnswers, "rpl", "uas_rpl", 0, "diktat");
+                      }}
+                      className="btn-ghost"
+                      style={{
+                        padding: "0.75rem 1.15rem",
+                        borderRadius: "var(--radius-md)",
+                        fontSize: "0.85rem",
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "0.4rem",
+                        cursor: "pointer"
+                      }}
+                    >
+                      <span>📖</span>
+                      <span>Diktat Materi RPL</span>
                     </button>
                   </div>
                 </div>
