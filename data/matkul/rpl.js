@@ -369,7 +369,7 @@ export const BANK_SOAL = {
     {
       "id": "uas_rpl_23",
       "topic": "Pekan 10a · Pedoman Jumlah Equivalence Class (Pressman)",
-      "question": "Sebuah kebutuhan menyatakan: 'Jenis kegiatan dipilih dari: Kuliah, Praktikum, Rapat, Seminar' (`KF-05`), sedangkan kebutuhan lain mensyaratkan 'Persetujuan pembimbing diisi Ya atau Tidak'. Menurut pedoman Pressman, jumlah kelas sah dan kelas tidak sah untuk masing-masing masukan tersebut adalah...",
+      "question": "Sebuah spesifikasi menetapkan dua aturan masukan berikut:\n1) Jenis kegiatan (KF-05) dipilih dari: Kuliah, Praktikum, Rapat, atau Seminar.\n2) Persetujuan pembimbing diisi dengan pilihan Ya atau Tidak.\n\nMenurut pedoman Pressman, jumlah kelas sah dan kelas tidak sah untuk masing-masing masukan tersebut adalah...",
       "options": [
         "Jenis kegiatan: 4 kelas sah, 1 tidak sah; Persetujuan boolean: 2 kelas sah, 2 tidak sah",
         "Jenis kegiatan: 1 kelas sah, 1 kelas tidak sah; Persetujuan boolean: 1 kelas sah, 1 kelas tidak sah",
