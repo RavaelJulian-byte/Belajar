@@ -195,7 +195,7 @@ export const BANK_SOAL = {
     {
       "id": "uas_rpl_10",
       "topic": "Pekan 9a · Pengelolaan Versi, Branch, Merge & Conflict",
-      "question": "Rina mengerjakan fitur notifikasi di cabang `fitur-notifikasi`, sementara Dimas memperbaiki aturan durasi di cabang `perbaikan-durasi`. Ketika keduanya menggabungkan hasil ke cabang utama (`merge`), mereka kebetulan mengubah baris kode yang sama persis. Kondisi ini disebut _____ dan harus diselesaikan dengan cara _____.",
+      "question": "Rina mengerjakan fitur notifikasi di cabang `fitur-notifikasi`, sementara Dimas memperbaiki aturan durasi di cabang `perbaikan-durasi`.\n\nKetika keduanya menggabungkan hasil ke cabang utama (`merge`), mereka kebetulan mengubah baris kode yang sama persis. Kondisi ini disebut _____ dan harus diselesaikan dengan cara _____.",
       "options": [
         "Rollback; sistem Git otomatis menghapus perubahan milik anggota yang commit lebih belakangan",
         "Conflict; harus diperiksa dan diputuskan penyelesaiannya oleh manusia (pengembang)",
@@ -249,7 +249,7 @@ export const BANK_SOAL = {
     {
       "id": "uas_rpl_14",
       "topic": "Pekan 9b · Rantai Kesalahan, Cacat, dan Kegagalan",
-      "question": "Seorang programmer salah mengira batas maksimal peminjaman 4 jam tidak termasuk rentang sah, sehingga ia menulis `jika durasi >= BATAS_MAKS_JAM: kembalikan SALAH`. Akibatnya, saat mahasiswa mengajukan peminjaman tepat 4 jam, sistem menolaknya. Ketiga hal tersebut secara berurutan merupakan...",
+      "question": "Seorang programmer salah mengira batas maksimal peminjaman 4 jam tidak termasuk rentang sah, sehingga ia menulis `jika durasi >= BATAS_MAKS_JAM: kembalikan SALAH`.\n\nAkibatnya, saat mahasiswa mengajukan peminjaman tepat 4 jam, sistem menolaknya. Ketiga hal tersebut secara berurutan merupakan...",
       "code": "fungsi durasiSah(jamMulai, jamSelesai):\n  durasi = jamSelesai - jamMulai\n  jika durasi >= BATAS_MAKS_JAM: kembalikan SALAH\n  ...",
       "options": [
         "Cacat (defect) -> Kegagalan (failure) -> Kesalahan (error)",
@@ -276,7 +276,7 @@ export const BANK_SOAL = {
     {
       "id": "uas_rpl_16",
       "topic": "Pekan 9b · Verifikasi vs Validasi (Boehm)",
-      "question": "Sistem peminjaman ruang berhasil memenuhi seluruh butir kebutuhan yang tertulis dalam dokumen spesifikasi (misal `KF-01` s.d. `KF-06` berjalan sempurna), namun ketika dipakai petugas tata usaha, ternyata petugas butuh mencetak jadwal harian yang belum pernah dituliskan di dokumen kebutuhan. Berdasarkan definisi Boehm, kondisi ini menunjukkan sistem...",
+      "question": "Sistem peminjaman ruang berhasil memenuhi seluruh butir kebutuhan yang tertulis dalam dokumen spesifikasi (misal `KF-01` s.d. `KF-06` berjalan sempurna).\n\nNamun, ketika dipakai petugas tata usaha, ternyata petugas butuh mencetak jadwal harian yang belum pernah dituliskan di dokumen kebutuhan. Berdasarkan definisi Boehm, kondisi ini menunjukkan sistem...",
       "options": [
         "Gagal verifikasi, tetapi lolos validasi",
         "Lolos verifikasi, tetapi gagal validasi",
@@ -541,7 +541,7 @@ export const BANK_SOAL = {
     {
       "id": "uas_rpl_36",
       "topic": "Pekan 10b · Semantic Versioning (MAYOR.MINOR.PATCH)",
-      "question": "Rilis perdana sistem peminjaman ruang diberi nomor `1.0.0`. Tim kemudian merilis perbaikan bug batas durasi 4 jam, disusul perilisan fitur baru cetak jadwal harian, dan akhirnya pembaruan besar pada tampilan serta seluruh alur peminjaman. Urutan penomoran versi (MAYOR.MINOR.PATCH) yang TEPAT untuk ketiga rilis bertahap tersebut adalah...",
+      "question": "Rilis perdana sistem peminjaman ruang diberi nomor `1.0.0`. Tim kemudian merilis:\n1) Perbaikan bug batas durasi 4 jam,\n2) Penambahan fitur baru cetak jadwal harian,\n3) Pembaruan besar pada tampilan serta seluruh alur peminjaman.\n\nUrutan penomoran versi (MAYOR.MINOR.PATCH) yang TEPAT untuk ketiga rilis bertahap tersebut adalah...",
       "code": "1.0.0 (Rilis pertama) -> [Rilis A: fix bug 4 jam] -> [Rilis B: fitur cetak jadwal] -> [Rilis C: ubah tampilan & alur besar]",
       "options": [
         "1.0.1 -> 1.1.0 -> 2.0.0",
@@ -568,7 +568,7 @@ export const BANK_SOAL = {
     {
       "id": "uas_rpl_38",
       "topic": "Pekan 10b · Strategi Gabungan Deployment (Pilot, Paralel, Bertahap)",
-      "question": "Pada lini masa peluncuran sistem peminjaman ruang selama 6 minggu: Minggu 1–2 dijalankan rilis terbatas `1.0.0` di Gedung E sambil buku catatan manual tetap dipakai hingga Minggu 5; Minggu 3 dilakukan perbaikan rilis `1.0.1`; Minggu 4–5 diperluas ke Gedung F dan G; barulah Minggu 6 buku manual dihentikan. Mengapa buku catatan manual dipertahankan hingga Minggu 5?",
+      "question": "Pada lini masa peluncuran sistem peminjaman ruang selama 6 minggu:\n- Minggu 1–2: rilis terbatas `1.0.0` di Gedung E (buku catatan manual tetap dipakai hingga Minggu 5).\n- Minggu 3: perbaikan rilis `1.0.1`.\n- Minggu 4–5: perluasan ke Gedung F dan G.\n- Minggu 6: buku manual dihentikan.\n\nMengapa buku catatan manual dipertahankan hingga Minggu 5?",
       "options": [
         "Karena sistem rilis `1.0.1` hanya dapat memproses transaksi dari Gedung E saja",
         "Sebagai cadangan pengaman (strategi paralel) dan pembanding hasil apabila sistem baru mengalami kendala di lapangan",
@@ -649,7 +649,7 @@ export const BANK_SOAL = {
     {
       "id": "uas_rpl_44",
       "topic": "Pekan 11a · Jenis Pemeliharaan: Korektif vs Adaptif",
-      "question": "Di Bulan 2 setelah rilis, ditemukan bahwa pemohon mendapat notifikasi ganda untuk satu pengajuan sehingga tim memperbaiki logikanya. Lalu di Bulan 5, server kampus dipindahkan ke layanan cloud baru sehingga konfigurasi sistem harus disesuaikan. Kedua kegiatan ini berturut-turut termasuk pemeliharaan...",
+      "question": "Perhatikan dua peristiwa pemeliharaan berikut:\n1) Di Bulan 2 setelah rilis, ditemukan bahwa pemohon mendapat notifikasi ganda untuk satu pengajuan sehingga tim memperbaiki logikanya.\n2) Di Bulan 5, server kampus dipindahkan ke layanan cloud baru sehingga konfigurasi sistem harus disesuaikan.\n\nKedua kegiatan ini berturut-turut termasuk pemeliharaan...",
       "options": [
         "Perfektif dan Preventif",
         "Korektif dan Adaptif",
@@ -662,7 +662,7 @@ export const BANK_SOAL = {
     {
       "id": "uas_rpl_45",
       "topic": "Pekan 11a · Jenis Pemeliharaan: Perfektif vs Preventif",
-      "question": "Fakultas meminta penambahan fitur mengunduh jadwal ke format lembar kerja dan peminjaman proyektor. Di sisi lain, tim pengembang memecah fungsi `cekBentrok` yang terlalu panjang menjadi beberapa fungsi kecil supaya lebih mudah dibaca pada masa mendatang. Secara berurutan, kedua aktivitas tersebut adalah pemeliharaan...",
+      "question": "Perhatikan dua aktivitas pemeliharaan berikut:\n1) Fakultas meminta penambahan fitur mengunduh jadwal ke format lembar kerja dan peminjaman proyektor.\n2) Tim pengembang memecah fungsi `cekBentrok` yang terlalu panjang menjadi beberapa fungsi kecil supaya lebih mudah dibaca pada masa mendatang.\n\nSecara berurutan, kedua aktivitas tersebut adalah pemeliharaan...",
       "options": [
         "Korektif dan Adaptif",
         "Perfektif dan Preventif",
