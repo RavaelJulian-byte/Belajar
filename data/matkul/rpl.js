@@ -155,7 +155,7 @@ export const BANK_SOAL = {
     {
       "id": "uas_rpl_7",
       "topic": "Pekan 9a · Kebutuhan Non-Fungsional terhadap Pilihan Implementasi",
-      "question": "Pada spesifikasi tertulis kebutuhan non-fungsional KNF-01: 'Penyimpanan dapat dipindah ke mesin basis data lain tanpa mengubah logika aturan penjadwalan'. Langkah implementasi yang PALING SESUAI dengan prinsip traceability adalah...",
+      "question": "Pada spesifikasi tertulis kebutuhan non-fungsional KNF-01:\n\n'Penyimpanan dapat dipindah ke mesin basis data lain tanpa mengubah logika aturan penjadwalan.'\n\nLangkah implementasi yang PALING SESUAI dengan prinsip traceability adalah...",
       "options": [
         "Menulis seluruh query SQL secara langsung di dalam fungsi tampilan formulir peminjaman",
         "Menggunakan tipe data teks biasa (file .txt) agar tidak perlu memasang server basis data",
@@ -223,7 +223,7 @@ export const BANK_SOAL = {
     {
       "id": "uas_rpl_12",
       "topic": "Pekan 9b · Dua Tujuan Pengujian (Sommerville)",
-      "question": "Sommerville membedakan dua tujuan utama saat menjalankan program dengan data uji buatan. Menguji 'apa yang terjadi bila jam selesai diinput lebih awal dari jam mulai' termasuk ke dalam tujuan...",
+      "question": "Sommerville membedakan dua tujuan utama saat menjalankan program dengan data uji buatan. Menguji kasus berikut:\n\n'Apa yang terjadi bila jam selesai diinput lebih awal dari jam mulai?'\n\ntermasuk ke dalam tujuan...",
       "options": [
         "Pengujian validasi (validation testing)",
         "Pengujian cacat (defect testing)",
@@ -421,7 +421,7 @@ export const BANK_SOAL = {
     {
       "id": "uas_rpl_27",
       "topic": "Pekan 10a · BVA pada Domain Non-Angka (Tanggal Pengajuan)",
-      "question": "Berdasarkan `KF-06`: 'Pengajuan dapat dibuat antara 14 hari sampai 1 hari sebelum tanggal pemakaian ruang'. Jika `H` adalah hari pemakaian ruang, manakah hasil yang diharapkan (expected output) yang BENAR untuk pasangan nilai uji BVA `[H-15, H-14, H-1, H]`?",
+      "question": "Berdasarkan kebutuhan `KF-06`:\n\n'Pengajuan dapat dibuat antara 14 hari sampai 1 hari sebelum tanggal pemakaian ruang.'\n\nJika `H` adalah hari pemakaian ruang, manakah hasil yang diharapkan (expected output) yang BENAR untuk pasangan nilai uji BVA `[H-15, H-14, H-1, H]`?",
       "options": [
         "H-15 Diterima, H-14 Diterima, H-1 Diterima, H Diterima",
         "H-15 Ditolak, H-14 Diterima, H-1 Diterima, H Ditolak",
@@ -489,7 +489,7 @@ export const BANK_SOAL = {
     {
       "id": "uas_rpl_32",
       "topic": "Pekan 10b · Tiga Lingkungan Kerja & Masalah Host–Target",
-      "question": "Pengembang sering mengeluh: 'Di laptop saya program berjalan lancar, kok saat dipasang di server kampus malah gagal?'. Mengapa lingkungan Pengujian (staging) perlu dibuat semirip mungkin dengan lingkungan Produksi?",
+      "question": "Pengembang sering mengeluh:\n\n'Di laptop saya program berjalan lancar, kok saat dipasang di server kampus malah gagal?'\n\nMengapa lingkungan Pengujian (staging) perlu dibuat semirip mungkin dengan lingkungan Produksi?",
       "options": [
         "Agar pengembang dapat mengubah kode aplikasi langsung di server produksi setiap jam",
         "Untuk mencegah perbedaan versi pustaka, konfigurasi, maupun data antara lingkungan uji dan server produksi tempat sistem dipakai",
@@ -594,7 +594,7 @@ export const BANK_SOAL = {
     {
       "id": "uas_rpl_40",
       "topic": "Pekan 10b · Manajemen Konfigurasi & Penelusuran Log Produksi",
-      "question": "Setelah sistem berjalan di produksi, petugas ruang melapor: 'Sejak tadi pagi email notifikasi pengajuan PJ-0231 tidak masuk ke pemohon!'. Berdasarkan praktik pemantauan dan log (Pekan 10b), langkah pemeriksaan PERTAMA yang paling tepat dilakukan tim teknis adalah...",
+      "question": "Setelah sistem berjalan di produksi, petugas ruang melapor:\n\n'Sejak tadi pagi email notifikasi pengajuan PJ-0231 tidak masuk ke pemohon!'\n\nBerdasarkan praktik pemantauan dan log (Pekan 10b), langkah pemeriksaan PERTAMA yang paling tepat dilakukan tim teknis adalah...",
       "code": "2026-11-03 08:15:02 INFO  Pengajuan PJ-0231 disimpan (Ruang E2.4)\n2026-11-03 08:15:03 ERROR Gagal mengirim notifikasi PJ-0231: server email tidak menjawab\n2026-11-03 08:20:11 INFO  Pengajuan PJ-0232 disimpan (Ruang F3.1)",
       "options": [
         "Langsung menulis ulang seluruh komponen Tampilan dan Penjadwalan dari awal",
