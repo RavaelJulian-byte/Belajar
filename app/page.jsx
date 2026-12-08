@@ -262,14 +262,17 @@ export default function Home() {
 
   // Helper for explanation text parsing
   const parseExplanationSections = (text) => {
-    if (!text) return { konsep: "", analisis: "", kritis: "" };
-    let konsep = "", analisis = "", kritis = "";
+    if (!text) return { kataKunci: "", konsep: "", analisis: "", kritis: "" };
+    let kataKunci = "", konsep = "", analisis = "", kritis = "";
     const lines = text.split("\n");
     let activeSection = "";
 
     lines.forEach(l => {
       const trimmed = l.trim();
-      if (trimmed.includes("Konsep") || trimmed.includes("KONSEP")) {
+      if (trimmed.includes("Kata Kunci") || trimmed.includes("KATA KUNCI")) {
+        activeSection = "kataKunci";
+        kataKunci += trimmed.replace(/^[🔑⚡•-]\s*/, "").replace(/^Kata Kunci\s*(Cepat)?:\s*/i, "") + " ";
+      } else if (trimmed.includes("Konsep") || trimmed.includes("KONSEP")) {
         activeSection = "konsep";
         konsep += trimmed.replace(/^[📌💡•-]\s*/, "").replace(/^Konsep\s*(Dasar|Kilat)?:\s*/i, "") + " ";
       } else if (trimmed.includes("Analisis") || trimmed.includes("Langkah") || trimmed.includes("ANALISIS")) {
@@ -281,14 +284,18 @@ export default function Home() {
       } else if (trimmed.includes("Kesimpulan") || trimmed.includes("Jawaban Akhir")) {
         activeSection = "";
       } else if (trimmed) {
-        if (activeSection === "konsep") konsep += trimmed + "\n";
+        if (activeSection === "kataKunci") kataKunci += trimmed + "\n";
+        else if (activeSection === "konsep") konsep += trimmed + "\n";
         else if (activeSection === "analisis") analisis += trimmed + "\n";
         else if (activeSection === "kritis") kritis += trimmed + "\n";
+      } else if (activeSection === "kataKunci" && kataKunci.trim() && !kataKunci.endsWith("\n\n")) {
+        kataKunci += "\n";
       }
     });
 
     return {
-      konsep: konsep.trim() || text,
+      kataKunci: kataKunci.trim(),
+      konsep: konsep.trim() || (kataKunci ? "" : text),
       analisis: analisis.trim(),
       kritis: kritis.trim()
     };
@@ -2104,6 +2111,16 @@ export default function Home() {
                     </div>
 
                     <div style={{ display: "flex", flexDirection: "column", gap: "1.15rem", borderTop: "1px solid var(--border)", paddingTop: "1.25rem" }}>
+                      {/* Kata Kunci Cepat */}
+                      {parsedExp.kataKunci && (
+                        <div className="exp-row">
+                          <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.75rem", fontWeight: 700, letterSpacing: "0.06em", color: "var(--sora-primary, var(--accent-gold))", textTransform: "uppercase" }}>
+                            🔑 KATA KUNCI CEPAT
+                          </span>
+                          <span style={{ color: "var(--text)", whiteSpace: "pre-line", lineHeight: 1.6, fontWeight: 500 }}>{parsedExp.kataKunci}</span>
+                        </div>
+                      )}
+
                       {/* Konsep Dasar */}
                       {parsedExp.konsep && (
                         <div className="exp-row">
