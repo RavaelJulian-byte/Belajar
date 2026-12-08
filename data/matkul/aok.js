@@ -1147,6 +1147,270 @@ export const BANK_SOAL = {
       "correct": 0,
       "explanation": "📌 Konsep Kilat (Inovasi ISA ARM):\n1. Eksekusi Kondisional Penuh: Setiap instruksi 32-bit ARM memiliki 4-bit Condition Code (EQ, NE, CS, CC, MI, PL, VS, VC, HI, LS, GE, LT, GT, LE, AL). Jika kondisi tidak terpenuhi, instruksi dianggap NOP (No Operation). Ini menghilangkan lompatan branch pendek yang sering mengacaukan pipeline prosesor (branch penalty).\n2. Branch with Link (BL): Saat memanggil prosedur, instruksi BL otomatis menyalin alamat instruksi berikutnya ke Link Register (R14 / LR). Ini jauh lebih cepat daripada prosesor x86 yang harus melakukan operasi push ke stack di memori utama.\n\n🎯 Jawaban Akhir:\nOpsi A."
     }
+  ],
+  "addressing_modes": [
+    {
+      "id": "aok_addr_1",
+      "topic": "Bab 11 · 7 Basic Addressing Modes",
+      "question": "Manakah pasangan Mode Pengalamatan (Addressing Mode) dan rumus Effective Address (EA) / Operand yang TEPAT?",
+      "options": [
+        "Immediate: EA = (A); Direct: Operand = A; Indirect: EA = R",
+        "Immediate: Operand = A; Direct: EA = A; Indirect: EA = (A)",
+        "Register: EA = (R); Register Indirect: EA = R; Displacement: EA = A",
+        "Stack: EA = A + (PC); Direct: EA = top of stack; Indirect: EA = R"
+      ],
+      "correct": 1,
+      "explanation": "📌 Konsep Kilat:\n7 Mode Pengalamatan Dasar:\n• Immediate: Operand = A (tanpa akses memori)\n• Direct: EA = A (1 akses memori)\n• Indirect: EA = (A) (2+ akses memori)\n• Register: EA = R\n• Register Indirect: EA = (R)\n• Displacement: EA = A + (R)\n• Stack: EA = top of stack.\n\n🎯 Jawaban Akhir:\nImmediate: Operand = A; Direct: EA = A; Indirect: EA = (A)."
+    },
+    {
+      "id": "aok_addr_2",
+      "topic": "Bab 11 · Latihan Nilai Akumulator (LOAD)",
+      "question": "Diketahui isi memori:\n• Word 20 berisi 40\n• Word 30 berisi 50\n• Word 40 berisi 60\n• Word 50 berisi 70\n\nBerapakah nilai yang dimuat ke akumulator secara berurutan untuk instruksi: `LOAD IMMEDIATE 20`, `LOAD DIRECT 20`, dan `LOAD INDIRECT 20`?",
+      "options": [
+        "40, 60, 20",
+        "20, 40, 60",
+        "20, 60, 40",
+        "40, 20, 60"
+      ],
+      "correct": 1,
+      "explanation": "📌 Konsep Kilat:\n• LOAD IMMEDIATE 20 -> operand langsung angka 20.\n• LOAD DIRECT 20 -> ambil isi Word 20 = 40.\n• LOAD INDIRECT 20 -> Word 20 berisi alamat 40, lalu ambil isi Word 40 = 60.\n\n🎯 Jawaban Akhir:\n20, 40, 60."
+    },
+    {
+      "id": "aok_addr_3",
+      "topic": "Bab 11 · Immediate Addressing",
+      "question": "Keuntungan utama dan kerugian utama dari mode Immediate Addressing adalah...",
+      "options": [
+        "Keuntungan: ruang alamat sangat luas 2^n; Kerugian: memerlukan 2 referensi memori",
+        "Keuntungan: tidak ada referensi memori ekstra selain fetch instruksi sehingga cepat; Kerugian: ukuran operand dibatasi oleh ukuran address field",
+        "Keuntungan: mendukung relokasi program otomatis; Kerugian: membutuhkan register pointer khusus",
+        "Keuntungan: instruksi berukuran variabel; Kerugian: selalu membutuhkan akses stack"
+      ],
+      "correct": 1,
+      "explanation": "📌 Konsep Kilat:\nPada Immediate Addressing, nilai operand langsung berada di dalam address field instruksi (umumnya dalam two's complement). Proses sangat cepat karena tidak perlu referensi memori tambahan, tetapi besar nilainya dibatasi oleh lebar bit address field.\n\n🎯 Jawaban Akhir:\nKeuntungan: tidak ada referensi memori ekstra selain fetch instruksi sehingga cepat; Kerugian: ukuran operand dibatasi oleh ukuran address field."
+    },
+    {
+      "id": "aok_addr_4",
+      "topic": "Bab 11 · Direct vs Indirect Addressing",
+      "question": "Mengapa Indirect Addressing (`EA = (A)`) mampu mereferensikan ruang alamat memori yang jauh lebih besar (`2^n`) dibanding Direct Addressing (`EA = A`), dan apa konsekuensi kinerjanya?",
+      "options": [
+        "Karena operand disimpan langsung di opcode sehingga eksekusi menjadi 2x lebih cepat",
+        "Karena field alamat A menunjuk ke word memori (panjang n bit) yang menyimpan alamat operand sebenarnya, namun konsekuensinya membutuhkan 2 referensi memori dalam satu fetch sehingga lebih lambat",
+        "Karena alamat efektif dihitung dengan menjumlahkan isi Program Counter sehingga tidak perlu akses memori",
+        "Karena hanya menggunakan register internal CPU tanpa menyentuh RAM"
+      ],
+      "correct": 1,
+      "explanation": "📌 Konsep Kilat:\nDirect Addressing dibatasi panjang field alamat instruksi. Indirect Addressing menunjuk ke word memori penuh (lebar n bit -> ruang alamat 2^n) sebagai pointer ke operand, tetapi harus mengakses memori dua kali (ambil pointer, lalu ambil operand).\n\n🎯 Jawaban Akhir:\nKarena field alamat A menunjuk ke word memori (panjang n bit) yang menyimpan alamat operand sebenarnya, namun konsekuensinya membutuhkan 2 referensi memori dalam satu fetch sehingga lebih lambat."
+    },
+    {
+      "id": "aok_addr_5",
+      "topic": "Bab 11 · Register vs Register Indirect Addressing",
+      "question": "Perbedaan utama antara Register Addressing (`EA = R`) dan Register Indirect Addressing (`EA = (R)`) terletak pada...",
+      "options": [
+        "Register Addressing tidak memerlukan akses memori karena operand ada di register, sedangkan Register Indirect menggunakan isi register sebagai alamat memori (1 referensi memori)",
+        "Register Addressing memakai 2 referensi memori, sedangkan Register Indirect memakai 0 referensi memori",
+        "Register Indirect hanya bisa dipakai untuk konstanta immediate",
+        "Register Addressing memiliki ruang alamat 2^n yang lebih luas daripada Register Indirect"
+      ],
+      "correct": 0,
+      "explanation": "📌 Konsep Kilat:\n• Register Addressing: field alamat menunjuk langsung ke register (3–4 bit untuk 8–16 register), 0 akses memori, sangat cepat.\n• Register Indirect: isi register berisi alamat memori tempat operand berada, sehingga butuh 1 referensi memori (lebih cepat dari Indirect biasa yang butuh 2).\n\n🎯 Jawaban Akhir:\nRegister Addressing tidak memerlukan akses memori karena operand ada di register, sedangkan Register Indirect menggunakan isi register sebagai alamat memori (1 referensi memori)."
+    },
+    {
+      "id": "aok_addr_6",
+      "topic": "Bab 11 · Displacement Addressing (Relative, Base-Register, Indexed)",
+      "question": "Pada Displacement Addressing (`EA = A + (R)`), terdapat tiga variasi utama. Variasi manakah yang menggunakan Program Counter (`PC`) sebagai register implisit dan variasi mana yang digunakan untuk relokasi program di memori?",
+      "options": [
+        "Indexed memakai PC; Stack memakai Base-Register",
+        "Relative Addressing memakai PC (`EA = A + (PC)`); Base-Register Addressing digunakan untuk relokasi segmen program di memori",
+        "Base-Register memakai PC; Relative Addressing digunakan khusus untuk iterasi array",
+        "Direct memakai PC; Indirect memakai Base-Register"
+      ],
+      "correct": 1,
+      "explanation": "📌 Konsep Kilat:\nTiga model Displacement (`EA = A + (R)`):\n1. Relative Addressing: `R = PC` (`EA = A + (PC)`), memanfaatkan lokalitas memori.\n2. Base-Register Addressing: untuk relokasi program/segmen di memori multiprogramming tanpa mengubah instruksi.\n3. Indexed Addressing: `A` = alamat dasar array, `R` = indeks/displacement, cocok untuk program iteratif.\n\n🎯 Jawaban Akhir:\nRelative Addressing memakai PC (`EA = A + (PC)`); Base-Register Addressing digunakan untuk relokasi segmen program di memori."
+    },
+    {
+      "id": "aok_addr_7",
+      "topic": "Bab 11 · Postindex vs Preindex",
+      "question": "Dalam kombinasi Indexed Addressing dan Indirect Addressing, perbedaan rumus antara **Postindex** dan **Preindex** adalah...",
+      "options": [
+        "Postindex: `EA = (A + (R))`; Preindex: `EA = (A) + (R)`",
+        "Postindex: `EA = (A) + (R)`; Preindex: `EA = (A + (R))`",
+        "Postindex: `EA = A + R`; Preindex: `EA = (R)`",
+        "Postindex: `EA = (PC) + A`; Preindex: `EA = A`"
+      ],
+      "correct": 1,
+      "explanation": "📌 Konsep Kilat:\n• Postindex (`EA = (A) + (R)`): melakukan pengindeksan SETELAH indirection (ambil alamat dari memori A dulu, baru tambahkan isi R).\n• Preindex (`EA = (A + (R))`): melakukan pengindeksan SEBELUM indirection (jumlahkan A + isi R dulu, lalu hasilnya dianggap alamat pointer di memori).\n\n🎯 Jawaban Akhir:\nPostindex: `EA = (A) + (R)`; Preindex: `EA = (A + (R))`."
+    },
+    {
+      "id": "aok_addr_8",
+      "topic": "Bab 11 · Stack Addressing",
+      "question": "Pernyataan yang PALING TEPAT mengenai Stack Addressing adalah...",
+      "options": [
+        "Instruksi wajib mencantumkan dua field alamat 32-bit secara eksplisit",
+        "Merupakan bentuk implied addressing (tanpa referensi alamat eksplisit) yang beroperasi pada puncak stack (LIFO), menghasilkan ukuran instruksi kecil namun pemakaiannya terbatas",
+        "Selalu membutuhkan 3 akses memori utama untuk setiap operasi ADD",
+        "Menggunakan register index untuk merelokasi segmen program"
+      ],
+      "correct": 1,
+      "explanation": "📌 Konsep Kilat:\nStack Addressing bekerja secara implisit pada Top of Stack (Last In First Out). Dua elemen teratas biasanya berada di register CPU sehingga cepat dan ukuran instruksinya sangat kecil, namun fleksibilitas pemakaiannya terbatas.\n\n🎯 Jawaban Akhir:\nMerupakan bentuk implied addressing (tanpa referensi alamat eksplisit) yang beroperasi pada puncak stack (LIFO), menghasilkan ukuran instruksi kecil namun pemakaiannya terbatas."
+    },
+    {
+      "id": "aok_addr_9",
+      "topic": "Bab 11 · Pengalamatan Pentium & PowerPC",
+      "question": "Pada arsitektur **Pentium (x86)** tersedia 12 mode pengalamatan dengan pemetaan segmen ke alamat linear, sedangkan pada arsitektur **PowerPC** (load/store) mode Indirect dan Indirect Indexed masing-masing dirumuskan sebagai...",
+      "options": [
+        "Indirect: `EA = (BR) + D`; Indirect Indexed: `EA = (BR) + (IR)`",
+        "Indirect: `EA = (PC) + 1`; Indirect Indexed: `EA = A`",
+        "Indirect: `EA = R`; Indirect Indexed: `EA = top of stack`",
+        "Indirect: `EA = (A)`; Indirect Indexed: `EA = (A + (R))`"
+      ],
+      "correct": 0,
+      "explanation": "📌 Konsep Kilat:\nPada PowerPC (load/store architecture):\n• Indirect: `EA = (BR) + D` (Base Register + 16-bit displacement).\n• Indirect Indexed: `EA = (BR) + (IR)` (Base Register + Index Register).\n\n🎯 Jawaban Akhir:\nIndirect: `EA = (BR) + D`; Indirect Indexed: `EA = (BR) + (IR)`."
+    },
+    {
+      "id": "aok_addr_10",
+      "topic": "Bab 11 · Instruction Format & Alokasi Bit",
+      "question": "Dalam merancang Instruction Format (layout bit opcode dan operand), panjang instruksi umumnya merupakan kelipatan 8-bit dan sejalan dengan ukuran *word*. Empat faktor utama yang saling memengaruhi dalam alokasi bit-bit pengalamatan adalah...",
+      "options": [
+        "Jumlah mode pengalamatan & operand, jumlah set register, pemisahan register vs memori, serta jangkauan alamat",
+        "Kecepatan kipas CPU, kapasitas harddisk, resolusi monitor, dan jenis kabel bus",
+        "Jumlah pengguna OS, ukuran cache L3, protokol HTTP, dan jumlah port USB",
+        "Panjang nama variabel HLL, jumlah komentar kode, dan versi compiler"
+      ],
+      "correct": 0,
+      "explanation": "📌 Konsep Kilat:\nAlokasi bit pengalamatan melibatkan trade-off antara kelengkapan instruksi dan penghematan ruang: (1) Jumlah mode pengalamatan & operand, (2) Jumlah set register, (3) Register dan Memori, dan (4) Jangkauan Alamat.\n\n🎯 Jawaban Akhir:\nJumlah mode pengalamatan & operand, jumlah set register, pemisahan register vs memori, serta jangkauan alamat."
+    }
+  ],
+  "risc_cisc": [
+    {
+      "id": "aok_risc_1",
+      "topic": "Bab 15 · Karakteristik RISC vs CISC",
+      "question": "Manakah kombinasi karakteristik yang paling tepat membedakan arsitektur **RISC** murni (seperti SPARC / MIPS) dari **CISC** (seperti VAX / Intel 80486)?",
+      "options": [
+        "RISC: panjang instruksi variabel (1–57 byte), banyak mode pengalamatan, memakai control memory microprogram",
+        "RISC: panjang instruksi tetap (umumnya 4 byte), mode pengalamatan sederhana, operasi register-to-register (hanya LOAD/STORE yang akses memori), dan kontrol hardwired tanpa control memory",
+        "CISC: hanya memiliki 1 mode pengalamatan dan melarang operasi aritmetika langsung ke memori",
+        "CISC: tidak pernah memiliki instruksi lebih dari 50 buah"
+      ],
+      "correct": 1,
+      "explanation": "📌 Konsep Kilat:\nTabel 15.1 & ciri-ciri RISC:\n• RISC: instruksi tunggal ukuran tetap (4 byte), mode pengalamatan sedikit (<5), hanya LOAD/STORE yang mengakses memori, kontrol hardwired.\n• CISC: instruksi banyak & kompleks, ukuran variabel (misal 2–57 byte pada VAX), banyak mode pengalamatan, memakai control memory (mikroprogram).\n\n🎯 Jawaban Akhir:\nRISC: panjang instruksi tetap (umumnya 4 byte), mode pengalamatan sederhana, operasi register-to-register (hanya LOAD/STORE yang akses memori), dan kontrol hardwired tanpa control memory."
+    },
+    {
+      "id": "aok_risc_2",
+      "topic": "Bab 15 · Pendekatan MULT (CISC) vs LOAD-PROD-STORE (RISC)",
+      "question": "Pada CISC, perkalian dua lokasi memori cukup ditulis `MULT 2:3, 5:2`, sedangkan pada RISC dipecah menjadi 4 instruksi (`LOAD`, `LOAD`, `PROD`, `STORE`). Mengapa pendekatan RISC tetap mampu menyamai atau mengungguli kecepatan eksekusi?",
+      "options": [
+        "Karena tiap instruksi RISC sederhana dan selesai dalam 1 siklus detak sehingga sangat ideal untuk pipelining, serta operan tetap dipertahankan di register tanpa terhapus otomatis",
+        "Karena RISC tidak perlu menerjemahkan instruksi HLL melalui compiler",
+        "Karena RISC langsung mengeksekusi perkalian di dalam RAM tanpa melewati ALU",
+        "Karena RISC memiliki ukuran program biner yang selalu jauh lebih kecil daripada CISC"
+      ],
+      "correct": 0,
+      "explanation": "📌 Konsep Kilat:\nMeski baris instruksi RISC lebih banyak, tiap instruksi berdurasi seragam 1 siklus detak sehingga memungkinkan pipelining efisien. Selain itu, operan tetap tersimpan di register setelah operasi sehingga mengurangi akses memori berulang.\n\n🎯 Jawaban Akhir:\nKarena tiap instruksi RISC sederhana dan selesai dalam 1 siklus detak sehingga sangat ideal untuk pipelining, serta operan tetap dipertahankan di register tanpa terhapus otomatis."
+    },
+    {
+      "id": "aok_risc_3",
+      "topic": "Bab 15 · Studi Perilaku HLL (Tabel 15.2 & 15.3)",
+      "question": "Berdasarkan penelitian empiris Patterson dkk. terhadap program HLL (Pascal dan C), pernyataan manakah yang BENAR mengenai frekuensi operasi dan jenis operand?",
+      "options": [
+        "Statement GOTO mendominasi lebih dari 50% eksekusi dinamis program",
+        "Operasi `ASSIGN` paling menonjol secara kemunculan dinamis (~38–45%), `CALL` & `LOOP` paling berat di referensi memori/mesin, dan rata-rata 55% operand adalah **variabel skalar** (>80% bersifat lokal)",
+        "Array/Structure merupakan lebih dari 80% dari seluruh referensi operand",
+        "Lebih dari 50% pemanggilan prosedur melewatkan lebih dari 12 argumen"
+      ],
+      "correct": 1,
+      "explanation": "📌 Konsep Kilat:\n• Tabel 15.2: `ASSIGN` tertinggi pada dynamic occurrence (45% Pascal, 38% C), sedangkan `CALL` & `LOOP` dominan pada machine-instruction & memory-reference weighted.\n• Tabel 15.3: Scalar Variable = 55% (rata-rata), Array/Structure = 25%, Integer Constant = 20%.\n• Tabel 15.4: >98% prosedur memakai <6 argumen.\n\n🎯 Jawaban Akhir:\nOperasi `ASSIGN` paling menonjol secara kemunculan dinamis (~38–45%), `CALL` & `LOOP` paling berat di referensi memori/mesin, dan rata-rata 55% operand adalah **variabel skalar** (>80% bersifat lokal)."
+    },
+    {
+      "id": "aok_risc_4",
+      "topic": "Bab 15 · Overlapping Register Windows",
+      "question": "Pada teknik **Overlapping Register Windows** (seperti di SPARC), setiap jendela dibagi menjadi tiga area: *Parameter*, *Local*, dan *Temporary*. Bagaimana mekanisme pelewatan parameter saat Prosedur A (`Level J`) memanggil Prosedur B (`Level J+1`)?",
+      "options": [
+        "Seluruh register lokal disalin ke harddisk terlebih dahulu sebelum prosedur B berjalan",
+        "Register *Temporary* milik Level J secara fisik bertumpang tindih (overlap) dengan register *Parameter* milik Level J+1, sehingga parameter dilewatkan tanpa perpindahan data aktual",
+        "Parameter selalu dikirim lewat stack di memori utama menggunakan DMA",
+        "Prosedur B menimpa register global agar bisa membaca variabel lokal A"
+      ],
+      "correct": 1,
+      "explanation": "📌 Konsep Kilat:\nOverlapping Register Windows membuat area *Temporary* pada pemanggil (`Level J`) secara fisik identik dengan area *Parameter* pada yang dipanggil (`Level J+1`). Hasilnya, pelewatan argumen saat Call/Return terjadi seketika tanpa menyalin data ke memori.\n\n🎯 Jawaban Akhir:\nRegister *Temporary* milik Level J secara fisik bertumpang tindih (overlap) dengan register *Parameter* milik Level J+1, sehingga parameter dilewatkan tanpa perpindahan data aktual."
+    },
+    {
+      "id": "aok_risc_5",
+      "topic": "Bab 15 · Circular Buffer Register Windows (N - 1)",
+      "question": "Sebuah prosesor RISC menggunakan organisasi buffer sirkuler Register Windows dengan total `N = 8` jendela (seperti SPARC). Berapakah jumlah maksimal aktivasi prosedur bersarang (*nested calls*) yang dapat ditampung secara bersamaan di dalam register sebelum terjadi interrupt overflow (`CWP == SWP`)?",
+      "options": [
+        "8 aktivasi prosedur",
+        "7 aktivasi prosedur (`N - 1`)",
+        "4 aktivasi prosedur (`N / 2`)",
+        "16 aktivasi prosedur (`2 × N`)"
+      ],
+      "correct": 1,
+      "explanation": "📌 Konsep Kilat:\nPada buffer sirkuler `N` jendela, satu jendela bertindak sebagai pembatas antara `CWP` (Current Window Pointer) dan `SWP` (Saved Window Pointer) agar register temporary tidak menimpa register parameter jendela paling awal. Jadi kapasitasnya tepat `N - 1` aktivasi prosedur (`8 - 1 = 7`).\n\n🎯 Jawaban Akhir:\n7 aktivasi prosedur (`N - 1`)."
+    },
+    {
+      "id": "aok_risc_6",
+      "topic": "Bab 15 · Large Register File vs Cache (Tabel 15.5)",
+      "question": "Manakah perbandingan yang TEPAT antara **Large Register File** (berbasis window) dan **Cache** menurut Tabel 15.5?",
+      "options": [
+        "Large Register File menyimpan seluruh skalar lokal dan save/restore-nya bergantung pada kedalaman bersarang prosedur, sedangkan Cache menyimpan skalar lokal yang baru dipakai dalam bentuk blok memori dan bergantung pada algoritma penggantian cache",
+        "Large Register File memakai pengalamatan memori penuh, sedangkan Cache memakai pengalamatan register",
+        "Cache dapat mengakses banyak operand dalam 1 siklus, sedangkan Large Register File hanya 1 operand per siklus",
+        "Large Register File selalu lebih hemat ruang karena tidak pernah ada ruang jendela yang kosong"
+      ],
+      "correct": 0,
+      "explanation": "📌 Konsep Kilat:\nTabel 15.5:\n• Large Register File: semua skalar lokal, variabel individual, save/restore berdasar nesting depth, register addressing, multiple operands/cycle.\n• Cache: recently-used scalars, blocks of memory, save/restore berdasar cache replacement algorithm, memory addressing, 1 operand/cycle.\n\n🎯 Jawaban Akhir:\nLarge Register File menyimpan seluruh skalar lokal dan save/restore-nya bergantung pada kedalaman bersarang prosedur, sedangkan Cache menyimpan skalar lokal yang baru dipakai dalam bentuk blok memori dan bergantung pada algoritma penggantian cache."
+    },
+    {
+      "id": "aok_risc_7",
+      "topic": "Bab 15 · Optimasi Register Berbasis Kompiler (Graph Coloring)",
+      "question": "Jika prosesor RISC hanya memiliki sedikit register fisik (misal 16–32 buah), kompiler menggunakan teknik **Graph Coloring** untuk mengalokasikan register simbolik ke register fisik. Apa arti dua simpul yang dihubungkan oleh sebuah sisi (*edge*) pada *register interference graph*, dan apa yang dilakukan jika warna tidak cukup?",
+      "options": [
+        "Kedua register simbolik tersebut memiliki nilai konstanta yang sama; keduanya digabung ke 1 register",
+        "Kedua register simbolik tersebut aktif ('hidup') pada waktu bersamaan sehingga tidak boleh memakai register fisik yang sama; simpul yang tak terwarnai ditempatkan di memori lewat operasi `load`/`store`",
+        "Kedua register tersebut berada di prosedur berbeda yang tidak saling memanggil",
+        "Simpul yang tak terwarnai akan dihapus oleh linker dari program"
+      ],
+      "correct": 1,
+      "explanation": "📌 Konsep Kilat:\nPada Graph Coloring:\n• Simpul = register simbolik. Sisi = kedua register hidup bersamaan (interferensi) sehingga wajib berbeda warna (register fisik).\n• Jika jumlah warna (`n` register fisik) tidak cukup, simpul yang tak kebagian warna di-spill ke memori utama menggunakan `load` dan `store`.\n\n🎯 Jawaban Akhir:\nKedua register simbolik tersebut aktif ('hidup') pada waktu bersamaan sehingga tidak boleh memakai register fisik yang sama; simpul yang tak terwarnai ditempatkan di memori lewat operasi `load`/`store`."
+    },
+    {
+      "id": "aok_risc_8",
+      "topic": "Bab 15 · Traffic Memori Register-to-Register vs Memory-to-Memory",
+      "question": "Dalam eksperimen Figure 15.5 untuk mengeksekusi 3 operasi (`A <- B + C; B <- A + C; D <- D - B`), pendekatan **Memory-to-Memory** menghasilkan total lalu lintas memori `M = 456` byte (`I=168, D=288`), sedangkan pendekatan **Register-to-Register** hanya menghasilkan...",
+      "options": [
+        "`M = 60` byte (`I = 60, D = 0`)",
+        "`M = 200` byte (`I = 104, D = 96`)",
+        "`M = 152` byte (`I = 56, D = 96`)",
+        "`M = 512` byte (`I = 256, D = 256`)"
+      ],
+      "correct": 0,
+      "explanation": "📌 Konsep Kilat:\nSesuai Figure 15.5(b): ketika operan sudah berada di register (`RA, RB, RC, RD`), 3 instruksi Register-to-Register (`Add RA,RB,RC`, `Add RB,RA,RC`, `Sub RD,RD,RB`) hanya memakan `I = 60` byte instruksi dan `D = 0` byte akses data memori, sehingga total memory traffic `M = 60` byte (jauh lebih hemat dari `456` byte).\n\n🎯 Jawaban Akhir:\n`M = 60` byte (`I = 60, D = 0`)."
+    },
+    {
+      "id": "aok_risc_9",
+      "topic": "Bab 15 · Optimasi Pipelining RISC (Delayed Branch & Loop Unrolling)",
+      "question": "Pada teknik **Delayed Branch** (Tabel 15.8), instruksi `101 ADD 1, rA` dan `102 JUMP 105` ditukar urutannya menjadi `101 JUMP 105` lalu `102 ADD 1, rA`. Mengapa pertukaran ini meningkatkan efisiensi pipeline tanpa merusak logika program?",
+      "options": [
+        "Karena `ADD 1, rA` mengisi *delay slot* tepat setelah `JUMP` (menggantikan `NOOP` yang sia-sia) dan dieksekusi sebelum `JUMP` sempat mengubah Program Counter ke alamat 105",
+        "Karena `JUMP 105` otomatis membatalkan eksekusi `ADD 1, rA`",
+        "Karena `ADD 1, rA` dieksekusi setelah instruksi pada alamat 105 selesai",
+        "Karena teknik ini hanya menyisipkan `NOOP` sebanyak 4 kali"
+      ],
+      "correct": 0,
+      "explanation": "📌 Konsep Kilat:\nDelayed Branch memanfaatkan fakta bahwa instruksi tepat setelah cabang (delay slot) tetap diambil & dieksekusi sebelum PC berubah ke target lompatan. Dengan memindahkan instruksi independen `ADD 1, rA` ke delay slot, CPU tidak membuang 1 siklus untuk `NOOP`.\n\n🎯 Jawaban Akhir:\nKarena `ADD 1, rA` mengisi *delay slot* tepat setelah `JUMP` (menggantikan `NOOP` yang sia-sia) dan dieksekusi sebelum `JUMP` sempat mengubah Program Counter ke alamat 105."
+    },
+    {
+      "id": "aok_risc_10",
+      "topic": "Bab 15 · MIPS R4000, SPARC & Kontroversi RISC vs CISC",
+      "question": "Pernyataan manakah yang PALING TEPAT mengenai prosesor **MIPS R4000**, **SPARC**, dan perkembangan kontroversi RISC vs CISC modern?",
+      "options": [
+        "MIPS R4000 memakai 3 format instruksi (I-type, J-type, R-type) 64-bit dan superpipeline; SPARC memakai 8 register window melingkar (`CWP`/`WIM`); dan prosesor komersial modern (seperti PowerPC & Pentium) kini memadukan fitur RISC dan CISC",
+        "SPARC hanya memiliki 1 register dan tidak mendukung call/return",
+        "MIPS R4000 adalah prosesor CISC murni dengan panjang instruksi 1–57 byte",
+        "Kontroversi RISC vs CISC sudah terbukti mutlak bahwa CISC tidak pernah memakai teknik pipelining atau cache"
+      ],
+      "correct": 0,
+      "explanation": "📌 Konsep Kilat:\n• MIPS R4000: 64-bit, 32 register, 3 format instruksi (I-type, J-type, R-type), superpipeline 8 tahap.\n• SPARC: arsitektur Sun Microsystems berdasar Berkeley RISC, 8 circular register windows (`CWP` & `WIM`), menyintesis mode pengalamatan lain via `R0 + S2` / `RS1 + S2`.\n• Modern: batas RISC dan CISC makin kabur karena saling mengadopsi keunggulan (misal Pentium memakai core micro-ops ala RISC, PowerPC mengambil fitur CISC).\n\n🎯 Jawaban Akhir:\nMIPS R4000 memakai 3 format instruksi (I-type, J-type, R-type) 64-bit dan superpipeline; SPARC memakai 8 register window melingkar (`CWP`/`WIM`); dan prosesor komersial modern (seperti PowerPC & Pentium) kini memadukan fitur RISC dan CISC."
+    }
   ]
 
 };
@@ -1162,7 +1426,9 @@ export const MODULE_NAMES = {
   "memori_eksternal_ilp": "7. Disk Magnetik, RAID 0-6 & Superscalar ILP",
   "sistem_io": "8. Sistem Input/Output (I/O), Interupsi & DMA",
   "dukungan_os": "9. Dukungan Sistem Operasi, Scheduling & Memori Virtual",
-  "set_instruksi_isa": "10. Instruction Set Architecture: Format, Operasi & Endian"
+  "set_instruksi_isa": "10. Instruction Set Architecture: Format, Operasi & Endian",
+  "addressing_modes": "11. Addressing Modes & Instruction Formats",
+  "risc_cisc": "12. RISC vs CISC, Register Windows & Pipelining"
 };
 
 export const DIKTAT = [
@@ -1279,6 +1545,24 @@ export const DIKTAT = [
       "Konsep Endianness: Big-Endian (Most Significant Byte / MSB disimpan di alamat memori paling rendah) vs Little-Endian (Least Significant Byte / LSB disimpan di alamat memori paling rendah, seperti arsitektur Intel x86). Arsitektur ARM bersifat Bi-Endian yang dapat diubah secara dinamis melalui status E-bit dengan instruksi SETEND.",
       "Ekstensi SIMD & Aritmatika Saturasi: Intel MMX memperkenalkan tipe data packed (packed byte, packed word, packed doubleword) dalam register 64/128-bit untuk memproses banyak piksel secara paralel. Aritmatika Saturasi mengunci nilai pada batas maksimum (FFh) atau minimum (00h) saat terjadi overflow/underflow untuk mencegah artefak warna terbalik (wraparound).",
       "Karakteristik Unik ISA ARM: Predikasi Eksekusi Kondisional (hampir semua instruksi memuat 4-bit condition field: EQ, NE, CS, MI, VS, HI, GE, LT, dll., menghilangkan branch penalty pendek), serta instruksi Branch with Link (BL) yang menyimpan return address langsung di Link Register (R14 / LR) tanpa overhead akses stack memori."
+    ]
+  },
+  {
+    "title": "Modul 11: Addressing Modes & Instruction Formats (Bab 11)",
+    "points": [
+      "7 Mode Pengalamatan Dasar: Immediate (Operand = A, cepat tanpa akses memori, ukuran dibatasi field), Direct (EA = A, 1 akses memori), Indirect (EA = (A), 2+ akses memori, ruang alamat 2^n), Register (EA = R, 0 akses memori, jumlah register terbatas), Register Indirect (EA = (R), 1 akses memori, ruang 2^n), Displacement (EA = A + (R)), dan Stack (EA = top of stack, implied addressing LIFO).",
+      "3 Variasi Displacement Addressing: Relative Addressing (R = PC, EA = A + (PC)), Base-Register Addressing (untuk relokasi segmen program di memori multiprogramming), dan Indexed Addressing (EA = A + R untuk iterasi array; kombinasi Postindex EA = (A) + (R) vs Preindex EA = (A + (R))).",
+      "Pengalamatan Arsitektur Nyata: Pentium x86 (12 mode pengalamatan dengan segment selector & descriptor menuju linear address) dan PowerPC (load/store: Indirect EA = (BR) + D dan Indirect Indexed EA = (BR) + (IR)).",
+      "Instruction Format: Panjang instruksi kelipatan 8-bit / word. Alokasi bit mempertimbangkan trade-off: jumlah mode pengalamatan & operand, jumlah set register, register vs memori, dan jangkauan alamat (contoh PDP-8, PDP-10, PDP-11, VAX, Pentium, PowerPC)."
+    ]
+  },
+  {
+    "title": "Modul 12: RISC vs CISC, Register Windows & Pipelining (Bab 15 / 13)",
+    "points": [
+      "Perbandingan RISC vs CISC: RISC memiliki set instruksi sederhana, panjang tetap (umumnya 4 byte), mode pengalamatan sedikit (<5), hanya LOAD/STORE yang mengakses memori (register-to-register), dan kontrol hardwired. CISC memiliki banyak instruksi kompleks, panjang variabel, dan memakai control memory mikroprogram.",
+      "Hasil Studi HLL (Tabel 15.2–15.4): Operasi ASSIGN paling dominan secara dinamis (38–45%), CALL & LOOP paling berat di referensi memori, 55% operand adalah variabel skalar (>80% lokal), dan >98% prosedur memakai <6 argumen.",
+      "Overlapping Register Windows & Circular Buffer: Area Temporary pemanggil bertumpang tindih fisik dengan Parameter yang dipanggil untuk pelewatan argumen tanpa salin memori. Buffer sirkuler N jendela menampung maksimal N - 1 aktivasi prosedur sebelum overflow (CWP == SWP). Variabel global ditangani via compiler atau set register global.",
+      "Optimasi Register & Pipelining RISC: Graph Coloring memetakan register simbolik ke fisik (interferensi = aktif bersamaan; spill ke memori via load/store). Delayed Branch mengisi delay slot setelah JUMP dengan instruksi independen (gantikan NOOP). Contoh prosesor: MIPS R4000 (I/J/R-type, superpipeline) dan SPARC (8 window, CWP/WIM). Modern: RISC & CISC saling mengadopsi fitur."
     ]
   }
 ];

@@ -18,7 +18,7 @@ const COURSE_CODE_MAP = {
 
 const COURSE_MODULE_COUNT = {
   pemdas: "11 modul · 191 soal",
-  aok: "11 modul · 240 soal",
+  aok: "13 modul · 99 soal",
   kalkulus: "10 modul · 200 soal",
   pkk: "5 modul · 100 soal",
   rpl: "2 modul · 55 soal",

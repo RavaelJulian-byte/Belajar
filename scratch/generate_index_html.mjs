@@ -1084,7 +1084,7 @@ const htmlTemplate = `<!DOCTYPE html>
     };
     const COURSE_MODULES = {
       pemdas: "8 modul · 160 soal",
-      aok: "6 modul · 120 soal",
+      aok: "13 modul · 99 soal",
       kalkulus: "10 modul · 200 soal",
       pkk: "5 modul · 100 soal",
       rpl: "2 modul · 55 soal",
