@@ -18,7 +18,7 @@ const COURSE_CODE_MAP = {
 
 const COURSE_MODULE_COUNT = {
   pemdas: "11 modul · 191 soal",
-  aok: "13 modul · 99 soal",
+  aok: "14 modul · 149 soal",
   kalkulus: "10 modul · 200 soal",
   pkk: "5 modul · 100 soal",
   rpl: "2 modul · 55 soal",
@@ -1254,6 +1254,96 @@ export default function Home() {
                     >
                       <span>📖</span>
                       <span>Diktat Materi RPL</span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* CARD 7: PREDIKSI UAS AOK (50 SOAL) */}
+                <div className="kuis2-card" style={{
+                  background: "linear-gradient(135deg, rgba(59, 130, 246, 0.08) 0%, rgba(16, 20, 30, 0.98) 100%)",
+                  border: "1.5px solid rgba(59, 130, 246, 0.35)",
+                  borderRadius: "var(--radius-xl)",
+                  padding: "1.75rem",
+                  boxShadow: "0 10px 35px rgba(0,0,0,0.3)",
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "space-between"
+                }}>
+                  <div>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1rem" }}>
+                      <span style={{
+                        color: "#60a5fa",
+                        fontFamily: "var(--font-mono)",
+                        fontSize: "0.78rem",
+                        fontWeight: 700,
+                        textTransform: "uppercase",
+                        letterSpacing: "0.06em"
+                      }}>
+                        🖥️ AOK · SEMUA BAB (1–14)
+                      </span>
+                      <span style={{ fontSize: "0.78rem", color: "var(--text-subtle)", fontFamily: "var(--font-mono)" }}>
+                        50 Soal Pilihan Ganda
+                      </span>
+                    </div>
+
+                    <h3 style={{ fontSize: "1.65rem", fontWeight: 600, color: "var(--text)", marginBottom: "0.75rem", lineHeight: 1.3 }}>
+                      Prediksi UAS AOK (50 Soal)
+                    </h3>
+
+                    <p style={{ fontSize: "0.9rem", lineHeight: 1.6, color: "var(--text-muted)", marginBottom: "1.5rem" }}>
+                      Mencakup seluruh bab: <strong>Addressing Modes</strong>, <strong>RISC vs CISC</strong>, <strong>Superscalar</strong>, <strong>ISA &amp; Endianness</strong>, <strong>DMA &amp; OS</strong>, <strong>Cache &amp; Hamming</strong>, <strong>RAID</strong>, serta <strong>Amdahl &amp; IEEE 754</strong>.
+                    </p>
+                  </div>
+
+                  <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", alignItems: "center" }}>
+                    <button
+                      onClick={() => {
+                        setActiveCourseId("aok");
+                        setActiveModuleKey("uas_aok");
+                        setCurrentIndex(0);
+                        setCurrentView("quiz");
+                        saveAppState(userAnswers, "aok", "uas_aok", 0, "quiz");
+                      }}
+                      style={{
+                        background: "#2563eb",
+                        color: "#ffffff",
+                        border: "none",
+                        padding: "0.75rem 1.4rem",
+                        borderRadius: "var(--radius-md)",
+                        fontSize: "0.88rem",
+                        fontWeight: 700,
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "0.45rem",
+                        cursor: "pointer",
+                        transition: "all 0.2s"
+                      }}
+                    >
+                      <span>🚀</span>
+                      <span>Mulai Simulasi UAS AOK →</span>
+                    </button>
+
+                    <button
+                      onClick={() => {
+                        setActiveCourseId("aok");
+                        setActiveModuleKey("uas_aok");
+                        setCurrentIndex(0);
+                        setCurrentView("diktat");
+                        saveAppState(userAnswers, "aok", "uas_aok", 0, "diktat");
+                      }}
+                      className="btn-ghost"
+                      style={{
+                        padding: "0.75rem 1.15rem",
+                        borderRadius: "var(--radius-md)",
+                        fontSize: "0.85rem",
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "0.4rem",
+                        cursor: "pointer"
+                      }}
+                    >
+                      <span>📖</span>
+                      <span>Diktat Materi AOK</span>
                     </button>
                   </div>
                 </div>
