@@ -100,7 +100,7 @@ export const BANK_SOAL = {
         "-30"
       ],
       "correct": 0,
-      "explanation": "🔑 Kata Kunci:\n\"F(x) = ∫ F'(x) dx = 2x^3 - 2x^2 + 3x + C.\"\n\n🔍 Langkah Pengerjaan:\n1. F(1) = 2(1)^3 - 2(1)^2 + 3(1) + C = 3 + C = 7 -> C = 4.\n2. F(-2) = 2(-8) - 2(4) + 3(-2) + 4 = -16 - 8 - 6 + 4 = -26.\n\n🎯 Jawaban Akhir:\n-26."
+      "explanation": "🔑 Kata Kunci:\n\"F(x) = ∫ F'(x) dx = 2x^3 - 2x^2 + 3x + C.\"\n\n🔍 Langkah Pengerjaan:\n1. F(1) = 2(1)^3 - 2(1)^2 + 3(1) + C = 3 + C = 7 menghasilkan C = 4.\n2. F(-2) = 2(-8) - 2(4) + 3(-2) + 4 = -16 - 8 - 6 + 4 = -26.\n\n🎯 Jawaban Akhir:\n-26."
     },
     {
       "id": "kal_uas_2",
@@ -114,7 +114,7 @@ export const BANK_SOAL = {
         "136/3"
       ],
       "correct": 0,
-      "explanation": "🔑 Kata Kunci:\n\"D(x) = ∫ u^2 du = (1/3)(2x^2 + 2x + 1)^3 + C.\"\n\n🔍 Langkah Pengerjaan:\n1. D(0) = (1/3)(1)^3 + C = 3 -> C = 8/3.\n2. D(1) = (1/3)(2 + 2 + 1)^3 + 8/3 = 125/3 + 8/3 = 133/3.\n\n🎯 Jawaban Akhir:\n133/3."
+      "explanation": "🔑 Kata Kunci:\n\"D(x) = ∫ u^2 du = (1/3)(2x^2 + 2x + 1)^3 + C.\"\n\n🔍 Langkah Pengerjaan:\n1. D(0) = (1/3)(1)^3 + C = 3 menghasilkan C = 8/3.\n2. D(1) = (1/3)(2 + 2 + 1)^3 + 8/3 = 125/3 + 8/3 = 133/3.\n\n🎯 Jawaban Akhir:\n133/3."
     },
     {
       "id": "kal_uas_3",
@@ -128,7 +128,7 @@ export const BANK_SOAL = {
         "108"
       ],
       "correct": 0,
-      "explanation": "🔑 Kata Kunci:\n\"K'(t) = 3[(3t-2)^2 + 1]^2 * 2(3t-2) * 3.\"\n\n🔍 Langkah Pengerjaan:\n• Pada t = 1: 3(1) - 2 = 1.\n• K'(1) = 3(1^2 + 1)^2 * 2(1) * 3 = 3(4) * 6 = 72.\n\n🎯 Jawaban Akhir:\n72."
+      "explanation": "🔑 Kata Kunci:\n\"K'(t) = 3[(3t-2)^2 + 1]^2 * 2(3t-2) * 3.\"\n\n🔍 Langkah Pengerjaan:\n- Pada t = 1: 3(1) - 2 = 1.\n- K'(1) = 3(1^2 + 1)^2 * 2(1) * 3 = 3(4) * 6 = 72.\n\n🎯 Jawaban Akhir:\n72."
     },
     {
       "id": "kal_uas_4",
@@ -142,7 +142,7 @@ export const BANK_SOAL = {
         "-112"
       ],
       "correct": 0,
-      "explanation": "🔑 Kata Kunci:\n\"Hitung u(1), u'(1), v(1), v'(1) terlebih dahulu lalu masukkan rumus pembagian.\"\n\n🔍 Langkah Pengerjaan:\n• u(1) = 4^2 = 16; u'(1) = 2(4)(2) = 16.\n• v(1) = 1^3 = 1; v'(1) = 3(1)^2(2) = 6.\n• P'(1) = (16*1 - 16*6) / 1^2 = 16 - 96 = -80.\n\n🎯 Jawaban Akhir:\n-80."
+      "explanation": "🔑 Kata Kunci:\n\"Hitung u(1), u'(1), v(1), v'(1) terlebih dahulu lalu masukkan rumus pembagian.\"\n\n🔍 Langkah Pengerjaan:\n- u(1) = 4^2 = 16; u'(1) = 2(4)(2) = 16.\n- v(1) = 1^3 = 1; v'(1) = 3(1)^2(2) = 6.\n- P'(1) = (16*1 - 16*6) / 1^2 = 16 - 96 = -80.\n\n🎯 Jawaban Akhir:\n-80."
     },
     {
       "id": "kal_uas_5",
@@ -156,7 +156,7 @@ export const BANK_SOAL = {
         "C -> B -> D -> A"
       ],
       "correct": 0,
-      "explanation": "🔑 Kata Kunci:\n\"Prosedur baku ekstrem global pada interval [a, b]: B -> D -> C -> A.\"\n\n🎯 Jawaban Akhir:\nB -> D -> C -> A."
+      "explanation": "🔑 Kata Kunci:\n\"Prosedur baku ekstrem global pada interval [a, b]: B menghasilkan D menghasilkan C menghasilkan A.\"\n\n🎯 Jawaban Akhir:\nB menghasilkan D menghasilkan C menghasilkan A."
     },
     {
       "id": "kal_uas_6",
@@ -170,7 +170,7 @@ export const BANK_SOAL = {
         "x = 2"
       ],
       "correct": 0,
-      "explanation": "🔑 Kata Kunci:\n\"Bandingkan nilai C(x) di titik kritis dan kedua ujung interval [1, 5].\"\n\n🔍 Langkah Pengerjaan:\n• C'(x) = 3(x - 1)(x - 3) = 0 -> x = 1, 3.\n• C(1) = 16, C(3) = 27 - 54 + 27 + 12 = 12, C(5) = 32.\n• Terkecil adalah 12 pada x = 3.\n\n🎯 Jawaban Akhir:\nx = 3."
+      "explanation": "🔑 Kata Kunci:\n\"Bandingkan nilai C(x) di titik kritis dan kedua ujung interval [1, 5].\"\n\n🔍 Langkah Pengerjaan:\n- C'(x) = 3(x - 1)(x - 3) = 0 menghasilkan x = 1, 3.\n- C(1) = 16, C(3) = 27 - 54 + 27 + 12 = 12, C(5) = 32.\n- Terkecil adalah 12 pada x = 3.\n\n🎯 Jawaban Akhir:\nx = 3."
     },
     {
       "id": "kal_uas_7",
@@ -184,7 +184,7 @@ export const BANK_SOAL = {
         "Semua benar"
       ],
       "correct": 0,
-      "explanation": "🔑 Kata Kunci:\n\"∫[3..8] = -7 - 5 = -12. Membalik batas ke [8..3] mengubah tanda jadi +12.\"\n\n🔍 Langkah Pengerjaan:\n• (1) benar (-12), (2) benar (+12), (3) salah karena 3*(-12) = -36.\n\n🎯 Jawaban Akhir:\n(1) dan (2) benar."
+      "explanation": "🔑 Kata Kunci:\n\"∫[3..8] = -7 - 5 = -12. Membalik batas ke [8..3] mengubah tanda jadi +12.\"\n\n🔍 Langkah Pengerjaan:\n- (1) benar (-12), (2) benar (+12), (3) salah karena 3*(-12) = -36.\n\n🎯 Jawaban Akhir:\n(1) dan (2) benar."
     },
     {
       "id": "kal_uas_8",
@@ -198,7 +198,7 @@ export const BANK_SOAL = {
         "Tinggi = 0 dan Luas total = 36"
       ],
       "correct": 0,
-      "explanation": "🔑 Kata Kunci:\n\"Tinggi geometris = |f(0)| = |-9| = 9. Karena di bawah sumbu x pada [-3, 3], integralkan (9 - x^2).\"\n\n🔍 Langkah Pengerjaan:\n• Luas = 2 * [9x - (1/3)x^3] dari 0..3 = 2 * (27 - 9) = 36.\n\n🎯 Jawaban Akhir:\nTinggi = 9 dan Luas total = 36."
+      "explanation": "🔑 Kata Kunci:\n\"Tinggi geometris = |f(0)| = |-9| = 9. Karena di bawah sumbu x pada [-3, 3], integralkan (9 - x^2).\"\n\n🔍 Langkah Pengerjaan:\n- Luas = 2 * [9x - (1/3)x^3] dari 0..3 = 2 * (27 - 9) = 36.\n\n🎯 Jawaban Akhir:\nTinggi = 9 dan Luas total = 36."
     },
     {
       "id": "kal_uas_9",
@@ -212,7 +212,7 @@ export const BANK_SOAL = {
         "1/2"
       ],
       "correct": 0,
-      "explanation": "🔑 Kata Kunci:\n\"Batas sin(0)=0 dan sin(π/2)=1.\"\n\n🔍 Langkah Pengerjaan:\n• I = ∫ [0..1] u^3 du = [(1/4)u^4] dari 0..1 = 1/4.\n\n🎯 Jawaban Akhir:\n1/4."
+      "explanation": "🔑 Kata Kunci:\n\"Batas sin(0)=0 dan sin(π/2)=1.\"\n\n🔍 Langkah Pengerjaan:\n- I = ∫ [0..1] u^3 du = [(1/4)u^4] dari 0..1 = 1/4.\n\n🎯 Jawaban Akhir:\n1/4."
     },
     {
       "id": "kal_uas_10",
@@ -226,7 +226,7 @@ export const BANK_SOAL = {
         "(3, 8)"
       ],
       "correct": 0,
-      "explanation": "🔑 Kata Kunci:\n\"A(3) = [t^4 - 3t^2 + 2t] dari 2 sampai 3.\"\n\n🔍 Langkah Pengerjaan:\n• t = 3: 81 - 27 + 6 = 60.\n• t = 2: 16 - 12 + 4 = 8.\n• A(3) = 60 - 8 = 52 -> titik (3, 52).\n\n🎯 Jawaban Akhir:\n(3, 52)."
+      "explanation": "🔑 Kata Kunci:\n\"A(3) = [t^4 - 3t^2 + 2t] dari 2 sampai 3.\"\n\n🔍 Langkah Pengerjaan:\n- t = 3: 81 - 27 + 6 = 60.\n- t = 2: 16 - 12 + 4 = 8.\n- A(3) = 60 - 8 = 52 menghasilkan titik (3, 52).\n\n🎯 Jawaban Akhir:\n(3, 52)."
     },
     {
       "id": "kal_uas_11",
@@ -240,7 +240,7 @@ export const BANK_SOAL = {
         "(3, 27)"
       ],
       "correct": 0,
-      "explanation": "🔑 Kata Kunci:\n\"L'(x) = 54 - 6x^2 = 0 -> x^2 = 9 -> x = 3.\"\n\n🔍 Langkah Pengerjaan:\n• x = 3 -> y = 27 - 9 = 18.\n• Koordinat sudut kanan atas: (3, 18) dengan luas maksimum 108.\n\n🎯 Jawaban Akhir:\n(3, 18)."
+      "explanation": "🔑 Kata Kunci:\n\"L'(x) = 54 - 6x^2 = 0 menghasilkan x^2 = 9 menghasilkan x = 3.\"\n\n🔍 Langkah Pengerjaan:\n- x = 3 menghasilkan y = 27 - 9 = 18.\n- Koordinat sudut kanan atas: (3, 18) dengan luas maksimum 108.\n\n🎯 Jawaban Akhir:\n(3, 18)."
     },
     {
       "id": "kal_uas_12",
@@ -254,7 +254,7 @@ export const BANK_SOAL = {
         "(0, 28)"
       ],
       "correct": 0,
-      "explanation": "🔑 Kata Kunci:\n\"36 - (x^2 + 2)^2 mencapai maksimum saat (x^2 + 2) sekecil mungkin, yaitu x = 0.\"\n\n🔍 Langkah Pengerjaan:\n• Pada x = 0: 36 - 2^2 = 32 -> titik (0, 32).\n\n🎯 Jawaban Akhir:\n(0, 32)."
+      "explanation": "🔑 Kata Kunci:\n\"36 - (x^2 + 2)^2 mencapai maksimum saat (x^2 + 2) sekecil mungkin, yaitu x = 0.\"\n\n🔍 Langkah Pengerjaan:\n- Pada x = 0: 36 - 2^2 = 32 menghasilkan titik (0, 32).\n\n🎯 Jawaban Akhir:\n(0, 32)."
     },
     {
       "id": "kal_uas_13",
@@ -268,7 +268,7 @@ export const BANK_SOAL = {
         "243"
       ],
       "correct": 0,
-      "explanation": "🔑 Kata Kunci:\n\"Substitusi u = 3x^2 - 4x + 5 langsung mencoret (6x - 4).\"\n\n🔍 Langkah Pengerjaan:\n1. F(x) = ∫ u^2 du = (1/3)(3x^2 - 4x + 5)^3 + C.\n2. F(1) = (1/3)(4)^3 + C = 64/3 + C = 2 -> C = -58/3.\n3. F(2) = (1/3)(12 - 8 + 5)^3 - 58/3 = (729 - 58)/3 = 671/3.\n\n🎯 Jawaban Akhir:\n671/3."
+      "explanation": "🔑 Kata Kunci:\n\"Substitusi u = 3x^2 - 4x + 5 langsung mencoret (6x - 4).\"\n\n🔍 Langkah Pengerjaan:\n1. F(x) = ∫ u^2 du = (1/3)(3x^2 - 4x + 5)^3 + C.\n2. F(1) = (1/3)(4)^3 + C = 64/3 + C = 2 menghasilkan C = -58/3.\n3. F(2) = (1/3)(12 - 8 + 5)^3 - 58/3 = (729 - 58)/3 = 671/3.\n\n🎯 Jawaban Akhir:\n671/3."
     },
     {
       "id": "kal_uas_14",
@@ -282,7 +282,7 @@ export const BANK_SOAL = {
         "D -> C -> B -> A"
       ],
       "correct": 0,
-      "explanation": "🔑 Kata Kunci:\n\"Untuk mencari minimum/maksimum global pada interval tertutup [a, b]: Turunkan (C) -> Nol-kan (B) -> Uji semua titik (D) -> Bandingkan (A).\"\n\n🎯 Jawaban Akhir:\nC -> B -> D -> A."
+      "explanation": "🔑 Kata Kunci:\n\"Untuk mencari minimum/maksimum global pada interval tertutup [a, b]: Turunkan (C) menghasilkan Nol-kan (B) menghasilkan Uji semua titik (D) menghasilkan Bandingkan (A).\"\n\n🎯 Jawaban Akhir:\nC menghasilkan B menghasilkan D menghasilkan A."
     },
     {
       "id": "kal_uas_15",
@@ -296,7 +296,7 @@ export const BANK_SOAL = {
         "5 dan 5"
       ],
       "correct": 1,
-      "explanation": "🔑 Kata Kunci:\n\"Tinggi geometris selalu bernilai mutlak |f(x)| >= 0.\"\n\n🔍 Langkah Pengerjaan:\n• x = -1 -> f(-1) = -1 + 4 = 3 -> |f(-1)| = 3.\n• x = 1 -> f(1) = 1 - 4 = -3 -> |f(1)| = 3.\n\n🎯 Jawaban Akhir:\n3 dan 3."
+      "explanation": "🔑 Kata Kunci:\n\"Tinggi geometris selalu bernilai mutlak |f(x)| >= 0.\"\n\n🔍 Langkah Pengerjaan:\n- x = -1 menghasilkan f(-1) = -1 + 4 = 3 menghasilkan |f(-1)| = 3.\n- x = 1 menghasilkan f(1) = 1 - 4 = -3 menghasilkan |f(1)| = 3.\n\n🎯 Jawaban Akhir:\n3 dan 3."
     },
     {
       "id": "kal_uas_16",
@@ -310,7 +310,7 @@ export const BANK_SOAL = {
         "312"
       ],
       "correct": 1,
-      "explanation": "🔑 Kata Kunci:\n\"Ganti batas x=0..2 menjadi u=1..5.\"\n\n🔍 Langkah Pengerjaan:\n• B = (1/2) ∫ [1..5] u^3 du = (1/8) [u^4] dari 1..5\n• = (625 - 1)/8 = 624/8 = 78.\n\n🎯 Jawaban Akhir:\n78."
+      "explanation": "🔑 Kata Kunci:\n\"Ganti batas x=0..2 menjadi u=1..5.\"\n\n🔍 Langkah Pengerjaan:\n- B = (1/2) ∫ [1..5] u^3 du = (1/8) [u^4] dari 1..5\n- = (625 - 1)/8 = 624/8 = 78.\n\n🎯 Jawaban Akhir:\n78."
     },
     {
       "id": "kal_uas_17",
@@ -324,7 +324,7 @@ export const BANK_SOAL = {
         "8000"
       ],
       "correct": 0,
-      "explanation": "🔑 Kata Kunci:\n\"Batas baru: x=1 -> u=2; x=3 -> u=20.\"\n\n🔍 Langkah Pengerjaan:\n• T = ∫ [2..20] u^2 du = (1/3)(20^3 - 2^3) = (8000 - 8)/3 = 7992/3 = 2664.\n\n🎯 Jawaban Akhir:\n2664."
+      "explanation": "🔑 Kata Kunci:\n\"Batas baru: x=1 menghasilkan u=2; x=3 menghasilkan u=20.\"\n\n🔍 Langkah Pengerjaan:\n- T = ∫ [2..20] u^2 du = (1/3)(20^3 - 2^3) = (8000 - 8)/3 = 7992/3 = 2664.\n\n🎯 Jawaban Akhir:\n2664."
     },
     {
       "id": "kal_uas_18",
@@ -338,7 +338,7 @@ export const BANK_SOAL = {
         "(4/3)π"
       ],
       "correct": 0,
-      "explanation": "🔑 Kata Kunci:\n\"Jabarkan dulu (2x - x^2)^2 = 4x^2 - 4x^3 + x^4 sebelum diintegralkan.\"\n\n🔍 Langkah Pengerjaan:\n• V = π [(4/3)x^3 - x^4 + (1/5)x^5] dari 0..2\n• = π (32/3 - 16 + 32/5) = (16/15)π.\n\n🎯 Jawaban Akhir:\n(16/15)π."
+      "explanation": "🔑 Kata Kunci:\n\"Jabarkan dulu (2x - x^2)^2 = 4x^2 - 4x^3 + x^4 sebelum diintegralkan.\"\n\n🔍 Langkah Pengerjaan:\n- V = π [(4/3)x^3 - x^4 + (1/5)x^5] dari 0..2\n- = π (32/3 - 16 + 32/5) = (16/15)π.\n\n🎯 Jawaban Akhir:\n(16/15)π."
     },
     {
       "id": "kal_uas_19",
@@ -352,7 +352,7 @@ export const BANK_SOAL = {
         "5"
       ],
       "correct": 0,
-      "explanation": "🔑 Kata Kunci:\n\"F(x) = 2x^3 - 6x^2 + 4x + C.\"\n\n🔍 Langkah Pengerjaan:\n• F(0) = -3 -> C = -3.\n• F(2) = 2(8) - 6(4) + 4(2) - 3 = 16 - 24 + 8 - 3 = -3.\n\n🎯 Jawaban Akhir:\n-3 (titik (2, -3))."
+      "explanation": "🔑 Kata Kunci:\n\"F(x) = 2x^3 - 6x^2 + 4x + C.\"\n\n🔍 Langkah Pengerjaan:\n- F(0) = -3 menghasilkan C = -3.\n- F(2) = 2(8) - 6(4) + 4(2) - 3 = 16 - 24 + 8 - 3 = -3.\n\n🎯 Jawaban Akhir:\n-3 (titik (2, -3))."
     },
     {
       "id": "kal_uas_20",
@@ -366,7 +366,7 @@ export const BANK_SOAL = {
         "1"
       ],
       "correct": 0,
-      "explanation": "🔑 Kata Kunci:\n\"Integral dari -u^2 du dengan batas cos(0)=1 sampai cos(π/2)=0.\"\n\n🔍 Langkah Pengerjaan:\n• I = [-(1/3)cos^3(x)] dari 0..π/2 = 0 - (-1/3) = 1/3.\n\n🎯 Jawaban Akhir:\n1/3."
+      "explanation": "🔑 Kata Kunci:\n\"Integral dari -u^2 du dengan batas cos(0)=1 sampai cos(π/2)=0.\"\n\n🔍 Langkah Pengerjaan:\n- I = [-(1/3)cos^3(x)] dari 0..π/2 = 0 - (-1/3) = 1/3.\n\n🎯 Jawaban Akhir:\n1/3."
     },
     {
       "id": "kal_uas_21",
@@ -380,7 +380,7 @@ export const BANK_SOAL = {
         "108"
       ],
       "correct": 0,
-      "explanation": "🔑 Kata Kunci:\n\"K'(t) = 4[(2t-1)^3 + 2]^3 * 3(2t-1)^2 * 2.\"\n\n🔍 Langkah Pengerjaan:\n• Pada t = 1: 2t - 1 = 1.\n• K'(1) = 4 * (1 + 2)^3 * 3(1)^2 * 2 = 24 * 27 = 648.\n\n🎯 Jawaban Akhir:\n648."
+      "explanation": "🔑 Kata Kunci:\n\"K'(t) = 4[(2t-1)^3 + 2]^3 * 3(2t-1)^2 * 2.\"\n\n🔍 Langkah Pengerjaan:\n- Pada t = 1: 2t - 1 = 1.\n- K'(1) = 4 * (1 + 2)^3 * 3(1)^2 * 2 = 24 * 27 = 648.\n\n🎯 Jawaban Akhir:\n648."
     },
     {
       "id": "kal_uas_22",
@@ -394,7 +394,7 @@ export const BANK_SOAL = {
         "(2, 6) dan (3, 7)"
       ],
       "correct": 0,
-      "explanation": "🔑 Kata Kunci:\n\"6x - x^2 = x + 4 -> x^2 - 5x + 4 = 0.\"\n\n🔍 Langkah Pengerjaan:\n• (x - 1)(x - 4) = 0 -> x = 1 dan x = 4.\n• g(1) = 5 dan g(4) = 8.\n\n🎯 Jawaban Akhir:\n(1, 5) dan (4, 8)."
+      "explanation": "🔑 Kata Kunci:\n\"6x - x^2 = x + 4 menghasilkan x^2 - 5x + 4 = 0.\"\n\n🔍 Langkah Pengerjaan:\n- (x - 1)(x - 4) = 0 menghasilkan x = 1 dan x = 4.\n- g(1) = 5 dan g(4) = 8.\n\n🎯 Jawaban Akhir:\n(1, 5) dan (4, 8)."
     },
     {
       "id": "kal_uas_23",
@@ -408,7 +408,7 @@ export const BANK_SOAL = {
         "76"
       ],
       "correct": 0,
-      "explanation": "🔑 Kata Kunci:\n\"E(x) = ∫ 4u^3 du = u^4 + C = (x^3 + 2)^4 + C.\"\n\n🔍 Langkah Pengerjaan:\n• E(0) = 2^4 + C = 16 + C = 5 -> C = -11.\n• E(1) = 3^4 - 11 = 81 - 11 = 70.\n\n🎯 Jawaban Akhir:\n70."
+      "explanation": "🔑 Kata Kunci:\n\"E(x) = ∫ 4u^3 du = u^4 + C = (x^3 + 2)^4 + C.\"\n\n🔍 Langkah Pengerjaan:\n- E(0) = 2^4 + C = 16 + C = 5 menghasilkan C = -11.\n- E(1) = 3^4 - 11 = 81 - 11 = 70.\n\n🎯 Jawaban Akhir:\n70."
     },
     {
       "id": "kal_uas_24",
@@ -422,7 +422,7 @@ export const BANK_SOAL = {
         "0"
       ],
       "correct": 0,
-      "explanation": "🔑 Kata Kunci:\n\"Pada x = 1, turunan pembilang u'(1) = 0 karena 2(1) - 2 = 0!\"\n\n🔍 Langkah Pengerjaan:\n• u(1) = 2^4 = 16, u'(1) = 0.\n• v(1) = 2^2 = 4, v'(1) = 2(2)(3) = 12.\n• S'(1) = (0*4 - 16*12) / 16 = -12.\n\n🎯 Jawaban Akhir:\n-12."
+      "explanation": "🔑 Kata Kunci:\n\"Pada x = 1, turunan pembilang u'(1) = 0 karena 2(1) - 2 = 0!\"\n\n🔍 Langkah Pengerjaan:\n- u(1) = 2^4 = 16, u'(1) = 0.\n- v(1) = 2^2 = 4, v'(1) = 2(2)(3) = 12.\n- S'(1) = (0*4 - 16*12) / 16 = -12.\n\n🎯 Jawaban Akhir:\n-12."
     },
     {
       "id": "kal_uas_25",
@@ -450,7 +450,7 @@ export const BANK_SOAL = {
         "(0, 2) dan (3, 2)"
       ],
       "correct": 0,
-      "explanation": "🔑 Kata Kunci:\n\"f'(x) = 3x^2 - 12x + 9 = 3(x - 1)(x - 3) = 0.\"\n\n🔍 Langkah Pengerjaan:\n• x = 1 -> f(1) = 1 - 6 + 9 + 2 = 6 -> (1, 6).\n• x = 3 -> f(3) = 27 - 54 + 27 + 2 = 2 -> (3, 2).\n\n🎯 Jawaban Akhir:\n(1, 6) dan (3, 2)."
+      "explanation": "🔑 Kata Kunci:\n\"f'(x) = 3x^2 - 12x + 9 = 3(x - 1)(x - 3) = 0.\"\n\n🔍 Langkah Pengerjaan:\n- x = 1 menghasilkan f(1) = 1 - 6 + 9 + 2 = 6 menghasilkan (1, 6).\n- x = 3 menghasilkan f(3) = 27 - 54 + 27 + 2 = 2 menghasilkan (3, 2).\n\n🎯 Jawaban Akhir:\n(1, 6) dan (3, 2)."
     },
     {
       "id": "kal_uas_27",
@@ -478,7 +478,7 @@ export const BANK_SOAL = {
         "(512/15)π"
       ],
       "correct": 0,
-      "explanation": "🔑 Kata Kunci:\n\"V = π ∫ [-2..2] (4^2 - (x^2)^2) dx = 2π ∫ [0..2] (16 - x^4) dx.\"\n\n🔍 Langkah Pengerjaan:\n• = 2π [16x - (1/5)x^5] dari 0..2 = 2π(32 - 32/5) = (256/5)π.\n\n🎯 Jawaban Akhir:\n(256/5)π."
+      "explanation": "🔑 Kata Kunci:\n\"V = π ∫ [-2..2] (4^2 - (x^2)^2) dx = 2π ∫ [0..2] (16 - x^4) dx.\"\n\n🔍 Langkah Pengerjaan:\n- = 2π [16x - (1/5)x^5] dari 0..2 = 2π(32 - 32/5) = (256/5)π.\n\n🎯 Jawaban Akhir:\n(256/5)π."
     },
     {
       "id": "kal_uas_29",
@@ -492,7 +492,7 @@ export const BANK_SOAL = {
         "(3, 0)"
       ],
       "correct": 0,
-      "explanation": "🔑 Kata Kunci:\n\"P'(x) = -3x^2 + 12x - 9. Puncak P'(x) saat P''(x) = -6x + 12 = 0 -> x = 2.\"\n\n🔍 Langkah Pengerjaan:\n• P'(2) = -3(4) + 12(2) - 9 = 3.\n\n🎯 Jawaban Akhir:\n(2, 3)."
+      "explanation": "🔑 Kata Kunci:\n\"P'(x) = -3x^2 + 12x - 9. Puncak P'(x) saat P''(x) = -6x + 12 = 0 menghasilkan x = 2.\"\n\n🔍 Langkah Pengerjaan:\n- P'(2) = -3(4) + 12(2) - 9 = 3.\n\n🎯 Jawaban Akhir:\n(2, 3)."
     },
     {
       "id": "kal_uas_30",
@@ -506,7 +506,7 @@ export const BANK_SOAL = {
         "1"
       ],
       "correct": 0,
-      "explanation": "🔑 Kata Kunci:\n\"A(2) = [t^3 - 2t^2 + t] dari 1 sampai 2.\"\n\n🔍 Langkah Pengerjaan:\n• = (8 - 8 + 2) - (1 - 2 + 1) = 2 - 0 = 2.\n\n🎯 Jawaban Akhir:\n2."
+      "explanation": "🔑 Kata Kunci:\n\"A(2) = [t^3 - 2t^2 + t] dari 1 sampai 2.\"\n\n🔍 Langkah Pengerjaan:\n- = (8 - 8 + 2) - (1 - 2 + 1) = 2 - 0 = 2.\n\n🎯 Jawaban Akhir:\n2."
     },
     {
       "id": "kal_uas_31",
@@ -520,7 +520,7 @@ export const BANK_SOAL = {
         "(0, -1) dan (2, 5)"
       ],
       "correct": 0,
-      "explanation": "🔑 Kata Kunci:\n\"(x - 1)(x - 2) = 0 -> x = 1 dan x = 2.\"\n\n🔍 Langkah Pengerjaan:\n• f(1) = 2 -> (1, 2).\n• f(2) = 5 -> (2, 5).\n\n🎯 Jawaban Akhir:\n(1, 2) dan (2, 5)."
+      "explanation": "🔑 Kata Kunci:\n\"(x - 1)(x - 2) = 0 menghasilkan x = 1 dan x = 2.\"\n\n🔍 Langkah Pengerjaan:\n- f(1) = 2 menghasilkan (1, 2).\n- f(2) = 5 menghasilkan (2, 5).\n\n🎯 Jawaban Akhir:\n(1, 2) dan (2, 5)."
     },
     {
       "id": "kal_uas_32",
@@ -534,7 +534,7 @@ export const BANK_SOAL = {
         "48"
       ],
       "correct": 0,
-      "explanation": "🔑 Kata Kunci:\n\"L'(x) = 24 - 6x^2 = 0 -> x = 2.\"\n\n🔍 Langkah Pengerjaan:\n• L(2) = 2(2)(12 - 4) = 4 * 8 = 32.\n\n🎯 Jawaban Akhir:\n32."
+      "explanation": "🔑 Kata Kunci:\n\"L'(x) = 24 - 6x^2 = 0 menghasilkan x = 2.\"\n\n🔍 Langkah Pengerjaan:\n- L(2) = 2(2)(12 - 4) = 4 * 8 = 32.\n\n🎯 Jawaban Akhir:\n32."
     },
     {
       "id": "kal_uas_33",
@@ -548,7 +548,7 @@ export const BANK_SOAL = {
         "9"
       ],
       "correct": 0,
-      "explanation": "🔑 Kata Kunci:\n\"f'(x) = 4x(x^2 - 4).\"\n\n🔍 Langkah Pengerjaan:\n• f'(1) = 4(1)(1 - 4) = -12.\n\n🎯 Jawaban Akhir:\n-12."
+      "explanation": "🔑 Kata Kunci:\n\"f'(x) = 4x(x^2 - 4).\"\n\n🔍 Langkah Pengerjaan:\n- f'(1) = 4(1)(1 - 4) = -12.\n\n🎯 Jawaban Akhir:\n-12."
     },
     {
       "id": "kal_uas_34",
@@ -562,7 +562,7 @@ export const BANK_SOAL = {
         "x = 0"
       ],
       "correct": 0,
-      "explanation": "🔑 Kata Kunci:\n\"h'(x) = 0 -> 12 - 12x^2 = 0 -> x = 1 (kuadran I).\"\n\n🎯 Jawaban Akhir:\nx = 1."
+      "explanation": "🔑 Kata Kunci:\n\"h'(x) = 0 menghasilkan 12 - 12x^2 = 0 menghasilkan x = 1 (kuadran I).\"\n\n🎯 Jawaban Akhir:\nx = 1."
     },
     {
       "id": "kal_uas_35",
@@ -576,7 +576,7 @@ export const BANK_SOAL = {
         "x = 7"
       ],
       "correct": 0,
-      "explanation": "🔑 Kata Kunci:\n\"C'(x) = 3(x-2)(x-6) = 0 -> kandidat: x = 1, 2, 6, 7.\"\n\n🔍 Langkah Pengerjaan:\n• C(1) = 35, C(2) = 42, C(6) = 10, C(7) = 17.\n• Paling rendah adalah 10 saat x = 6.\n\n🎯 Jawaban Akhir:\nx = 6."
+      "explanation": "🔑 Kata Kunci:\n\"C'(x) = 3(x-2)(x-6) = 0 menghasilkan kandidat: x = 1, 2, 6, 7.\"\n\n🔍 Langkah Pengerjaan:\n- C(1) = 35, C(2) = 42, C(6) = 10, C(7) = 17.\n- Paling rendah adalah 10 saat x = 6.\n\n🎯 Jawaban Akhir:\nx = 6."
     },
     {
       "id": "kal_uas_36",
@@ -590,7 +590,7 @@ export const BANK_SOAL = {
         "8/9"
       ],
       "correct": 0,
-      "explanation": "🔑 Kata Kunci:\n\"u(1)=8, u'(1)=3(4)(2)=24, v(1)=9, v'(1)=2(3)(1)=6.\"\n\n🔍 Langkah Pengerjaan:\n• P'(1) = (24*9 - 8*6) / 81 = (216 - 48) / 81 = 168/81 = 56/27.\n\n🎯 Jawaban Akhir:\n56/27."
+      "explanation": "🔑 Kata Kunci:\n\"u(1)=8, u'(1)=3(4)(2)=24, v(1)=9, v'(1)=2(3)(1)=6.\"\n\n🔍 Langkah Pengerjaan:\n- P'(1) = (24*9 - 8*6) / 81 = (216 - 48) / 81 = 168/81 = 56/27.\n\n🎯 Jawaban Akhir:\n56/27."
     },
     {
       "id": "kal_uas_37",
@@ -604,7 +604,7 @@ export const BANK_SOAL = {
         "A -> D -> C -> B"
       ],
       "correct": 0,
-      "explanation": "🔑 Kata Kunci:\n\"Urutan baku substitusi: D -> C -> A -> B.\"\n\n🎯 Jawaban Akhir:\nD -> C -> A -> B."
+      "explanation": "🔑 Kata Kunci:\n\"Urutan baku substitusi: D menghasilkan C menghasilkan A menghasilkan B.\"\n\n🎯 Jawaban Akhir:\nD menghasilkan C menghasilkan A menghasilkan B."
     },
     {
       "id": "kal_uas_38",
@@ -618,7 +618,7 @@ export const BANK_SOAL = {
         "A -> C -> D -> B"
       ],
       "correct": 0,
-      "explanation": "🔑 Kata Kunci:\n\"Identifikasi dari dalam ke luar: u (C) -> v (A) -> y (D) -> gabung (B).\"\n\n🎯 Jawaban Akhir:\nC -> A -> D -> B."
+      "explanation": "🔑 Kata Kunci:\n\"Identifikasi dari dalam ke luar: u (C) menghasilkan v (A) menghasilkan y (D) menghasilkan gabung (B).\"\n\n🎯 Jawaban Akhir:\nC menghasilkan A menghasilkan D menghasilkan B."
     },
     {
       "id": "kal_uas_39",
@@ -632,7 +632,7 @@ export const BANK_SOAL = {
         "(0, 16)"
       ],
       "correct": 0,
-      "explanation": "🔑 Kata Kunci:\n\"25 - (x^2 + 1)^2 terbesar saat x^2 + 1 paling kecil, yaitu x = 0.\"\n\n🔍 Langkah Pengerjaan:\n• Pada x = 0: 25 - 1^2 = 24 -> titik (0, 24).\n\n🎯 Jawaban Akhir:\n(0, 24)."
+      "explanation": "🔑 Kata Kunci:\n\"25 - (x^2 + 1)^2 terbesar saat x^2 + 1 paling kecil, yaitu x = 0.\"\n\n🔍 Langkah Pengerjaan:\n- Pada x = 0: 25 - 1^2 = 24 menghasilkan titik (0, 24).\n\n🎯 Jawaban Akhir:\n(0, 24)."
     },
     {
       "id": "kal_uas_40",
@@ -646,7 +646,7 @@ export const BANK_SOAL = {
         "75/2"
       ],
       "correct": 0,
-      "explanation": "🔑 Kata Kunci:\n\"L = ∫ [0..5] ((x + 3) - (x^2 - 4x + 3)) dx = ∫ [0..5] (5x - x^2) dx.\"\n\n🔍 Langkah Pengerjaan:\n• = [(5/2)x^2 - (1/3)x^3] dari 0..5 = 125/2 - 125/3 = 125/6.\n\n🎯 Jawaban Akhir:\n125/6."
+      "explanation": "🔑 Kata Kunci:\n\"L = ∫ [0..5] ((x + 3) - (x^2 - 4x + 3)) dx = ∫ [0..5] (5x - x^2) dx.\"\n\n🔍 Langkah Pengerjaan:\n- = [(5/2)x^2 - (1/3)x^3] dari 0..5 = 125/2 - 125/3 = 125/6.\n\n🎯 Jawaban Akhir:\n125/6."
     }
   ]
 };
