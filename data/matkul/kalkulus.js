@@ -90,171 +90,171 @@ export const BANK_SOAL = {
   "prediksi_uas_kalkulus": [
     {
       "id": "kal_uas_1",
-      "topic": "UAS: Aturan Rantai (Kupas Bawang)",
-      "question": "Diketahui y = (3x^2 - 2x + 1)^15. Berapakah nilai y'(1)? (Boleh pakai kalkulator manual)",
-      "code": "// Kata Kunci: Kurung pangkat besar -> Kupas Bawang (Luar * Dalam)",
+      "topic": "UAS: Rekonstruksi Fungsi dari Laju Perubahan",
+      "question": "Sebuah sistem pencatatan mengalami kerusakan sehingga hanya menyimpan model laju perubahan F'(x) = 6x^2 - 4x + 3. Dari data cadangan diketahui bahwa F(1) = 7. Tentukan nilai fungsi pada x = -2.",
+      "code": "// Integralkan F'(x), lalu masukkan F(1) = 7 untuk cari C",
       "options": [
-        "983.040",
-        "245.760",
-        "16.384",
-        "1.966.080"
+        "-26",
+        "-22",
+        "-18",
+        "-30"
       ],
       "correct": 0,
-      "explanation": "🔑 Kata Kunci:\n\"Kupas kulit bawang dari paling luar ke paling dalam: turunkan bungkus luarnya sambil isi dalamnya tetap utuh, lalu kalikan dengan turunan isi dalamnya!\"\n\n🔍 Langkah Pengerjaan:\n1. Lapis luar: 15 * (3x^2 - 2x + 1)^14\n2. Lapis dalam: turunan (3x^2 - 2x + 1) = (6x - 2)\n3. Gabung: y' = 15(3x^2 - 2x + 1)^14 * (6x - 2)\n4. Substitusi x = 1:\n   • Isi kurung: 3(1)^2 - 2(1) + 1 = 2\n   • Turunan isi: 6(1) - 2 = 4\n   • y'(1) = 15 * 2^14 * 4 = 60 * 16.384 = 983.040\n\n🎯 Jawaban Akhir:\n983.040."
+      "explanation": "🔑 Kata Kunci:\n\"F(x) = ∫ F'(x) dx = 2x^3 - 2x^2 + 3x + C.\"\n\n🔍 Langkah Pengerjaan:\n1. F(1) = 2(1)^3 - 2(1)^2 + 3(1) + C = 3 + C = 7 -> C = 4.\n2. F(-2) = 2(-8) - 2(4) + 3(-2) + 4 = -16 - 8 - 6 + 4 = -26.\n\n🎯 Jawaban Akhir:\n-26."
     },
     {
       "id": "kal_uas_2",
-      "topic": "UAS: Perkalian + Aturan Rantai",
-      "question": "Tentukan nilai y'(1) untuk fungsi y = (x^2 + 1)^3 * sin(2x - 2).",
-      "code": "// Kata Kunci: u * v -> u'v + uv' (sin(0) = 0, cos(0) = 1)",
+      "topic": "UAS: Akumulasi Data Server (Substitusi)",
+      "question": "Laju akumulasi data suatu server dimodelkan oleh D'(x) = (4x + 2)(2x^2 + 2x + 1)^2. Diketahui kondisi awal D(0) = 3. Tentukan nilai D(1).",
+      "code": "// u = 2x^2 + 2x + 1 -> du = (4x + 2) dx",
       "options": [
-        "8",
-        "16",
-        "12",
-        "0"
+        "133/3",
+        "125/3",
+        "44",
+        "136/3"
       ],
-      "correct": 1,
-      "explanation": "🔑 Kata Kunci:\n\"Jika dua fungsi dikalikan, wajib pakai u'v + uv' dulu, baru masing-masing diturunkan dengan Aturan Rantai.\"\n\n🔍 Langkah Pengerjaan:\n• u = (x^2 + 1)^3 -> u' = 3(x^2 + 1)^2 * (2x) = 6x(x^2 + 1)^2\n• v = sin(2x - 2) -> v' = 2*cos(2x - 2)\n• y'(1) = 6(1)(2)^2 * sin(0) + (2)^3 * 2*cos(0)\n• y'(1) = 0 + 8 * 2(1) = 16\n\n⚠️ Jebakan:\nJangan mengalikan u' * v' secara langsung!\n\n🎯 Jawaban Akhir:\n16."
+      "correct": 0,
+      "explanation": "🔑 Kata Kunci:\n\"D(x) = ∫ u^2 du = (1/3)(2x^2 + 2x + 1)^3 + C.\"\n\n🔍 Langkah Pengerjaan:\n1. D(0) = (1/3)(1)^3 + C = 3 -> C = 8/3.\n2. D(1) = (1/3)(2 + 2 + 1)^3 + 8/3 = 125/3 + 8/3 = 133/3.\n\n🎯 Jawaban Akhir:\n133/3."
     },
     {
       "id": "kal_uas_3",
-      "topic": "UAS: Turunan Fungsi Komposisi Abstrak",
-      "question": "Diketahui f(1) = 4, f'(1) = 5, g(0) = 1, dan g'(0) = -3. Berapakah nilai (f o g)'(0)?",
-      "code": "// (f o g)'(x) = f'(g(x)) * g'(x)",
+      "topic": "UAS: Sensitivitas Algoritma (Rantai 3 Lapis)",
+      "question": "Indikator sensitivitas algoritma diberikan oleh K(t) = [(3t - 2)^2 + 1]^3. Tim menganalisis sensitivitas sesaat pada t = 1. Tentukan nilai K'(1).",
+      "code": "// Kupas 3 lapis: pangkat 3 -> pangkat 2 -> (3t - 2)",
       "options": [
-        "-12",
-        "20",
-        "-15",
-        "15"
+        "72",
+        "36",
+        "24",
+        "108"
       ],
-      "correct": 2,
-      "explanation": "🔑 Kata Kunci:\n\"Simbol (f o g)'(0) langsung diterjemahkan menjadi f'(g(0)) * g'(0).\"\n\n🔍 Langkah Pengerjaan:\n1. (f o g)'(0) = f'(g(0)) * g'(0)\n2. Diketahui g(0) = 1 dan g'(0) = -3\n3. Maka = f'(1) * (-3) = 5 * (-3) = -15.\n(Data f(1) = 4 hanya pengecoh!)\n\n🎯 Jawaban Akhir:\n-15."
+      "correct": 0,
+      "explanation": "🔑 Kata Kunci:\n\"K'(t) = 3[(3t-2)^2 + 1]^2 * 2(3t-2) * 3.\"\n\n🔍 Langkah Pengerjaan:\n• Pada t = 1: 3(1) - 2 = 1.\n• K'(1) = 3(1^2 + 1)^2 * 2(1) * 3 = 3(4) * 6 = 72.\n\n🎯 Jawaban Akhir:\n72."
     },
     {
       "id": "kal_uas_4",
-      "topic": "UAS: Turunan Implisit & Garis Singgung",
-      "question": "Diketahui kurva implisit x^2*y^2 - xy - 6 = 0. Pada absis x = 1, kurva memiliki dua titik potong (1, 3) dan (1, -2). Berapakah gradien garis singgung (m) dan persamaan garis singgung di titik (1, 3)?",
-      "code": "// Kata Kunci: Setiap menurunkan y, tempel y' di belakangnya!",
+      "topic": "UAS: Sensitivitas Rasio Jaringan (Pembagian)",
+      "question": "Kecepatan pemrosesan jaringan mengikuti model P(t) = (t^2 + 3)^2 / (2t - 1)^3. Tentukan laju perubahan sesaat P'(1).",
+      "code": "// P'(t) = (u'v - uv') / v^2",
       "options": [
-        "m = -3, garis singgung: y = -3x + 6",
-        "m = 3, garis singgung: y = 3x",
-        "m = 2, garis singgung: y = 2x + 1",
-        "m = -1/3, garis singgung: y = -1/3x + 10/3"
+        "-80",
+        "80",
+        "-64",
+        "-112"
       ],
       "correct": 0,
-      "explanation": "🔑 Kata Kunci:\n\"Turunkan seperti biasa, tapi setiap habis menurunkan huruf y wajib tempel y'. Untuk garis normal, gradiennya m_n = -1/m.\"\n\n🔍 Langkah Pengerjaan:\n1. Turunkan implisit x^2*y^2 - xy - 6 = 0:\n   (2xy^2 + 2x^2*y*y') - (y + xy') = 0\n   y'(2x^2*y - x) = y - 2xy^2\n   y' = (y - 2xy^2) / (2x^2*y - x)\n2. Masukkan titik (1, 3):\n   m = (3 - 2(1)(9)) / (2(1)(3) - 1) = -15 / 5 = -3\n3. Garis singgung: y - 3 = -3(x - 1) -> y = -3x + 6.\n\n🎯 Jawaban Akhir:\nm = -3, y = -3x + 6."
+      "explanation": "🔑 Kata Kunci:\n\"Hitung u(1), u'(1), v(1), v'(1) terlebih dahulu lalu masukkan rumus pembagian.\"\n\n🔍 Langkah Pengerjaan:\n• u(1) = 4^2 = 16; u'(1) = 2(4)(2) = 16.\n• v(1) = 1^3 = 1; v'(1) = 3(1)^2(2) = 6.\n• P'(1) = (16*1 - 16*6) / 1^2 = 16 - 96 = -80.\n\n🎯 Jawaban Akhir:\n-80."
     },
     {
       "id": "kal_uas_5",
-      "topic": "UAS: Hampiran Diferensial",
-      "question": "Dengan menggunakan hampiran diferensial f(x + Δx) ≈ f(x) + f'(x)Δx, berapakah taksiran nilai ∛28 (akar pangkat tiga dari 28)?",
-      "code": "// Pilih x = 27 karena ∛27 = 3 bulat, dan Δx = 28 - 27 = 1",
+      "topic": "UAS: Urutan Proses Maksimum Global",
+      "question": "Model efisiensi energi E(x) = -x^3 + 6x^2 - 9x + 15 diamati pada interval [0, 5]. Urutkan langkah yang tepat untuk menentukan nilai maksimum global:\nA. Membandingkan semua nilai E(x) yang diperoleh untuk memilih nilai terbesar.\nB. Menghitung turunan pertama E'(x) = -3x^2 + 12x - 9.\nC. Mengevaluasi E(x) pada titik kritis dalam interval serta ujung x = 0 dan x = 5.\nD. Menentukan kandidat titik kritis dari E'(x) = 0.",
+      "code": "// Urutan: Turunkan -> Cari titik kritis -> Evaluasi -> Bandingkan",
       "options": [
-        "3,0185",
-        "3,0370",
-        "3,1111",
-        "3,0270"
+        "B -> D -> C -> A",
+        "D -> B -> C -> A",
+        "B -> C -> D -> A",
+        "C -> B -> D -> A"
       ],
-      "correct": 1,
-      "explanation": "🔑 Kata Kunci:\n\"Cari angka tetangga yang akarnya bulat sebagai x, selisihnya sebagai Δx, lalu pakai: nilai asli + turunan dikali selisih.\"\n\n🔍 Langkah Pengerjaan:\n1. f(x) = x^(1/3) -> f'(x) = 1 / (3 * (∛x)^2)\n2. Pilih x = 27 dan Δx = 1:\n   • f(27) = ∛27 = 3\n   • f'(27) = 1 / (3 * 3^2) = 1/27 ≈ 0,0370\n3. ∛28 ≈ 3 + (1/27)(1) = 3,0370.\n\n🎯 Jawaban Akhir:\n3,0370."
+      "correct": 0,
+      "explanation": "🔑 Kata Kunci:\n\"Prosedur baku ekstrem global pada interval [a, b]: B -> D -> C -> A.\"\n\n🎯 Jawaban Akhir:\nB -> D -> C -> A."
     },
     {
       "id": "kal_uas_6",
-      "topic": "UAS: Optimasi Volume Maksimum",
-      "question": "Sebuah kotak tanpa tutup dibuat dari karton persegi 12 cm x 12 cm dengan memotong persegi x cm x x cm di keempat sudutnya lalu melipatnya. Berapakah ukuran x agar volume kotak maksimum dan berapa volume maksimumnya?",
-      "code": "// V(x) = x(12 - 2x)^2, syarat 0 < x < 6, puncak saat V'(x) = 0",
+      "topic": "UAS: Biaya Minimum Global pada Interval [1, 5]",
+      "question": "Biaya operasional layanan komputasi dimodelkan oleh C(x) = x^3 - 6x^2 + 9x + 12 pada interval kapasitas [1, 5]. Pada nilai x berapakah biaya mencapai minimum global?",
+      "code": "// C'(x) = 3x^2 - 12x + 9 = 0 -> uji x=1, x=3, x=5",
       "options": [
-        "x = 3 cm, V_maks = 108 cm^3",
-        "x = 2 cm, V_maks = 128 cm^3",
-        "x = 4 cm, V_maks = 64 cm^3",
-        "x = 1 cm, V_maks = 100 cm^3"
+        "x = 3",
+        "x = 1",
+        "x = 5",
+        "x = 2"
       ],
-      "correct": 1,
-      "explanation": "🔑 Kata Kunci:\n\"Maksimum atau minimum pasti terjadi di puncak atau lembah kurva, yaitu saat V'(x) = 0!\"\n\n🔍 Langkah Pengerjaan:\n1. V(x) = x(12 - 2x)^2 = 4x^3 - 48x^2 + 144x\n2. V'(x) = 12x^2 - 96x + 144 = 0 (bagi 12)\n   x^2 - 8x + 12 = 0 -> (x - 2)(x - 6) = 0\n3. Karena 0 < x < 6, pilih x = 2 cm.\n4. Uji V''(2) = 24(2) - 96 = -48 < 0 (sah maksimum).\n5. V(2) = 2 * (12 - 4)^2 = 2 * 64 = 128 cm^3.\n\n🎯 Jawaban Akhir:\nx = 2 cm, V_maks = 128 cm^3."
+      "correct": 0,
+      "explanation": "🔑 Kata Kunci:\n\"Bandingkan nilai C(x) di titik kritis dan kedua ujung interval [1, 5].\"\n\n🔍 Langkah Pengerjaan:\n• C'(x) = 3(x - 1)(x - 3) = 0 -> x = 1, 3.\n• C(1) = 16, C(3) = 27 - 54 + 27 + 12 = 12, C(5) = 32.\n• Terkecil adalah 12 pada x = 3.\n\n🎯 Jawaban Akhir:\nx = 3."
     },
     {
       "id": "kal_uas_7",
-      "topic": "UAS: Integral Substitusi",
-      "question": "Hasil dari ∫ 6x^2 * √(x^3 + 4) dx adalah...",
-      "code": "// Kata Kunci: Di luar akar (6x^2) mirip turunan isi akar (3x^2)",
+      "topic": "UAS: Sifat Pemecahan & Pembalikan Batas",
+      "question": "Diketahui ∫ [0..3] f(x) dx = 5 dan ∫ [0..8] f(x) dx = -7. Manakah pernyataan yang BENAR?\n(1) ∫ [3..8] f(x) dx = -12\n(2) ∫ [8..3] f(x) dx = 12\n(3) ∫ [3..8] 3f(x) dx = 36",
+      "code": "// ∫[0..8] = ∫[0..3] + ∫[3..8]",
       "options": [
-        "(4/3)(x^3 + 4)^(3/2) + C",
-        "(2/3)(x^3 + 4)^(3/2) + C",
-        "2(x^3 + 4)^(1/2) + C",
-        "(4/3)(x^3 + 4)^(1/2) + C"
+        "(1) dan (2) benar",
+        "(1) dan (3) benar",
+        "(2) dan (3) benar",
+        "Semua benar"
       ],
       "correct": 0,
-      "explanation": "🔑 Kata Kunci:\n\"Jika turunan isi akar bisa mencoret variabel di luar akar, gunakan Metode Substitusi!\"\n\n🔍 Langkah Pengerjaan:\n1. Misal u = x^3 + 4 -> du = 3x^2 dx -> dx = du / (3x^2)\n2. ∫ 6x^2 * u^(1/2) * (du / 3x^2) = ∫ 2 u^(1/2) du\n3. = 2 * (2/3) u^(3/2) + C = (4/3)(x^3 + 4)^(3/2) + C.\n\n🎯 Jawaban Akhir:\n(4/3)(x^3 + 4)^(3/2) + C."
+      "explanation": "🔑 Kata Kunci:\n\"∫[3..8] = -7 - 5 = -12. Membalik batas ke [8..3] mengubah tanda jadi +12.\"\n\n🔍 Langkah Pengerjaan:\n• (1) benar (-12), (2) benar (+12), (3) salah karena 3*(-12) = -36.\n\n🎯 Jawaban Akhir:\n(1) dan (2) benar."
     },
     {
       "id": "kal_uas_8",
-      "topic": "UAS: Integral Parsial (LIATE)",
-      "question": "Hasil dari ∫ (4x + 2) * cos(2x) dx adalah...",
-      "code": "// Kata Kunci: Beda kasta (Aljabar * Trigono) -> ∫ u dv = uv - ∫ v du",
+      "topic": "UAS: Tinggi Geometris & Luas Total",
+      "question": "Model fluktuasi performa dinyatakan oleh f(x) = x^2 - 9 pada interval [-3, 3]. Berapakah tinggi geometris tak negatif |f(x)| pada x = 0 dan berapakah luas geometris total pada [-3, 3]?",
+      "code": "// Tinggi = |f(0)|; Luas = ∫ [-3..3] (9 - x^2) dx",
       "options": [
-        "(2x + 1)sin(2x) - cos(2x) + C",
-        "(2x + 1)sin(2x) + cos(2x) + C",
-        "(4x + 2)sin(2x) + 2cos(2x) + C",
-        "(2x + 1)cos(2x) + sin(2x) + C"
+        "Tinggi = 9 dan Luas total = 36",
+        "Tinggi = -9 dan Luas total = -36",
+        "Tinggi = 9 dan Luas total = 18",
+        "Tinggi = 0 dan Luas total = 36"
       ],
-      "correct": 1,
-      "explanation": "🔑 Kata Kunci:\n\"Pilih u ikut antrean LIATE: Aljabar (4x+2) lebih dulu daripada Trigonometri cos(2x).\"\n\n🔍 Langkah Pengerjaan:\n• u = 4x + 2 -> du = 4 dx\n• dv = cos(2x) dx -> v = (1/2)sin(2x)\n• uv - ∫ v du = (4x + 2)(1/2)sin(2x) - ∫ (1/2)sin(2x) * 4 dx\n• = (2x + 1)sin(2x) - ∫ 2sin(2x) dx\n• = (2x + 1)sin(2x) + cos(2x) + C.\n\n🎯 Jawaban Akhir:\n(2x + 1)sin(2x) + cos(2x) + C."
+      "correct": 0,
+      "explanation": "🔑 Kata Kunci:\n\"Tinggi geometris = |f(0)| = |-9| = 9. Karena di bawah sumbu x pada [-3, 3], integralkan (9 - x^2).\"\n\n🔍 Langkah Pengerjaan:\n• Luas = 2 * [9x - (1/3)x^3] dari 0..3 = 2 * (27 - 9) = 36.\n\n🎯 Jawaban Akhir:\nTinggi = 9 dan Luas total = 36."
     },
     {
       "id": "kal_uas_9",
-      "topic": "UAS: Integral Pecahan Parsial",
-      "question": "Hasil dari ∫ (5x - 1) / (x^2 - x - 2) dx adalah...",
-      "code": "// Faktorkan penyebut: (x - 2)(x + 1) -> A/(x-2) + B/(x+1)",
+      "topic": "UAS: Akumulasi Sinyal Periodik cos(x)sin^3(x)",
+      "question": "Sebuah sistem membaca sinyal periodik dengan akumulasi I = ∫ [dari 0 sampai π/2] cos(x) * sin^3(x) dx. Tentukan nilai eksak I.",
+      "code": "// u = sin(x) -> du = cos(x) dx, batas 0 sampai 1",
       "options": [
-        "2 ln|x - 2| + 3 ln|x + 1| + C",
-        "3 ln|x - 2| + 2 ln|x + 1| + C",
-        "3 ln|x - 2| - 2 ln|x + 1| + C",
-        "5 ln|x^2 - x - 2| + C"
+        "1/4",
+        "1/3",
+        "-1/4",
+        "1/2"
       ],
-      "correct": 1,
-      "explanation": "🔑 Kata Kunci:\n\"Pecah satu pecahan gemuk menjadi dua pecahan kurus supaya bisa diintegralkan menjadi ln.\"\n\n🔍 Langkah Pengerjaan:\n1. (5x - 1) / ((x - 2)(x + 1)) = A/(x - 2) + B/(x + 1)\n2. 5x - 1 = A(x + 1) + B(x - 2)\n3. Masukkan x = 2: 9 = 3A -> A = 3\n4. Masukkan x = -1: -6 = -3B -> B = 2\n5. ∫ (3/(x-2) + 2/(x+1)) dx = 3 ln|x - 2| + 2 ln|x + 1| + C.\n\n🎯 Jawaban Akhir:\n3 ln|x - 2| + 2 ln|x + 1| + C."
+      "correct": 0,
+      "explanation": "🔑 Kata Kunci:\n\"Batas sin(0)=0 dan sin(π/2)=1.\"\n\n🔍 Langkah Pengerjaan:\n• I = ∫ [0..1] u^3 du = [(1/4)u^4] dari 0..1 = 1/4.\n\n🎯 Jawaban Akhir:\n1/4."
     },
     {
       "id": "kal_uas_10",
-      "topic": "UAS: Integral Tentu Pangkat Besar",
-      "question": "Hitunglah nilai desimal dari ∫ [dari 1 sampai 3] 3x^2 * (x^3 + 2)^4 dx (gunakan kalkulator manual).",
-      "code": "// u = x^3 + 2 -> batas x=1 jadi u=3, batas x=3 jadi u=29",
+      "topic": "UAS: Fungsi Akumulasi A(x)",
+      "question": "Fungsi akumulasi perubahan sistem diberikan oleh A(x) = ∫ [dari 2 sampai x] (4t^3 - 6t + 2) dt. Tentukan posisi titik (x, A(x)) pada grafik ketika x = 3.",
+      "code": "// Integralkan terhadap t, evaluasi batas 2 sampai 3",
       "options": [
-        "4.102.181,2",
-        "4.102.229,8",
-        "20.510.906,0",
-        "3.984.120,4"
+        "(3, 52)",
+        "(3, 60)",
+        "(3, 44)",
+        "(3, 8)"
       ],
       "correct": 0,
-      "explanation": "🔑 Kata Kunci:\n\"Kalau pakai substitusi pada integral tentu, langsung ganti juga batas bawah dan batas atasnya dari x ke u!\"\n\n🔍 Langkah Pengerjaan:\n1. u = x^3 + 2 -> du = 3x^2 dx\n2. Batas baru: x=1 -> u=3; x=3 -> u=29\n3. ∫ [3..29] u^4 du = [(1/5) u^5] dari 3 ke 29\n4. = (29^5 - 3^5) / 5 = (20.511.149 - 243) / 5 = 20.510.906 / 5 = 4.102.181,2.\n\n🎯 Jawaban Akhir:\n4.102.181,2."
+      "explanation": "🔑 Kata Kunci:\n\"A(3) = [t^4 - 3t^2 + 2t] dari 2 sampai 3.\"\n\n🔍 Langkah Pengerjaan:\n• t = 3: 81 - 27 + 6 = 60.\n• t = 2: 16 - 12 + 4 = 8.\n• A(3) = 60 - 8 = 52 -> titik (3, 52).\n\n🎯 Jawaban Akhir:\n(3, 52)."
     },
     {
       "id": "kal_uas_11",
-      "topic": "UAS: Luas Daerah (Jebakan Bawah Sumbu-X)",
-      "question": "Luas daerah yang dibatasi kurva y = x^2 - 4x dan sumbu-x dari x = 0 sampai x = 5 adalah...",
-      "code": "// Cek akar: x = 0 dan x = 4! Pada [0,4] kurva di bawah sumbu-x.",
+      "topic": "UAS: Optimasi Penampang Persegi Panjang",
+      "question": "Penampang ruang penyimpanan berbentuk persegi panjang simetris terhadap sumbu y dibuat di bawah atap lengkung y = 27 - x^2 dengan alas pada sumbu x. Tentukan koordinat sudut kanan atas (x, y) agar luas penampang maksimum.",
+      "code": "// L(x) = 2x(27 - x^2) = 54x - 2x^3 -> L'(x) = 0",
       "options": [
-        "8,33 satuan luas",
-        "10,67 satuan luas",
-        "13 satuan luas",
-        "15 satuan luas"
+        "(3, 18)",
+        "(3, 9)",
+        "(2, 23)",
+        "(3, 27)"
       ],
-      "correct": 2,
-      "explanation": "🔑 Kata Kunci:\n\"Luas tidak boleh negatif! Jika kurva memotong sumbu-x di tengah jalan (x=4), wajib dipecah jadi dua integral.\"\n\n🔍 Langkah Pengerjaan:\n1. L1 [0..4] (di bawah sumbu-x): ∫ (4x - x^2) dx = [2x^2 - (1/3)x^3] dari 0..4 = 32 - 64/3 = 32/3.\n2. L2 [4..5] (di atas sumbu-x): ∫ (x^2 - 4x) dx = [(1/3)x^3 - 2x^2] dari 4..5 = (-25/3) - (-32/3) = 7/3.\n3. Total = 32/3 + 7/3 = 39/3 = 13 satuan luas.\n\n🎯 Jawaban Akhir:\n13 satuan luas."
+      "correct": 0,
+      "explanation": "🔑 Kata Kunci:\n\"L'(x) = 54 - 6x^2 = 0 -> x^2 = 9 -> x = 3.\"\n\n🔍 Langkah Pengerjaan:\n• x = 3 -> y = 27 - 9 = 18.\n• Koordinat sudut kanan atas: (3, 18) dengan luas maksimum 108.\n\n🎯 Jawaban Akhir:\n(3, 18)."
     },
     {
       "id": "kal_uas_12",
-      "topic": "UAS: Volume Benda Putar (Metode Cincin)",
-      "question": "Daerah tertutup yang dibatasi oleh kurva y = x^2 dan garis y = 2x diputar 360° mengelilingi sumbu-x. Berapakah volume benda putar yang terbentuk?",
-      "code": "// Metode Cincin: V = π ∫ (R_luar^2 - r_dalam^2) dx",
+      "topic": "UAS: Penampang Cincin Terbesar A(x)/π",
+      "question": "Komponen mesin dibuat dengan memutar daerah di antara kurva y = 6 dan y = x^2 + 2 terhadap sumbu x. Tentukan titik maksimum grafik A(x)/π, dengan A(x) adalah luas penampang cincin.",
+      "code": "// A(x)/π = 6^2 - (x^2 + 2)^2",
       "options": [
-        "(32/15)π satuan volume",
-        "(64/15)π satuan volume",
-        "(16/5)π satuan volume",
-        "(128/15)π satuan volume"
+        "(0, 32)",
+        "(0, 36)",
+        "(2, 0)",
+        "(0, 28)"
       ],
-      "correct": 1,
-      "explanation": "🔑 Kata Kunci:\n\"Rumus Cincin: R_luar dikuadratkan dikurangi r_dalam dikuadratkan: π ∫ (R^2 - r^2) dx.\"\n\n🔍 Langkah Pengerjaan:\n1. Titik potong: x^2 = 2x -> x = 0 dan x = 2.\n2. Uji x = 1: garis y = 2 (R_luar = 2x), parabola y = 1 (r_dalam = x^2).\n3. V = π ∫ [0..2] ((2x)^2 - (x^2)^2) dx = π ∫ [0..2] (4x^2 - x^4) dx\n4. = π [(4/3)x^3 - (1/5)x^5] dari 0..2 = π (32/3 - 32/5) = (64/15)π.\n\n🎯 Jawaban Akhir:\n(64/15)π satuan volume."
+      "correct": 0,
+      "explanation": "🔑 Kata Kunci:\n\"36 - (x^2 + 2)^2 mencapai maksimum saat (x^2 + 2) sekecil mungkin, yaitu x = 0.\"\n\n🔍 Langkah Pengerjaan:\n• Pada x = 0: 36 - 2^2 = 32 -> titik (0, 32).\n\n🎯 Jawaban Akhir:\n(0, 32)."
     },
     {
       "id": "kal_uas_13",
