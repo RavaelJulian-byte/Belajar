@@ -133,8 +133,8 @@ export const BANK_SOAL = {
     {
       "id": "kal_uas_4",
       "topic": "UAS: Sensitivitas Rasio Jaringan (Pembagian)",
-      "question": "Kecepatan pemrosesan jaringan mengikuti model P(t) = (t^2 + 3)^2 / (2t - 1)^3. Tentukan laju perubahan sesaat P'(1).",
-      "code": "// P'(t) = (u'v - uv') / v^2",
+      "question": "Kecepatan pemrosesan jaringan mengikuti model P(t) berikut. Tentukan laju perubahan sesaat P'(1).",
+      "code": "       (t^2 + 3)^2\nP(t) = ───────────\n       (2t - 1)^3\n// Rumus: P'(t) = (u'v - uv') / v^2",
       "options": [
         "-80",
         "80",
@@ -413,8 +413,8 @@ export const BANK_SOAL = {
     {
       "id": "kal_uas_24",
       "topic": "UAS: Aturan Pembagian & Rantai",
-      "question": "Diketahui S(x) = (x^2 - 2x + 3)^4 / (3x - 1)^2. Berapakah nilai S'(1)?",
-      "code": "// S'(x) = (u'v - uv') / v^2",
+      "question": "Diketahui indikator sensitivitas S(x) berikut. Berapakah nilai S'(1)?",
+      "code": "       (x^2 - 2x + 3)^4\nS(x) = ────────────────\n         (3x - 1)^2\n// Rumus: S'(x) = (u'v - uv') / v^2",
       "options": [
         "-12",
         "12",
@@ -581,8 +581,8 @@ export const BANK_SOAL = {
     {
       "id": "kal_uas_36",
       "topic": "UAS: Laju Perubahan Sesaat P'(1)",
-      "question": "Kecepatan pemrosesan P(t) = (t^2 + 1)^3 / (t + 2)^2. Tentukan nilai P'(1).",
-      "code": "// P'(t) = (u'v - uv') / v^2",
+      "question": "Kecepatan pemrosesan P(t) mengikuti model berikut. Tentukan nilai P'(1).",
+      "code": "       (t^2 + 1)^3\nP(t) = ───────────\n        (t + 2)^2\n// Rumus: P'(t) = (u'v - uv') / v^2",
       "options": [
         "56/27",
         "168/27",
