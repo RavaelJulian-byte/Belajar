@@ -8,7 +8,7 @@ import { UAP_SOAL, evaluateUapSubmission } from "../data/uapSoal";
 
 const COURSE_CODE_MAP = {
   pemdas: "PEMDAS",
-  aok: "ADK",
+  aok: "AOK",
   kalkulus: "KAL",
   pkk: "PPK",
   rpl: "RPL",
